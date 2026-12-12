@@ -1,0 +1,10 @@
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Useful-correct} & \multicolumn{2}{c}{Fallback} & \multicolumn{2}{c}{Hard misses}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Policy (mean of runs) & Live & Sim & Live & Sim & Live & Sim\\\midrule
+FIFO & 61.4 & 61.4 & 0.0 & 0.0 & 0.1 & 0.0\\
+AccIDK-EDF & 60.8 & 61.4 & 0.6 & 0.0 & 0.0 & 0.0\\
+Mean-budget & 49.0 & 49.1 & 14.8 & 14.7 & 0.0 & 0.0\\
+Hard-first BG & 60.9 & 61.2 & 0.5 & 0.4 & 0.0 & 0.0\\
+\DIA{}+G$^\ast$ & 58.8 & 59.9 & 3.4 & 1.9 & 0.0 & 0.0\\
+\bottomrule\end{tabular}

@@ -1,0 +1,43 @@
+__pycache__/
+*.pyc
+artifact/results/.summary_prev.json
+# LaTeX build output
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/*.spl
+# live-experiment smoke tests and logs (never committed)
+artifact/results/traces/live3/_sanity/
+artifact/results/live3_sanity_*
+live3_*.log
+artifact/live3_*.log
+# LaTeX build output of the working draft
+manuscript_v2/*.aux
+manuscript_v2/*.log
+manuscript_v2/*.out
+manuscript_v2/*.bbl
+manuscript_v2/*.blg
+manuscript_v2/*.fls
+manuscript_v2/*.fdb_latexmk
+manuscript_v2/*.synctex.gz
+manuscript_v2/*.spl
+
+# Diagram auxiliary files and flattened submission build
+manuscript/figs/*.aux
+manuscript/figs/*.log
+manuscript/figs/*.out
+manuscript/figs/*.fls
+manuscript/figs/*.fdb_latexmk
+manuscript/submission/
+
+# PDF review images/text are local diagnostics
+artifact/validation/previews/
+manuscript/*.abs
+
+# New M5 measurement sessions are returned as packages, not committed automatically
+artifact/results/m5-reruns/

@@ -1,0 +1,11 @@
+HWU64 / NLU-Evaluation-Data
+Creators: Xingkun Liu, Arash Eshghi, Pawel Swietojanski, Verena Rieser.
+Work: Benchmarking Natural Language Understanding Services for building Conversational Agents (IWSDS 2019; later Springer chapter).
+Source: https://github.com/xliuhw/NLU-Evaluation-Data
+License: CC BY 4.0; full supplied notice in HWU64-LICENSE.txt.
+Upstream commit verified on 2026-11-29: f6071b496b17d71e6eb43f543af0707f4ff30557
+Raw CSV SHA-256: 5f6dbf6d38fc111217924945ac59c554e0b926d5aa836ecdd0d089d2ca48e1d9
+Raw CSV byte-identical to the corresponding file at that verified commit: True
+The original downloader used mutable master; this verification identifies a matching snapshot, not a claim about which commit was recorded at collection time.
+Derived hwu_sample.jsonl: data_prep.py, seed 2027, 56 examples per 18 scenario classes, after IRR/exact normalized text filtering. Derived sample SHA-256: 66bddb21e5683776d519a0fafd53cdab41453950acbdfde85f4541864490ca50
+Retain attribution and original dataset rights. No benchmark text, labels or IDs were edited for handover.

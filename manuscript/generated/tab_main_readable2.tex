@@ -1,0 +1,96 @@
+\clearpage
+{
+\fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lrrrrrrr@{}}
+\caption{All policies, scenarios 7--11. Columns and conventions as in Table~\ref{tab:s-main1}.}\label{tab:s-main2}\\
+\toprule
+Policy & \shortstack{Useful (\%)\\{[95\% CI]}} & \shortstack{$\Delta$ vs DIA\\{[95\% CI]}} & \shortstack{Wrong\\(\%)} & \shortstack{Wrong$|$large\\(\%)} & \shortstack{Hard\\misses} & \shortstack{Tenant\\miss (\%)} & $p_{\rm Holm}$\\\midrule
+\endfirsthead
+\multicolumn{8}{l}{\textit{Table \thetable{} continued}}\\\toprule
+Policy & \shortstack{Useful (\%)\\{[95\% CI]}} & \shortstack{$\Delta$ vs DIA\\{[95\% CI]}} & \shortstack{Wrong\\(\%)} & \shortstack{Wrong$|$large\\(\%)} & \shortstack{Hard\\misses} & \shortstack{Tenant\\miss (\%)} & $p_{\rm Holm}$\\\midrule
+\endhead
+\midrule\multicolumn{8}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule\endlastfoot
+\multicolumn{8}{@{}l}{\textbf{Overload}}\\*
+FIFO (no isol.) & \shortstack[r]{82.3\\[-1pt]{\scriptsize [81.4, 83.2]}} & \shortstack[r]{+1.0\\[-1pt]{\scriptsize [+0.7, +1.2]}} & 17.7 & 17.7 & 0 & -- & --\\*
+AccIDK-EDF & \shortstack[r]{82.3\\[-1pt]{\scriptsize [81.4, 83.2]}} & \shortstack[r]{+1.0\\[-1pt]{\scriptsize [+0.7, +1.2]}} & 17.7 & 17.7 & 0 & -- & $<$.01\\*
+Mean-budget & \shortstack[r]{40.7\\[-1pt]{\scriptsize [40.2, 41.3]}} & \shortstack[r]{-40.6\\[-1pt]{\scriptsize [-41.2, -40.0]}} & 8.6 & 17.4 & 0 & -- & $<$.01\\*
+Fast-only & \shortstack[r]{0.0\\[-1pt]{\scriptsize [0.0, 0.0]}} & \shortstack[r]{-81.3\\[-1pt]{\scriptsize [-82.3, -80.4]}} & 0.0 & N/A & 0 & -- & $<$.01\\*
+IDK-WC & \shortstack[r]{0.0\\[-1pt]{\scriptsize [0.0, 0.0]}} & \shortstack[r]{-81.3\\[-1pt]{\scriptsize [-82.3, -80.4]}} & 0.0 & N/A & 0 & -- & --\\*
+IDK-WC+BG & \shortstack[r]{81.3\\[-1pt]{\scriptsize [80.4, 82.3]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 17.5 & 17.7 & 0 & -- & --\\*
+Hard-first BG & \shortstack[r]{81.3\\[-1pt]{\scriptsize [80.4, 82.3]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 17.5 & 17.7 & 0 & -- & --\\*
+\DIA{}+G & \shortstack[r]{80.0\\[-1pt]{\scriptsize [78.9, 81.2]}} & \shortstack[r]{-1.3\\[-1pt]{\scriptsize [-1.6, -0.9]}} & 16.6 & 17.1 & 0 & -- & $<$.01\\*
+\DIA{}+GR & \shortstack[r]{80.2\\[-1pt]{\scriptsize [79.2, 81.0]}} & \shortstack[r]{-1.2\\[-1pt]{\scriptsize [-1.4, -0.9]}} & 16.9 & 17.4 & 0 & -- & --\\*
+\DIA{}+G w/o admission & \shortstack[r]{0.1\\[-1pt]{\scriptsize [0.1, 0.2]}} & \shortstack[r]{-81.2\\[-1pt]{\scriptsize [-82.2, -80.3]}} & 0.1 & 30.0 & 0 & -- & --\\*
+\DIA{}+G w/o BG lane & \shortstack[r]{17.6\\[-1pt]{\scriptsize [17.1, 18.1]}} & \shortstack[r]{-63.8\\[-1pt]{\scriptsize [-64.7, -62.8]}} & 3.1 & 14.9 & 0 & -- & --\\*
+\DIA{}+G w/o monitor & \shortstack[r]{80.0\\[-1pt]{\scriptsize [78.9, 81.2]}} & \shortstack[r]{-1.3\\[-1pt]{\scriptsize [-1.6, -0.9]}} & 16.6 & 17.1 & 0 & -- & --\\*
+\DIA{}+G w/o chunking & \shortstack[r]{10.0\\[-1pt]{\scriptsize [8.9, 11.2]}} & \shortstack[r]{-71.3\\[-1pt]{\scriptsize [-72.6, -70.1]}} & 1.9 & 16.2 & 0 & -- & --\\*
+\DIA{}+G w/o safe mode & \shortstack[r]{80.0\\[-1pt]{\scriptsize [78.9, 81.2]}} & \shortstack[r]{-1.3\\[-1pt]{\scriptsize [-1.6, -0.9]}} & 16.6 & 17.1 & 0 & -- & --\\*
+\DIA{} (default) & \shortstack[r]{81.3\\[-1pt]{\scriptsize [80.4, 82.3]}} & -- & 17.5 & 17.7 & 0 & -- & --\\\addlinespace[4pt]
+\multicolumn{8}{@{}l}{\textbf{Scarce slack}}\\*
+FIFO (no isol.) & \shortstack[r]{89.0\\[-1pt]{\scriptsize [88.3, 89.6]}} & \shortstack[r]{+14.3\\[-1pt]{\scriptsize [+13.3, +15.4]}} & 11.0 & 18.0 & 0 & 52.5 & --\\*
+AccIDK-EDF & \shortstack[r]{89.0\\[-1pt]{\scriptsize [88.3, 89.6]}} & \shortstack[r]{+14.3\\[-1pt]{\scriptsize [+13.3, +15.4]}} & 11.0 & 18.0 & 0 & 58.4 & $<$.01\\*
+Mean-budget & \shortstack[r]{81.7\\[-1pt]{\scriptsize [81.0, 82.5]}} & \shortstack[r]{+7.1\\[-1pt]{\scriptsize [+6.4, +7.8]}} & 9.4 & 18.0 & 0 & 51.4 & $<$.01\\*
+Fast-only & \shortstack[r]{48.5\\[-1pt]{\scriptsize [47.2, 49.9]}} & \shortstack[r]{-26.2\\[-1pt]{\scriptsize [-26.9, -25.5]}} & 2.1 & N/A & 0 & 0.6 & $<$.01\\*
+IDK-WC & \shortstack[r]{48.5\\[-1pt]{\scriptsize [47.2, 49.9]}} & \shortstack[r]{-26.2\\[-1pt]{\scriptsize [-26.9, -25.5]}} & 2.1 & N/A & 0 & 0.6 & --\\*
+IDK-WC+BG & \shortstack[r]{74.7\\[-1pt]{\scriptsize [73.5, 75.7]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 7.5 & 16.9 & 0 & 19.2 & --\\*
+Hard-first BG & \shortstack[r]{74.7\\[-1pt]{\scriptsize [73.5, 75.7]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 7.5 & 16.9 & 0 & 19.2 & --\\*
+\DIA{}+G & \shortstack[r]{74.2\\[-1pt]{\scriptsize [73.4, 75.3]}} & \shortstack[r]{-0.5\\[-1pt]{\scriptsize [-1.4, +0.5]}} & 6.4 & 14.3 & 0 & 38.6 & --\\*
+\DIA{}+GR & \shortstack[r]{76.4\\[-1pt]{\scriptsize [75.4, 77.3]}} & \shortstack[r]{+1.7\\[-1pt]{\scriptsize [+1.0, +2.5]}} & 7.3 & 15.6 & 0 & 48.1 & --\\*
+\DIA{}+G w/o admission & \shortstack[r]{56.3\\[-1pt]{\scriptsize [54.5, 58.0]}} & \shortstack[r]{-18.4\\[-1pt]{\scriptsize [-19.4, -17.4]}} & 3.6 & 15.4 & 0 & 31.4 & --\\*
+\DIA{}+G w/o BG lane & \shortstack[r]{62.0\\[-1pt]{\scriptsize [60.5, 63.5]}} & \shortstack[r]{-12.7\\[-1pt]{\scriptsize [-13.5, -11.9]}} & 4.7 & 15.7 & 0 & 18.2 & --\\*
+\DIA{}+G w/o monitor & \shortstack[r]{74.2\\[-1pt]{\scriptsize [73.4, 75.3]}} & \shortstack[r]{-0.5\\[-1pt]{\scriptsize [-1.4, +0.5]}} & 6.4 & 14.3 & 0 & 38.6 & --\\*
+\DIA{}+G w/o chunking & \shortstack[r]{56.6\\[-1pt]{\scriptsize [55.2, 57.9]}} & \shortstack[r]{-18.1\\[-1pt]{\scriptsize [-19.0, -17.0]}} & 4.1 & 19.2 & 0 & 18.0 & --\\*
+\DIA{}+G w/o safe mode & \shortstack[r]{74.2\\[-1pt]{\scriptsize [73.4, 75.3]}} & \shortstack[r]{-0.5\\[-1pt]{\scriptsize [-1.4, +0.5]}} & 6.4 & 14.3 & 0 & 38.6 & --\\*
+\DIA{} (default) & \shortstack[r]{74.7\\[-1pt]{\scriptsize [73.5, 75.7]}} & -- & 7.5 & 16.9 & 0 & 19.2 & --\\\addlinespace[4pt]
+\multicolumn{8}{@{}l}{\textbf{Overrun stress}}\\*
+FIFO (no isol.) & \shortstack[r]{85.1\\[-1pt]{\scriptsize [84.4, 85.9]}} & \shortstack[r]{+11.6\\[-1pt]{\scriptsize [+10.8, +12.4]}} & 10.3 & 18.2 & \textbf{890} & -- & 0.01\\*
+AccIDK-EDF & \shortstack[r]{83.3\\[-1pt]{\scriptsize [82.6, 84.0]}} & \shortstack[r]{+9.8\\[-1pt]{\scriptsize [+9.1, +10.6]}} & 9.6 & 17.8 & \textbf{523} & -- & 0.01\\*
+Mean-budget & \shortstack[r]{77.3\\[-1pt]{\scriptsize [76.4, 78.1]}} & \shortstack[r]{+3.8\\[-1pt]{\scriptsize [+2.9, +4.7]}} & 8.1 & 17.3 & \textbf{434} & -- & 0.01\\*
+Fast-only & \shortstack[r]{49.1\\[-1pt]{\scriptsize [47.9, 50.3]}} & \shortstack[r]{-24.4\\[-1pt]{\scriptsize [-25.7, -23.4]}} & 2.2 & N/A & 0 & -- & 0.01\\*
+IDK-WC & \shortstack[r]{49.1\\[-1pt]{\scriptsize [47.9, 50.3]}} & \shortstack[r]{-24.4\\[-1pt]{\scriptsize [-25.7, -23.4]}} & 2.2 & N/A & 0 & -- & --\\*
+IDK-WC+BG & \shortstack[r]{83.5\\[-1pt]{\scriptsize [82.7, 84.3]}} & \shortstack[r]{+10.0\\[-1pt]{\scriptsize [+9.4, +10.7]}} & 9.6 & 17.7 & \textbf{16} & -- & --\\*
+Hard-first BG & \shortstack[r]{83.5\\[-1pt]{\scriptsize [82.7, 84.3]}} & \shortstack[r]{+10.0\\[-1pt]{\scriptsize [+9.4, +10.7]}} & 9.6 & 17.7 & \textbf{16} & -- & 0.01\\*
+\DIA{}+G & \shortstack[r]{71.5\\[-1pt]{\scriptsize [70.2, 72.9]}} & \shortstack[r]{-2.0\\[-1pt]{\scriptsize [-3.1, -0.9]}} & 6.9 & 17.2 & 0 & -- & 0.02\\*
+\DIA{}+GR & \shortstack[r]{72.0\\[-1pt]{\scriptsize [70.6, 73.6]}} & \shortstack[r]{-1.5\\[-1pt]{\scriptsize [-2.2, -0.7]}} & 7.1 & 17.6 & 0 & -- & --\\*
+\DIA{}+G w/o admission & \shortstack[r]{54.2\\[-1pt]{\scriptsize [53.1, 55.6]}} & \shortstack[r]{-19.2\\[-1pt]{\scriptsize [-20.5, -18.2]}} & 3.1 & 15.0 & 0 & -- & --\\*
+\DIA{}+G w/o BG lane & \shortstack[r]{57.8\\[-1pt]{\scriptsize [56.7, 59.0]}} & \shortstack[r]{-15.7\\[-1pt]{\scriptsize [-16.9, -14.7]}} & 3.9 & 16.0 & 0 & -- & --\\*
+\DIA{}+G w/o monitor & \shortstack[r]{71.5\\[-1pt]{\scriptsize [70.2, 72.9]}} & \shortstack[r]{-2.0\\[-1pt]{\scriptsize [-3.1, -0.9]}} & 6.9 & 17.2 & 0 & -- & --\\*
+\DIA{}+G w/o chunking & \shortstack[r]{54.3\\[-1pt]{\scriptsize [52.6, 56.2]}} & \shortstack[r]{-19.2\\[-1pt]{\scriptsize [-20.6, -17.8]}} & 3.5 & 19.8 & \textbf{3} & -- & --\\*
+\DIA{}+G w/o safe mode & \shortstack[r]{82.3\\[-1pt]{\scriptsize [81.4, 83.2]}} & \shortstack[r]{+8.8\\[-1pt]{\scriptsize [+8.1, +9.7]}} & 9.0 & 17.0 & \textbf{21} & -- & --\\*
+\DIA{} (default) & \shortstack[r]{73.5\\[-1pt]{\scriptsize [72.3, 74.7]}} & -- & 7.4 & 17.6 & 0 & -- & --\\\addlinespace[4pt]
+\multicolumn{8}{@{}l}{\textbf{LLM co-runner}}\\*
+FIFO (no isol.) & \shortstack[r]{88.9\\[-1pt]{\scriptsize [88.1, 89.6]}} & \shortstack[r]{+12.0\\[-1pt]{\scriptsize [+11.3, +12.7]}} & 10.2 & 16.9 & \textbf{278} & -- & 0.01\\*
+AccIDK-EDF & \shortstack[r]{86.4\\[-1pt]{\scriptsize [85.4, 87.4]}} & \shortstack[r]{+9.5\\[-1pt]{\scriptsize [+8.7, +10.3]}} & 9.5 & 16.6 & \textbf{131} & -- & 0.01\\*
+Mean-budget & \shortstack[r]{81.0\\[-1pt]{\scriptsize [79.9, 82.0]}} & \shortstack[r]{+4.1\\[-1pt]{\scriptsize [+3.1, +4.9]}} & 8.5 & 16.7 & \textbf{62} & -- & 0.01\\*
+Fast-only & \shortstack[r]{49.0\\[-1pt]{\scriptsize [47.9, 50.0]}} & \shortstack[r]{-27.9\\[-1pt]{\scriptsize [-28.9, -26.9]}} & 2.1 & N/A & 0 & -- & 0.01\\*
+IDK-WC & \shortstack[r]{49.0\\[-1pt]{\scriptsize [47.9, 50.0]}} & \shortstack[r]{-27.9\\[-1pt]{\scriptsize [-28.9, -26.9]}} & 2.1 & N/A & 0 & -- & --\\*
+IDK-WC+BG & \shortstack[r]{86.9\\[-1pt]{\scriptsize [86.2, 87.7]}} & \shortstack[r]{+10.0\\[-1pt]{\scriptsize [+9.5, +10.6]}} & 9.6 & 16.5 & 0 & -- & --\\*
+Hard-first BG & \shortstack[r]{86.9\\[-1pt]{\scriptsize [86.2, 87.7]}} & \shortstack[r]{+10.0\\[-1pt]{\scriptsize [+9.5, +10.6]}} & 9.6 & 16.5 & 0 & -- & 0.01\\*
+\DIA{}+G & \shortstack[r]{75.8\\[-1pt]{\scriptsize [75.0, 76.5]}} & \shortstack[r]{-1.1\\[-1pt]{\scriptsize [-1.5, -0.8]}} & 7.0 & 15.6 & 0 & -- & 0.01\\*
+\DIA{}+GR & \shortstack[r]{76.4\\[-1pt]{\scriptsize [75.6, 77.0]}} & \shortstack[r]{-0.5\\[-1pt]{\scriptsize [-1.1, +0.0]}} & 7.2 & 15.7 & 0 & -- & --\\*
+\DIA{}+G w/o admission & \shortstack[r]{55.3\\[-1pt]{\scriptsize [53.9, 56.5]}} & \shortstack[r]{-21.6\\[-1pt]{\scriptsize [-22.7, -20.4]}} & 3.1 & 13.2 & 0 & -- & --\\*
+\DIA{}+G w/o BG lane & \shortstack[r]{59.2\\[-1pt]{\scriptsize [58.3, 60.1]}} & \shortstack[r]{-17.7\\[-1pt]{\scriptsize [-18.3, -17.2]}} & 3.9 & 15.1 & 0 & -- & --\\*
+\DIA{}+G w/o monitor & \shortstack[r]{75.8\\[-1pt]{\scriptsize [75.0, 76.5]}} & \shortstack[r]{-1.1\\[-1pt]{\scriptsize [-1.5, -0.8]}} & 7.0 & 15.6 & 0 & -- & --\\*
+\DIA{}+G w/o chunking & \shortstack[r]{57.1\\[-1pt]{\scriptsize [55.7, 58.5]}} & \shortstack[r]{-19.8\\[-1pt]{\scriptsize [-21.2, -18.4]}} & 4.0 & 19.2 & 0 & -- & --\\*
+\DIA{}+G w/o safe mode & \shortstack[r]{85.4\\[-1pt]{\scriptsize [84.4, 86.4]}} & \shortstack[r]{+8.5\\[-1pt]{\scriptsize [+7.9, +9.3]}} & 8.9 & 15.7 & 0 & -- & --\\*
+\DIA{} (default) & \shortstack[r]{76.9\\[-1pt]{\scriptsize [76.2, 77.6]}} & -- & 7.7 & 16.8 & 0 & -- & --\\\addlinespace[4pt]
+\multicolumn{8}{@{}l}{\textbf{Label-only 14B}}\\*
+FIFO (no isol.) & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+AccIDK-EDF & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+Mean-budget & \shortstack[r]{80.5\\[-1pt]{\scriptsize [79.7, 81.2]}} & \shortstack[r]{-8.1\\[-1pt]{\scriptsize [-8.6, -7.7]}} & 9.8 & 18.6 & 0 & -- & $<$.01\\*
+Fast-only & \shortstack[r]{47.1\\[-1pt]{\scriptsize [46.4, 47.7]}} & \shortstack[r]{-41.6\\[-1pt]{\scriptsize [-42.5, -40.6]}} & 2.1 & N/A & 0 & -- & $<$.01\\*
+IDK-WC & \shortstack[r]{47.1\\[-1pt]{\scriptsize [46.4, 47.7]}} & \shortstack[r]{-41.6\\[-1pt]{\scriptsize [-42.5, -40.6]}} & 2.1 & N/A & 0 & -- & --\\*
+IDK-WC+BG & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+Hard-first BG & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+\DIA{}+G & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+\DIA{}+GR & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+\DIA{}+G w/o admission & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+\DIA{}+G w/o BG lane & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+\DIA{}+G w/o monitor & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+\DIA{}+G w/o chunking & \shortstack[r]{88.5\\[-1pt]{\scriptsize [87.8, 89.1]}} & \shortstack[r]{-0.1\\[-1pt]{\scriptsize [-0.4, +0.0]}} & 11.3 & 18.2 & 0 & -- & --\\*
+\DIA{}+G w/o safe mode & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & \shortstack[r]{+0.0\\[-1pt]{\scriptsize [+0.0, +0.0]}} & 11.4 & 18.2 & 0 & -- & --\\*
+\DIA{} (default) & \shortstack[r]{88.6\\[-1pt]{\scriptsize [87.9, 89.2]}} & -- & 11.4 & 18.2 & 0 & -- & --\\\addlinespace[4pt]
+\end{longtable}
+}

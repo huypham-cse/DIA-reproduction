@@ -1,0 +1,11 @@
+policy,misses,useful
+edf_inline,163.5,46.7
+mean_budget,139.9,48.1
+hfb,31.5,54.7
+fast_only,25.9,44
+fifo1,221.6,52.1
+idk_wc,25.9,44
+idk_wc_bg,31.5,54.7
+dia,25.9,44
+hfb_safe,25.9,44
+dia_nosafe,123.2,54.9

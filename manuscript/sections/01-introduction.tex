@@ -1,0 +1,26 @@
+\section{Introduction}\label{sec:intro}
+
+A brake job becomes ready just after an edge accelerator starts generating an optional answer. The decision cutoff determines whether the answer is used. The running call holds the accelerator until it returns. We reproduce this conflict with two inference streams on one accelerator: a text-command classifier that can escalate to a larger model, and a periodic one-token brake-timing proxy with its own deadline (Figures~\ref{fig:problem} and~\ref{fig:overview}).
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics{figs/fig_problem.pdf}
+\caption{Two deadlines on one accelerator. A fast classifier can defer an uncertain input to a large model (top left). A periodic brake job may become ready while that model holds the accelerator (bottom left). The robot illustrates the scheduling problem. The token cap limits output per call, while the conditional deadline test requires elapsed-time bounds. Section~\ref{sec:setup} describes the timing proxy used in the experiment.}\label{fig:problem}
+\end{figure*}
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_teaser.pdf}
+\caption{Where the dispatcher regains control. (a)~Under FIFO the brake job waits until the one-shot escalation returns. (b)~With background chunks it waits for the current chunk to return, then takes priority over the next. Timelines are schematic. At the selection cutoff $d_j-\mu$, an unfinished escalation leads to fallback $\bot$. Hard misses combine brake and fast jobs across \NSeeds{} seeds of \HorizonS\,s in the historical tight i.i.d.\ simulation ($D_B=\TightDB$\,s, $T_I=\TightTI$\,s, Table~\ref{tab:sim}b).}\label{fig:overview}
+\end{figure*}
+
+Confidence thresholds determine which inputs escalate~\cite{wang2018idk,ratul2026accuracy}. Timing depends on two further choices. The first is where the dispatcher regains control. A single nonpreemptive call can block a newly released job for almost its entire duration (Proposition~\ref{prop:oneshot}). The second is which job runs at that boundary. Even short chunks can delay a mandatory job repeatedly if the escalation carries an earlier decision deadline (Proposition~\ref{prop:mean}). In the tight overload simulation, the best of the three cascades returned a correct nonfallback answer on \TightOverloadMeanUseful\% of inputs and missed \TightOverloadMeanMiss{} hard deadlines. Both hard-first policies returned correct nonfallback answers on \TightOverloadDefUseful\% of inputs with zero misses on the same workload (Table~\ref{tab:sim}b).
+
+\paragraph{Our approach} \DIA{} (Deadline-Isolated Assurance) limits each decoding call to $k$ new tokens and gives mandatory jobs priority at every return. The number of chunks determines the work needed to complete an answer. Once a mandatory job is ready, the default dispatcher starts no further background chunk until the hard queue clears. To apply a limited-preemptive EDF test~\cite{baruah2005limited,buttazzo2013limited}, we time segments inside the dispatcher, including prompt resubmission and model switching. An overrun triggers a temporary suspension of escalation. Consumers that need a completion promise can request a separate reservation, whose bandwidth must also fit the hard schedule.
+
+\paragraph{Contributions}
+\begin{enumerate}
+\item \textbf{When chunking isolates mandatory work.} We connect two dispatcher choices to a classical limited-preemptive EDF test: the longest call sets the possible residual blocking, and priority at each return determines whether another chunk can run ahead of a ready hard job. Under Assumption~\ref{ass:platform}, one chunk bound covers background generation regardless of answer length (Corollary~\ref{cor:default}). A release pattern shows how an escalation that retains its input's deadline can instead cause repeated hard misses despite count-based admission (Proposition~\ref{prop:mean}).
+\item \textbf{What to measure and how to size a call.} We measure the runtime call including prefix resubmission, model transitions and client overhead. The stopping rule determines the amount of work and is part of the calibration contract. On the first machine the fast classifier reached \InsituFastMaxMs\,ms inside the dispatcher versus \FastMaxMs\,ms in isolation. On the second machine's historical executor, reducing the cap from 16 to 8 tokens shortened the minimum brake deadline passing the test from \KSwSixteenDBmin{} to \KSwEightDBmin\,s, while median escalation time grew by \KSwEightEscPct\% (Section~\ref{sec:rq2}).
+\item \textbf{What isolation buys under load.} We report hard misses alongside correct answers, wrong commits and fallbacks. In i.i.d.\ simulation with wider margins, escalation raised correct nonfallback decisions from \UsefulIidFast\% to \UsefulIidDef\% and wrong commits from \WrongIidFast\% to \WrongIidDef\%. Live interference runs compare the two hard-first policies on the same input streams. The paired outcomes describe the trade-off observed with suspension under unequal realised interference and varying desktop load (Sections~\ref{sec:rq3} and~\ref{sec:revised}). The optional reservation separately exposes a sizing limit: none of the revised-grid candidates passed the configured promise gate.
+\end{enumerate}

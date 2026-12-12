@@ -1,0 +1,18 @@
+{
+ "_doc": "Member B, main live experiment (PLAN.md 5.1, MANIFEST.md 2). Each level fixes the job period T_I and sets the brake period = deadline to slack_factor x the shortest deadline that passes Theorem 1 without the server on THIS machine's in-situ bounds, so hard-only work stays certifiable at every level. Policy names are the code names: hfb_safe = DIA (paper), hfb = Hard-first BG, fast_only = hard-only reference.",
+ "chunk": 8,
+ "horizon_s": 120,
+ "levels": [
+  {"name": "L1", "T_I": 1.5, "slack_factor": 2.0},
+  {"name": "L2", "T_I": 1.5, "slack_factor": 1.0},
+  {"name": "L3", "T_I": 1.0, "slack_factor": 1.0},
+  {"name": "L4", "T_I": 0.75, "slack_factor": 1.0}
+ ],
+ "policies": ["hfb_safe", "hfb"],
+ "reps": 5,
+ "reference_policy": "fast_only",
+ "reference_reps": 1,
+ "stream_seed_base": 100,
+ "order_seed": 4041,
+ "tight_injection": {"enabled": true, "level": "L4", "policies": ["hfb_safe", "hfb"], "reps": 3, "stream_seed_base": 500}
+}

@@ -1,0 +1,4 @@
+# order seed 4046
+idx,tag,policy,stream_seed,injection
+0,hfb_safe_1,hfb_safe,101,0
+1,hfb_safe_0,hfb_safe,100,0

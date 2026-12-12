@@ -1,0 +1,185 @@
+% Figure 1: the problem as an illustrated scenario (timing schematic). Top left: the fast model of a delivery robot
+% is unsure and escalates to a large LLM. Bottom left: inside the robot, the escalation shares one accelerator with
+% the hard brake and fast-tier jobs; a long call holds it and the next brake job misses its deadline. Right: the
+% three difficulties of the introduction and the question the paper answers. Built at the text width of the CAS
+% two-column page (173.8 mm); faces, colours and real-time notation from figs/fig_arch_preamble.tex.
+\tikzset{
+  ink/.style={draw=black!85, line width=0.8pt},
+  goofy/.style={ink, line width=0.9pt, rounded corners=2.4mm},
+  panel/.style={goofy, fill=black!3},
+  card/.style={goofy, fill=white},
+  hdr/.style={font=\footnotesize\bfseries, inner sep=0pt, anchor=base west},
+  lbl/.style={font=\scriptsize, inner sep=1pt, align=center},
+  body/.style={font=\scriptsize, inner sep=0pt, align=left, anchor=north west, text width=#1,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\frenchspacing}},
+  badge/.style={circle, draw=black!85, fill=white, line width=0.8pt, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.2mm},
+  token/.style={draw=black!60, line width=0.4pt, rounded corners=0.8mm, font=\scriptsize, inner xsep=1.6pt, inner ysep=1pt,
+    minimum height=3.6mm, anchor=west},
+}%
+% a googly eye: centre, radius, pupil offset
+\newcommand{\eye}[3]{\filldraw[fill=white, draw=black, line width=0.45pt] #1 circle (#2);
+  \fill[black] ($#1+#3$) circle ({0.5*#2});}%
+% a job drawn as a gumdrop with googly eyes: bottom centre, width, height, colour, pupil offset
+\newcommand{\blob}[5]{\begin{scope}[shift={#1}]
+  \filldraw[fill=#4, ink, rounded corners=2.6mm] ({-#2/2},0) rectangle ({#2/2},#3);
+  \eye{({-0.18*#2},{0.66*#3})}{0.1}{#5}\eye{({0.18*#2},{0.66*#3})}{0.1}{#5}
+  \end{scope}}%
+% the same, small: bottom centre, colour, pupil offset
+\newcommand{\miniblob}[3]{\begin{scope}[shift={#1}]
+  \filldraw[fill=#2, ink, line width=0.6pt, rounded corners=1.2mm] (-0.19,0) rectangle (0.19,0.34);
+  \eye{(-0.075,0.22)}{0.05}{#3}\eye{(0.075,0.22)}{0.05}{#3}
+  \end{scope}}%
+% a chip: centre, half side
+\newcommand{\chip}[2]{\begin{scope}[shift={#1}]
+  \foreach \u in {-0.6,-0.2,0.2,0.6} {\draw[black!80, line width=0.5pt] (\u*#2,-#2) -- (\u*#2,-1.35*#2) (\u*#2,#2) -- (\u*#2,1.35*#2)
+    (-#2,\u*#2) -- (-1.35*#2,\u*#2) (#2,\u*#2) -- (1.35*#2,\u*#2);}
+  \filldraw[fill=black!78, draw=black!85, line width=0.6pt, rounded corners=0.4mm] (-#2,-#2) rectangle (#2,#2);
+  \end{scope}}%
+\begin{tikzpicture}[diagram]
+% =====================================================================  on the street
+\node[hdr] at (0,8.45) {On the street};
+\fill[black!6] (0,5.4) rectangle (10.9,5.65);
+\foreach \x in {0.45,1.0,...,10.6} {\draw[black!22, line width=0.4pt] (\x,5.4) -- (\x,5.65);}
+\draw[black!85, line width=0.9pt] (0,5.65) -- (10.9,5.65);
+% camera field of view
+\fill[black!5] (2.2,6.55) -- (9.85,7.3) -- (9.85,6.4) -- cycle;
+\draw[black!35, dash pattern=on 2pt off 1.5pt, line width=0.5pt] (9.85,7.3) -- (2.2,6.55) -- (9.85,6.4);
+\node[lbl, text=black!55] at (6.2,6.88) {camera frame $x_j$};
+% the delivery robot (body 1.6 cm long, facing right)
+\begin{scope}[shift={(0.6,5.65)}]
+  \draw[black!40, line width=0.6pt] (0.75,0.2) -- (0.75,-0.53);% to the on-board accelerator, behind the wheels
+  \draw[black!70, line width=0.6pt] (0.2,0.95) -- (0.2,1.6);
+  \filldraw[fill=figyellow, draw=black!85, line width=0.5pt] (0.2,1.6) -- (0.52,1.5) -- (0.2,1.4) -- cycle;
+  \filldraw[fill=figyellow!45, ink] (0.5,0.94) rectangle (1.0,1.28);
+  \draw[black!55, line width=0.5pt] (0.75,0.94) -- (0.75,1.28) (0.5,1.11) -- (1.0,1.11);
+  \filldraw[fill=white, goofy, rounded corners=2mm] (0,0.2) rectangle (1.6,1.0);
+  \draw[black!55, line width=0.5pt] (0.08,0.83) -- (1.52,0.83);
+  \eye{(1.15,0.55)}{0.1}{(0.045,0.012)}\eye{(1.4,0.55)}{0.1}{(0.045,0.012)}
+  \filldraw[fill=black!85, draw=black!85] (1.6,0.9) circle (0.055);
+  \foreach \x in {0.3,0.8,1.3} {\filldraw[fill=black!80, draw=black!85, line width=0.6pt] (\x,0.17) circle (0.17); \fill[black!30] (\x,0.17) circle (0.055);}
+  \foreach \y in {0.42,0.6,0.78} {\draw[black!45, line width=0.6pt, line cap=round] (-0.48,\y) -- (-0.14,\y);}
+\end{scope}
+\node[cloud callout, draw=black!85, line width=0.8pt, fill=white, aspect=2.7, cloud puffs=14, inner sep=0.3pt, align=center,
+  font=\scriptsize, callout absolute pointer={(1.95,6.75)}] at (3.85,7.7) {Pedestrian? Not sure:\\$\kappa_j<\theta$, ask the 14B LLM};
+% the pedestrian behind a bush, and where a late brake leads
+\filldraw[fill=figpink!45, goofy, rounded corners=1.6mm] (9.85,5.65) rectangle (10.45,6.55);
+\filldraw[fill=figpink!45, ink] (10.15,6.82) circle (0.3);
+\eye{(10.04,6.88)}{0.1}{(-0.05,0.005)}\eye{(10.27,6.88)}{0.1}{(-0.05,0.005)}
+\fill[black!85] (10.15,6.66) circle (0.045);
+\node[cloud, draw=black!85, line width=0.8pt, fill=figgreen!35, cloud puffs=9, aspect=1.9, minimum width=1.5cm, minimum height=0.8cm] at (9.75,6.03) {};
+\draw[->, black!55, line width=0.7pt, dash pattern=on 3pt off 2pt] (2.35,5.53) -- (8.2,5.53);
+\node[lbl, text=black!65, anchor=north] at (5.9,5.36) {if the brake job is late, the robot rolls on};
+\node[starburst, draw=figred!90!black, fill=figred!18, line width=0.8pt, starburst points=11, starburst point height=0.15cm,
+  random starburst=7, minimum width=1.05cm, minimum height=0.72cm, inner sep=0pt, font=\scriptsize\bfseries, text=figred!90!black] at (8.75,6.02) {bonk!};
+% =====================================================================  inside the robot
+\draw[panel] (0,0) rectangle (10.9,4.1);
+\node[panel, minimum width=2cm, minimum height=0.6cm, anchor=north] at (1.35,5.12) {};
+\chip{(0.72,4.82)}{0.11}
+\node[lbl, anchor=west, align=left] at (0.95,4.82) {on-board\\accelerator};
+% the zoom neck between the two boxes
+\fill[black!3] (0.8,4.56) .. controls (0.8,4.3) and (0.55,4.1) .. (0.3,4.06) -- (2.6,4.06) .. controls (2.15,4.1) and (1.9,4.3) .. (1.9,4.56) -- cycle;
+\draw[ink, line width=0.9pt] (0.8,4.53) .. controls (0.8,4.3) and (0.55,4.1) .. (0.3,4.1);
+\draw[ink, line width=0.9pt] (1.9,4.53) .. controls (1.9,4.3) and (2.15,4.1) .. (2.6,4.1);
+\node[hdr] at (3.5,4.27) {Inside the robot};
+% the escalation leaves the street for the accelerator (drawn after the panel, whose fill would hide it)
+\draw[->, figorange!85!black, line width=0.8pt] (3.2,7.17) -- (3.2,4.45) .. controls (3.2,3.55) and (3.85,3.15) .. (4.3,2.97);
+\node[lbl, text=figorange!70!black, anchor=west] at (3.25,6.02) {escalate};
+% the queue in front of the accelerator
+\blob{(0.85,1.4)}{0.78}{0.68}{figblue}{(0.04,0)}
+\draw[black, line width=0.5pt] (0.77,1.62) .. controls (0.82,1.57) and (0.88,1.57) .. (0.93,1.62);
+\node[lbl, anchor=north] at (0.85,1.32) {fast-tier job\\(hard, 3B)\\every $T_I$\\deadline $D_F$};
+\blob{(2.45,1.4)}{0.78}{0.68}{figred}{(0.045,0.01)}
+\draw[black, line width=0.5pt] (2.36,1.57) .. controls (2.42,1.64) and (2.48,1.64) .. (2.54,1.57);
+\node[lbl, anchor=north] at (2.45,1.32) {brake job\\(hard, 0.5B)\\every $T_B$\\deadline $D_B$};
+\fill[figsky] (2.02,1.98) circle (0.04); \fill[figsky] (1.98,1.99) -- (2.02,2.1) -- (2.06,1.99) -- cycle;
+\fill[figsky] (1.95,1.83) circle (0.035); \fill[figsky] (1.915,1.84) -- (1.95,1.93) -- (1.985,1.84) -- cycle;
+\filldraw[fill=white, ink, line width=0.6pt] (3.03,2.02) circle (0.17);
+\draw[ink, line width=0.6pt] (3.03,2.19) -- (3.03,2.26); \fill[black!85] (2.99,2.26) rectangle (3.07,2.3);
+\draw[figred!90!black, line width=0.7pt] (3.03,2.02) -- (3.12,2.1);
+\node[rectangle callout, draw=black!85, fill=white, line width=0.6pt, font=\scriptsize, inner sep=1.5pt,
+  callout absolute pointer={(2.45,2.12)}] at (2.15,2.72) {my deadline $D_B$!};
+\draw[->, black!55, line width=0.7pt, dash pattern=on 3pt off 2pt] (2.95,1.55) -- (4.35,1.55) node[midway, above, lbl, text=black!65] {waits};
+% the accelerator and the large model sitting on it
+\chip{(5.15,1.3)}{0.5}
+\node[font=\scriptsize\bfseries, text=white] at (5.15,1.3) {GPU};
+\node[lbl, text=black!70] at (5.15,0.38) {one call at a time};
+\blob{(5.15,1.8)}{1.85}{1.05}{figorange}{(0.05,0)}
+\node[font=\scriptsize\bfseries] at (5.15,2.08) {14B};
+\node[badge] at (6.08,2.86) {1};
+% its answer, token by token
+\node[rectangle callout, draw=black!85, fill=white, line width=0.8pt, minimum width=4.05cm, minimum height=0.86cm,
+  callout absolute pointer={(6.08,2.08)}] at (8.6,1.36) {};
+\begin{scope}[shift={(7.16,1.56)}]
+  \node[token, fill=figorange!70] (t1) at (0,0) {It};
+  \node[token, fill=figorange!58, right=0.6mm of t1] (t2) {is};
+  \node[token, fill=figorange!46, right=0.6mm of t2] (t3) {likely};
+  \node[token, fill=figorange!34, right=0.6mm of t3] (t4) {a};
+  \node[token, fill=figorange!22, right=0.6mm of t4] (t5) {child};
+  \node[token, fill=white, dashed, right=0.6mm of t5] (t6) {\dots};
+\end{scope}
+\node[lbl, text=black!70] at (8.6,1.14) {answer cutoff $d_j-\mu$};
+\node[badge] at (10.58,1.79) {3};
+% what the accelerator ran (schematic)
+\begin{scope}[shift={(0,2.95)}]
+  \node[lbl, anchor=east, text=black!70] at (6.95,0.0) {GPU};
+  \draw[->, black!60] (7.0,-0.15) -- (10.6,-0.15) node[right, inner sep=1pt, font=\scriptsize] {$t$};
+  \path[chunkseg] (7.05,-0.15) rectangle (9.4,0.15); \node[font=\scriptsize] at (8.22,0) {LLM call};
+  \path[brakeseg] (9.4,-0.15) rectangle (9.78,0.15); \node[font=\scriptsize, text=white] at (9.59,0) {B};
+  \draw[release] (7.7,-0.62) -- (7.7,-0.15);
+  \draw[deadline] (8.85,0.45) -- (8.85,0.15);
+  \draw[miss] (9.5,0.27) -- ++(0.18,0.18) (9.5,0.45) -- ++(0.18,-0.18);
+  \node[lbl, anchor=east, text=black!70, align=right] at (7.64,-0.55) {brake\\released};
+  \node[lbl, anchor=south, text=figred!90!black] at (8.85,0.43) {deadline $D_B$};
+  \draw[|<->|, figred!90!black, line width=0.5pt, >={Stealth[length=2.5pt,width=2.5pt]}] (7.72,-0.33) -- (9.4,-0.33);
+  \node[lbl, anchor=north, text=figred!90!black] at (8.56,-0.36) {waits};
+\end{scope}
+% the late brake job reaches the street
+\draw[->, figred!90!black, line width=0.9pt] (9.62,3.47) .. controls (9.62,4.55) and (8.95,4.85) .. (8.8,5.62);
+\node[lbl, text=figred!90!black, anchor=west] at (9.7,4.75) {late brake};
+% =====================================================================  why sharing is hard
+\node[hdr] at (11.3,8.45) {Why sharing is hard};
+% 1: no preemption
+\draw[card] (11.3,6.3) rectangle (17.25,8.05);
+\node[badge] at (11.42,8.02) {1};
+\node[font=\footnotesize\bfseries, anchor=base west, inner sep=0pt] at (11.72,7.72) {No preemption};
+\node[body=3.95cm] at (11.48,7.55) {A one-shot LLM call holds the accelerator until it ends, so a brake job released meanwhile waits until that call returns.};
+\draw[->, black!60, line width=0.4pt] (15.6,6.78) -- (17.12,6.78);
+\path[chunkseg] (15.65,6.78) rectangle (16.7,7.08);
+\path[brakeseg] (16.7,6.78) rectangle (16.98,7.08);
+\draw[deadline] (16.45,7.42) -- (16.45,7.08);
+\draw[miss] (16.77,7.2) -- ++(0.15,0.15) (16.77,7.35) -- ++(0.15,-0.15);
+\draw[ink, line width=1pt] (16.04,7.26) -- (16.04,7.36) arc (180:0:0.1) -- (16.24,7.26);
+\filldraw[fill=black!75, draw=black!85, line width=0.6pt, rounded corners=0.3mm] (15.98,7.1) rectangle (16.3,7.3);
+\fill[white] (16.14,7.2) circle (0.03);
+% 2: deadline inheritance
+\draw[card] (11.3,4.35) rectangle (17.25,6.1);
+\node[badge] at (11.42,6.07) {2};
+\node[font=\footnotesize\bfseries, anchor=base west, inner sep=0pt] at (11.72,5.77) {Deadline inheritance};
+\node[body=3.95cm] at (11.48,5.6) {Inline cascades order escalations by their decision deadlines, so an old escalation can run before a newer brake job.};
+\miniblob{(15.85,4.95)}{figred}{(0.02,0)}
+\miniblob{(16.35,4.95)}{figorange}{(0.02,0)}
+\chip{(16.95,5.12)}{0.13}
+\draw[->, black!65, line width=0.6pt] (16.58,5.12) -- (16.74,5.12);
+\node[lbl, text=black!70] at (16.66,5.42) {EDF};
+\node[lbl, anchor=north] at (15.85,4.93) {new};
+\node[lbl, anchor=north] at (16.35,4.93) {old};
+% 3: no WCET
+\draw[card] (11.3,2.4) rectangle (17.25,4.15);
+\node[badge] at (11.42,4.12) {3};
+\node[font=\footnotesize\bfseries, anchor=base west, inner sep=0pt] at (11.72,3.82) {Token count and elapsed time};
+\node[body=3.95cm] at (11.48,3.65) {A cap limits new tokens per call. The deadline test also needs an elapsed-time bound covering runtime and model switches.};
+\filldraw[fill=figorange!40, draw=figorange!80!black, line width=0.6pt] (15.65,2.85) .. controls (15.78,3.75) and (15.98,3.75) .. (16.12,3.2)
+  .. controls (16.35,2.95) and (16.75,2.9) .. (17.05,2.87) -- cycle;
+\draw[->, black!60, line width=0.4pt] (15.6,2.85) -- (17.15,2.85);
+\draw[black!70, dash pattern=on 1.5pt off 1pt, line width=0.5pt] (15.93,2.85) -- (15.93,3.62);
+\draw[figred!90!black, line width=0.8pt] (17.0,2.75) -- (17.0,3.15);
+\node[lbl, anchor=north] at (15.93,2.8) {median};
+\node[lbl, anchor=south east, text=figred!90!black] at (17.16,3.66) {time bound};
+% the question
+\draw[goofy, draw=figblue, fill=figblue!6] (11.3,0) rectangle (17.25,2.2);
+\filldraw[fill=figpink!45, goofy, rounded corners=1.6mm] (11.62,0.2) rectangle (12.28,1.15);
+\filldraw[fill=figpink!45, ink] (11.95,1.5) circle (0.32);
+\eye{(11.83,1.56)}{0.1}{(-0.035,0.04)}\eye{(12.07,1.56)}{0.1}{(-0.035,0.04)}
+\node[font=\large\bfseries, text=figblue] at (12.43,1.9) {?};
+\node[body=4.45cm, font=\footnotesize] at (12.6,1.95) {\textbf{The question}\\[1pt] Can the robot keep asking the large model without missing a brake deadline?\\[2pt] {\color{figblue}\textbf{This paper:\ \DIA{}}}};
+\end{tikzpicture}%

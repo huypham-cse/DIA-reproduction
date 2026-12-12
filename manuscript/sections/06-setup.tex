@@ -1,0 +1,90 @@
+\section{Experimental setup}\label{sec:setup}
+
+We ask five questions. \textbf{RQ1}~(hard deadlines): does \DIA{} keep hard deadlines where cascades miss them? \textbf{RQ2}~(timing): how short can a certified deadline be? \textbf{RQ3}~(robustness): what happens when the measured bounds break? \textbf{RQ4}~(cost): what does isolation cost, and what are promises worth? \textbf{RQ5}~(fidelity): does the simulator predict the live system?
+
+\paragraph{Platform} Sessions~1--2 ran on an Apple M5 Max (18 cores, 64\,GB, macOS~26.5, Ollama~0.30.8) and Session~3 on a second M5 Max (\SesThreeMemGB\,GB, macOS~\SesThreeMacOS, Ollama~\SesThreeOllama). We do not pool results from the two machines. Load, loaded models and GPU utilisation were logged every second.
+
+\paragraph{Workload and models} The workload consists of commands to a home robot from the HWU64 dataset~\cite{liu2021benchmarking} (CC~BY~4.0). We use a balanced sample of \NumItems{} utterances in 18 classes and split it into the calibration sets $\mathcal A$ and $\mathcal B$ (one sixth each) and a test pool. The fast tier is \texttt{qwen2.5:3b-instruct}~\cite{qwen2025}, whose confidence is the probability of its label token~\cite{kadavath2022language}. It classifies \FastAccPct\% of the commands correctly. The large tier is \texttt{qwen2.5:14b}. The historical chunked calibration writes one sentence of reasoning and then the answer, with a nominal cap of 80 tokens ($\le11$ chunks of $k=\ChunkK$ tokens; we measured a median of \NMed{} and a maximum of \NMax{} chunks). The precision-targeted threshold rule~\cite{ratul2026accuracy} gives $\theta=\ThetaVal$, which marks 75 of 168 split-$\mathcal A$ inputs as uncertain (\EscRatePct\%). Across the full \NumItems{} utterances, \EscN{} fall below the same threshold, including the \TTwoN{} uncertain split-$\mathcal B$ inputs used for the held-out service calculation. The remaining test pool supplies the simulated inputs. The monitor threshold was fixed at $h=6$ before the sensitivity sweep. On the uncertain inputs, the 14B model is correct on \EscLargeAccPct\%, against \EscFastAccPct\% for the fast tier.
+
+\paragraph{Brake proxy} The periodic brake task uses a 0.5B \texttt{qwen2.5} model with the fixed prompt ``Obstacle ahead? Answer yes or no.'' and emits one token. It measures inference timing, not perception, actuation or closed-loop robot safety.
+
+\begin{table*}[pos=t]
+\centering\small
+\caption{Evidence map. Historical and revised runs use separate executor semantics and calibrations.}\label{tab:evidence-map}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
+Evidence & Purpose & Scope\\\midrule
+Historical simulations & Dispatch order and service trade-offs & Historical traces, fixed test pool and sampled timings\\
+Historical Sessions 1--2 & Dispatcher costs, wide-margin service and replay & First machine with historical stopping and server-release rules\\
+Historical Session 3 & Load, interference and chunk-size sweeps & Second machine with its own calibration\\
+Revised no-server cohort & Chunk comparison and paired interference contrasts & Common stopping rules, nine calibration logs and fifteen evaluations\\
+Revised sizing grid & Test the configured promise gate & Analytic grid check, with zero live promise-service evaluations\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Two executor versions} Sessions~1--3 and the trace-driven simulations use historical traces. Their calibration and live generation had different stopping rules. The revised executor shares one cumulative 80-token, EOS/short-chunk and answer-pattern contract across both paths. Section~\ref{sec:revised} reports its chunk-size and interference experiments.
+
+\paragraph{New cohort} The revised no-server cohort (v4) used commit \texttt{eef2293}. It completed fifteen evaluations after nine calibration logs: six inherited unchanged from one audited parent, three newly collected at $k=16$. All bounds retain the 20\% margin and allowances use split $\mathcal A$ only. Common chunk runs used $T_I=1.5$\,s, $T_B=D_B=1.5$\,s, $D_F=3$\,s and $D=6$\,s, with two repetitions per $k$. The injection triplets used $k=8$, $T_I=0.75$\,s, $T_B=D_B=1.35$\,s and the same $D_F,D$, with the co-runner scheduled in $[40,80]$\,s. The three policies share the stream and configuration within each triplet. The revised-executor section of the supplement reports every outcome and actual co-runner count.
+
+\paragraph{Configurations} Three 120-s calibration runs of the dispatcher (\DIA{}+G, AccIDK-EDF, FIFO) give the in-situ bounds (Section~\ref{sec:calib}; supplementary Table~S25). Table~\ref{tab:config} lists the two historical configurations. The \emph{live configuration} names a historical parameter set chosen by grid search to be admissible also for \DIA{}+G, and Sessions~1--2 and, unless stated otherwise, all simulations use it. The \emph{tight configuration} is admissible for \DIA{} but not for \DIA{}+G.
+
+\begin{table}[pos=t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Parameters of the live and tight configurations. The tight configuration admits no promise server; the parameters below the line are shared.}\label{tab:config}
+\begin{tabular}{@{}lll@{}}\toprule
+ & Live & Tight\\\midrule
+Job period & $T_I=\TI$\,s & $T_I=\TightTI$\,s\\
+Brake task & $T_B=D_B=\DB$\,s & $T_B=D_B=\TightDB$\,s\\
+Promise server & $Q=\QVal$\,s, $P=\PVal$\,s & --\\
+ & $U_s=\UsVal$, $m=\MChunks$ & \\\midrule
+Deadlines & \multicolumn{2}{l}{$D_F=\DF$\,s, $D=\Dval$\,s, $\mu=0.05$\,s}\\
+Chunk, threshold & \multicolumn{2}{l}{$k=\ChunkK$ tokens, $\theta=\ThetaVal$}\\
+Allowance & \multicolumn{2}{l}{$\beta=\AllowBeta$, $\delta=\DeltaVal$, $\hat n=\AllowChunks$ chunks}\\
+CUSUM, safe mode & \multicolumn{2}{l}{$h=\CusumH$, $T_{\mathrm{safe}}=\SafeHold$\,s}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Live sessions} Sessions~1--2 executed randomised 120-s runs, five per policy, under an exclusive-access protocol. In additional injection runs, a rogue client bypassed the dispatcher and sent back-to-back requests to the 14B model during $[40,80]$\,s. Another experiment that shared the first machine was paused before each run, and no foreign model was loaded. The mean GPU utilisation was \GpuLiveMean\%, and the mean load per run ranged from \LoadLiveMin{} to \LoadLiveMax{} because of CPU jobs of other users. Session~3 calibrated the second machine in situ ($C_B=\SesThreeCB$, $C_F=\SesThreeCF$, $\qbar=\SesThreeQbar$\,s). It then set $T_B=D_B$ to the shortest deadline certified without the server (\SesThreeDBmin\,s) for $T_I=1.5$, $1.0$ and $0.75$\,s (levels L2--L4), and to twice this deadline for $T_I=1.5$\,s (L1). Each level had one hard-only run and \SesThreeRunsPerLevel{} runs each of \DIA{} and Hard-first BG, paired by input stream. At L4, \SesThreeInjRuns{} further pairs had a 14B co-runner during $[40,80]$\,s. The 40 nominal comparison runs comprise 20 runs of each design, excluding four hard-only controls; the remaining six runs are the three injected-load pairs. Run order was randomised; uncontrolled desktop activity remained a source of variation. The historical total is 105 live runs across policies and configurations: 49 in Sessions~1--2, 50 in the load sweep and six in the chunk sweep. A live chunk-size sweep then re-measured all uncertain inputs for $k\in\{4,8,16\}$, recalibrated the bounds and ran two \DIA{} runs per $k$, all with $D_B=1.5$\,s.
+
+\paragraph{Simulation} For each configuration, a trace-driven simulator replays the measured per-item data with in-situ execution times, for \NSeeds{} seeds of \HorizonS\,s each. Jobs arrive every $T_I(1+U[0,0.2])$. Table~\ref{tab:scen} defines the eleven scenarios. Overrun stress and the co-runner violate (A1)/(A2) on purpose.
+
+\begin{table}[pos=t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Simulated scenarios.}\label{tab:scen}
+\begin{tabular}{@{}lL{0.66\linewidth}@{}}\toprule
+Scenario & Input stream or platform behaviour\\\midrule
+i.i.d. & independent draws from the test pool\\
+Burst & bursts of \BurstLen{} uncertain inputs every 60\,s\\
+Hard burst & bursts from the top quartile of $N$ or of 14B errors\\
+Correlated & a Markov-correlated source\\
+Drift & the uncertain fraction ramps up to 0.8, and $N$ is scaled by \DriftScale{} after 450\,s\\
+Prompt drift & a real drift between two measured prompts\\
+Overload & all inputs uncertain\\
+Scarce slack & a soft tenant that needs \TenantPct\% of the accelerator, ranked above background escalation\\
+Overrun stress & all segments $\times$\StressF{} for \StressLen\,s every \StressEvery\,s, with \StressRe\% re-prefills\\
+LLM co-runner & 14B chunks $\times$2.5 for 40\,s every \StressEvery\,s\\
+Label-only & the large model outputs only the label\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Policies} Table~\ref{tab:policies} summarises the eight policies. All of them share the accelerator, the contract~\eqref{eq:commit} and $\theta$. \emph{FIFO} escalates with one-shot calls and serves all jobs in release order, without isolation. \emph{AccIDK-EDF} applies the thresholds of Ratul et al.~\cite{ratul2026accuracy} with inline chunked escalation under EDF with the decision deadline, and \emph{Mean-budget} adds a token bucket at the calibrated mean escalation rate. \emph{Fast-only} never escalates. \emph{Hard-first BG} is \DIA{} without safe mode, and \emph{\DIA{}+G} adds the promise lane. \emph{\DIA{}+GR} (simulation only) also lets the server serve background escalations. Because this violates the budget hypothesis of Lemma~\ref{lem:finish}, we report \DIA{}+GR for service only. Supplementary Table~S7 compares variants of the reservation design. Its one-shot variant also bypasses the finish-bound admission check in nominal mode. A one-shot call served only at background priority and a slack-stealing scheduler would provide additional comparisons. The main comparisons also include a chunked inline cascade (AccIDK-EDF) and a hard-first scheduler with suspension disabled (Hard-first BG).
+
+\begin{table}[pos=t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Compared policies.}\label{tab:policies}
+\begin{tabular}{@{}lL{0.46\linewidth}cc@{}}\toprule
+Policy & Escalation & \makecell{Safe\\mode} & Promises\\\midrule
+FIFO & one-shot calls; all jobs in release order & -- & --\\
+AccIDK-EDF & inline chunks under EDF with the decision deadline & -- & --\\
+Mean-budget & as AccIDK-EDF, admitted by a token bucket & -- & --\\
+Fast-only & none & -- & --\\
+Hard-first BG & chunks below the hard path & -- & --\\
+\DIA{} & chunks below the hard path & yes & --\\
+\DIA{}+G & promise server, otherwise chunks below the hard path & yes & yes\\
+\DIA{}+GR & as \DIA{}+G; the server also serves background escalations & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Statistics} Simulations use \NSeeds{} seeds per configuration, paired by seed. We report means with 95\% bootstrap confidence intervals (CIs; 2000 resamples) and, as the effect size, the paired difference to \DIA{} with its bootstrap CI. For the main policies, exact two-sided Wilcoxon tests against \DIA{}, Holm-corrected within each scenario, assess these differences (supplementary Tables~S11--S12). Policies with identical outcomes enter a family once, and with ten seeds the smallest attainable $p$ is 0.002. The sampling unit of each simulation interval is the seed, which re-samples one fixed test pool and the measured timing distributions. Calibration uncertainty is assessed over \CovSplits{} random $\mathcal A/\mathcal B$ splits for Theorem~\ref{thm:service} and over \SplitN{} full-pipeline splits for the headline metrics (supplementary Section~S8). These splits overlap and are therefore not independent. The historical injection study has three pairs of runs and the revised study has three triplets. We report the contrasts by repetition because jobs within a run share the same workload and interference. All empirical quantiles use the zero-based order statistic $x_{\lfloor p(n-1)+0.5\rfloor}$ without interpolation; we retain sample counts and maxima beside tail summaries.

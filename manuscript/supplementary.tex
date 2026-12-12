@@ -1,0 +1,291 @@
+% Supplementary material, set in the single-column variant of the main text's CAS class (its wide per-run tables
+% need the full width) with the same faces: Charis SIL text, STIX mathematics, serif captions and tables.
+% Build main.tex first: the supplement refers to main-text sections, equations, figures and tables through xr-hyper.
+\documentclass[a4paper]{cas-sc}
+\ExplSyntaxOn
+\bool_gset_true:N \g_stm_nologo_bool
+\ExplSyntaxOff
+\usepackage{CharisSIL}
+\renewcommand*{\sfdefault}{\rmdefault}
+\usepackage[scaled=.85]{inconsolata}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{adjustbox,tabularx,ragged2e,longtable}
+\usepackage{needspace}
+\usepackage[section]{placeins}% each section flushes its own tables, without a forced page break
+\usepackage{xr-hyper}
+\newcommand{\qbar}{\bar q}
+\newcommand{\dbf}{\mathrm{dbf}}
+\newcommand{\DIA}{\textup{DIA}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\input{generated/macros.tex}
+\externaldocument[][nocite]{main}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\makeatletter\@secpenalty=0
+% pages holding only tables: stack them from the top with the normal float gap (LaTeX spreads them by default)
+\setlength{\@fptop}{0pt}\setlength{\@fpsep}{\floatsep}\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\input{author-style}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\shorttitle{Brake First, Think Later: supplementary material}
+\shortauthors{Huynh-Gia-Huy Pham et al.}
+\title[mode=title]{Supplementary material for ``Brake First, Think Later: Deadline Isolation for LLM Escalation on a Shared Edge Accelerator''}
+\author{Huynh-Gia-Huy Pham}
+\author{Hoang-Minh-Long Ho}
+\author{Minh-Hieu Le}
+\author{Xuan-Bach Le}
+\begin{abstract}
+This supplement extends the survey of related work, gives the full proofs of the analysis, and reports in full the traces, simulations and live runs behind the results of the main text. Section, table, figure and equation numbers without the prefix S refer to the main text.
+\end{abstract}
+\maketitle
+\hypersetup{pdfauthor={Huynh-Gia-Huy Pham, Hoang-Minh-Long Ho, Minh-Hieu Le, Xuan-Bach Le}}
+
+The historical sections retain their original generation rules and interpretation. Section~\ref{sec:s-v4} separately reports the completed revised-executor no-server cohort. Neither the historical service frequencies nor the new no-server runs validate revised-executor promise service. All six historical chunk-sweep runs used $D_B=1.5$\,s, independently of their analytic grid minima.
+
+\Needspace{8\baselineskip}
+\section{Extended related work}\label{sec:s-related}
+Four lines of work meet in this paper: classical real-time mechanisms for serving optional work next to hard tasks, real-time inference on shared accelerators, scheduling of generative-model serving, and cascades that escalate uncertain inputs to a larger model. We discuss them from the most general to the closest, and then the statistical tools behind the optional promise. Table~\ref{tab:related} of the main text compares the closest designs by the contract they offer and the timing evidence they assume, rather than by feature checkboxes.
+
+\paragraph{Serving optional work next to hard tasks}
+Executing soft work in the background or in slack stolen below hard tasks is classic~\cite{lehoczky1992slack,buttazzo2011hard}. Aperiodic servers bound the interference of such work: sporadic, deferrable and total-bandwidth servers~\cite{sprunt1989sporadic,strosnider1995deferrable,spuri1996tbs,ghazalie1995aperiodic}, the constant-bandwidth server and its resource-reservation analysis~\cite{abeni1998cbs,abeni2004resource}, bandwidth reclaiming~\cite{lipari2000grub}, and compositional resource models~\cite{shin2003periodic}; reservations are available in Linux~\cite{lelli2016deadline} and have been analysed for ROS~2 processing chains~\cite{casini2019ros2}. Non-preemptive execution of bounded length is handled by limited-preemptive EDF analysis~\cite{baruah1990preemptively,george1996nonpreemptive,baruah2005limited,buttazzo2013limited}, and placing preemption points is a design problem of its own~\cite{bertogna2011preemption}. Dropping or degrading less important work after an overrun is a mode change~\cite{real2004mode} of the mixed-criticality kind~\cite{vestal2007,baruah2012edfvd,burns2017survey}; later work degrades rather than drops low-criticality service~\cite{liu2016degraded}, manages low-criticality budgets at runtime~\cite{gu2019budget}, and analyses functional mode changes with task degradation~\cite{sundar2022functional}. Probabilistic variants bound failure probabilities instead of assuming deterministic budgets~\cite{guo2015edf,draskovic2021schedulability,guan2025wcdfp}. The default \DIA{} design is background service of escalation chunks, its correctness argument is a direct instance of the limited-preemptive test, and choosing the chunk size is the counterpart of preemption-point placement. These works take execution budgets as given, typically worst-case execution times~\cite{wilhelm2008wcet} or probabilistic bounds~\cite{cucugrosjean2012mbpta,davis2019survey}. We instead feed the test with maxima measured inside the running dispatcher, and our safe mode is triggered by a violation of those \emph{measured} bounds, not by a criticality-level WCET.
+
+\paragraph{Real-time inference on shared accelerators}
+Real-time GPU management schedules or preempts accelerator work so that critical tasks meet deadlines~\cite{kato2011timegraph,elliott2013gpusync,capodieci2018gpu}. For neural networks, frameworks supervise concurrent streams~\cite{zhou2018s3dnn}, assign CUDA streams to kernels to meet schedulability on embedded GPUs~\cite{pang2023cudastream}, schedule individual layers across CPU and GPU with worst-case timing guarantees~\cite{kang2021lalarand}, swap memory objects without compromising timing guarantees~\cite{kang2024rtswap}, and coordinate elastic kernels of mixed-critical tasks on edge GPUs~\cite{zhao2023miriam}. Others trade accuracy for execution time, through approximation-aware networks and dynamically induced sub-networks~\cite{bateni2018apnet,lee2020subflow} or input resizing for criticality-based perception~\cite{hu2022resize}. Systems work pursues predictable latency and fine-grained sharing: Clipper and Clockwork for model serving~\cite{crankshaw2017clipper,gujarati2020clockwork}, Paella's software-defined kernel scheduling~\cite{ng2023paella}, Orion's interference-aware operator-level sharing~\cite{strati2024orion}, and REEF, which preempts best-effort kernels at microsecond scale to serve real-time DNN tasks~\cite{han2022reef,han2025reeftocs}. Recent position papers argue for task models that reflect AI workloads and accelerator characteristics~\cite{abdeddaim2025directions}, for GPUs as real-time AI accelerators~\cite{bakita2025gpu}, and for scheduling that accounts for logical dependences between ML tasks~\cite{yuhas2025state}. Hummingbird~\cite{hu2026hummingbird} splits low-priority GPU kernels to support SLO-oriented sharing. DIA instead uses completion of an entire token-capped call as its dispatch point. Porting this design requires compatible continuation and completion semantics, control over calls competing for the accelerator, and defensible elapsed-time bounds.
+
+\paragraph{Scheduling generative-model serving}
+Datacentre LLM serving reorganises decoding to trade throughput against latency: iteration-level scheduling~\cite{yu2022orca}, paged KV-cache management~\cite{kwon2023vllm}, chunked prefills~\cite{agrawal2024sarathi}, prefill/decode disaggregation for latency objectives~\cite{zhong2024distserve}, live migration between instances~\cite{sun2024llumnix}, fair sharing among clients~\cite{sheng2024fairness}, token-level preemption~\cite{wu2023fastserve}, and adaptive preemption that protects inter-token latency~\cite{wang2026vollm}. Because output length is unknown in advance, several schedulers predict it or its rank~\cite{zheng2023response,jin2023s3,fu2024ltr} or make preemption robust to prediction error~\cite{xiao2026rpsc}. Closer to embedded real-time concerns, RT-LM uses input uncertainty to manage LM response times~\cite{li2023rtlm}, RTiL combines a lightweight and a powerful LLM to make inference on memory-constrained GPUs practical~\cite{niu2024rtil}, and AdMix co-locates best-effort DNN inference with latency-sensitive LLM serving while preserving its service-level objectives~\cite{li2026admix}. These systems optimise latency, throughput, fairness or SLO attainment of the language-model requests themselves and evaluate them empirically. In \DIA{} the language model is the \emph{optional} work: our token-capped chunks play the role of their preemption units, but the property we analyse is the deadline of co-located hard tasks, with the chunk bound entering a schedulability test. An output-length predictor could replace our calibrated allowance.
+
+\paragraph{Cascades and escalation}
+Cascades answer easy inputs with a cheap model and defer the rest, from early detectors~\cite{viola2001cascade} and early-exit networks~\cite{teerapittayanon2016branchynet} to specialised video cascades~\cite{kang2017noscope}; anytime and imprecise computations offer the same accuracy-for-time trade-off at the task level~\cite{zilberstein1996anytime,liu1991imprecise}. For language models, FrugalGPT, AutoMix and Hybrid LLM route queries to larger models on predicted difficulty or self-verification~\cite{chen2024frugalgpt,aggarwal2024automix,ding2024hybridllm}, and deferral rules for generative cascades have been studied with token-level uncertainty~\cite{gupta2024cascades}; their objective is cost and quality, not deadlines. IDK cascades~\cite{wang2018idk} received a real-time theory from Baruah and colleagues: scheduling multistage cascades with a deterministic last stage~\cite{baruah2021multistage}, optimal ordering under deadlines~\cite{baruah2023ordering}, expected time to success under arbitrary dependences~\cite{abdelzaher2023arbitrary}, robust and fault-tolerant synthesis~\cite{baruah2023robustidk,baruah2024ftidk} and hazard perception~\cite{abdelzaher2023hazard}. These works provision stages by their WCETs. Closest to us, Ratul, Guo and Yang~\cite{ratul2026accuracy} select per-stage confidence thresholds to reach a target precision and minimise expected inference time on a Jetson; their evaluation is per input, without contending jobs. We reuse their threshold rule for every policy (\emph{AccIDK}) and ask what happens when such a cascade shares an accelerator with hard tasks while its escalation stage is a generative model whose execution time depends on its output length.
+
+\paragraph{Statistical promises and monitoring}
+The optional promise lane uses finite-sample binomial bounds~\cite{clopper1934} in the spirit of distribution-free calibration~\cite{vovk2005algorithmic,angelopoulos2023gentle}, which has been extended to generative language models~\cite{quach2024conformal}, to the control of expected losses~\cite{angelopoulos2024crc} and to runtime verification of cyber-physical systems~\cite{lindemann2023conformal}; uniform bounds such as the DKW inequality~\cite{massart1990dkw} serve the same purpose for distribution functions. Confidence-based abstention~\cite{chow1970optimum,geifman2017selective} and calibration~\cite{guo2017calibration} motivate thresholding a fast model's confidence, and shift detection follows the CUSUM test~\cite{page1954cusum}. These tools give marginal guarantees over an input distribution. We use them only for the optional service, conditional on a nominal mode and independence assumptions, and never for the hard path.
+
+\paragraph{Runtime assurance}
+Simplex-style architectures switch to a verified fallback when an advanced controller misbehaves~\cite{sha2001simplex,bak2011sandboxing,desai2019soter,mehmood2022blackbox,wan2026generator}. They address \emph{state} safety and largely assume that the fallback runs on time; \DIA{} addresses that timing for the case in which the advanced component is a generative model sharing the processor.
+
+\needspace{0.45\textheight}% a section that opens with a table starts a new page unless heading and table fit
+\Needspace{8\baselineskip}
+\section{Isolated per-request traces}\label{sec:s-traces}
+\begin{table}[pos=h]\centering\small
+\caption{Isolated single-model per-request traces on \NumItems{} HWU64 commands (Apple M5 Max, shared machine). Cold = median latency of the first request after unloading the model. The 0.5B row is text classification, whereas the brake proxy uses a fixed one-token query.}\label{tab:s-traces}
+\adjustbox{max width=\textwidth}{\input{generated/tab_traces.tex}}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Proofs}\label{sec:s-proofs}
+
+
+\paragraph{Proof of Theorem 1}
+Suppose some job of $\mathcal H'$ misses its deadline, and let $t_d$ be the earliest missed deadline. Call a job \emph{pending} at $t$ if it has been released, is unfinished, and has deadline $\le t_d$. A server job counts as pending from its release until it ends; by rule (S3) it is pending only while it has queued work and budget $\ge\qbar$, so it can always execute. Let $t_0$ start the final busy interval for jobs due by $t_d$, taking releases at $t_0$ as part of the interval and starting from an initially empty system. Each such job contributing demand in this interval was released at or after $t_0$. In particular, the missed job's relative deadline is at most $L=t_d-t_0$.
+
+\emph{Work in $(t_0,t_d]$.} At every instant of $(t_0,t_d]$ some job is pending. The dispatcher selects by EDF at segment boundaries and starts background-lane or tenant segments only when no hard or server job is ready. Hence no segment with deadline $>t_d$ \emph{starts} in $(t_0,t_d]$, and the accelerator is never idle there. The executed work consists of (i) at most one segment that started before $t_0$ and has deadline $>t_d$. This is either a chunk (server job with later deadline, background lane or tenant), of length $\le\qbar$ by (A2), or a hard job with deadline $>t_d$ released before $t_0$, hence with $D_i>L$. Either way (i) is at most $B(L)$. (ii) Jobs of $\mathcal H$ released in $[t_0,t_d-D_i]$, of total length at most $\sum_{\tau_i\in\mathcal H}\dbf_i(L)$ by (A1) and (A3). (iii) With the promise lane, server jobs released in $[t_0,t_d-P]$. They are separated by at least $P$ (rule S4), and each consumes at most $Q$, because a chunk starts only if $c_s\ge\qbar$ and is at most $\qbar$ long (rule S2 and A2). Their total is therefore at most $\dbf_S(L)$. Since a job with deadline $t_d$ is unfinished, $L<B(L)+\sum_{\mathcal H'}\dbf_i(L)$.
+
+\emph{Testing set.} The missed job gives $L\ge\min_{\mathcal H'}D_i$. First suppose $L\le L^\ast$ and take $L_k=\max\{\ell\in\mathcal T:\ell\le L\}$. Demand is constant from $L_k$ to $L$, and $B(L)\le B(L_k)$. Thus $B(L)+\sum_i\dbf_i(L)\le B(L_k)+\sum_i\dbf_i(L_k)\le L_k\le L$, contradicting the strict excess above. For $L>L^\ast$, the affine bound derived below gives $B(L)+\sum_i\dbf_i(L)\le B_{\max}+UL+V\le L$ directly. No step uses $\theta$, $\hat n$, $N_j$, the monitor or the admission decisions.
+
+
+\paragraph{Proof of Lemma 1}
+By Theorem~1 every server job ends by its deadline. While the queue is non-empty, a job ends only when $c_s<\qbar$. A budget $c$ executes at least $\lfloor c/\qbar\rfloor$ chunks, since after $i<\lfloor c/\qbar\rfloor$ chunks at least $c-i\qbar\ge\qbar$ remains. While backlogged, rule (S1) releases the next job exactly at the previous deadline, even if a segment is running at that instant, with deadline $P$ later and budget $Q$; Theorem~1 guarantees that this job also ends by its deadline. Each subsequent job therefore executes at least $m$ chunks by its deadline. If no job is active at $t$, the first release is at $\max(d_s,t)$ by (S1). Escalations ahead of $E_j$ execute at most their remaining allowances, because they are aborted when the allowance is exhausted or earlier at their commit instant. Later admissions queue behind $E_j$, and background work does not touch the budget. Counting $W+\hat n$ chunks at these rates gives $F$.
+
+
+\paragraph{Proof of Corollary 2}
+By Lemma~1 with $W=0$ and no active job, $F=\max(t,d_s)+\lceil\hat n/m\rceil P\ge r_j+\ell_F+\lceil\hat n/m\rceil P$, and admission requires $F\le r_j+D-\mu$. Substitute $P=Q/U_s\ge m\qbar/U_s$.
+
+
+\paragraph{Proof of Theorem 2}
+Condition on the allowance-selection set $\mathcal A$. Admission is a function of the system state at the trigger time, so by (E2) it is independent of $(N_j,Z_j)$, and $\Pr[N_j\le\hat n\wedge Z_j=1\mid\text{admitted}]=p:=\Pr[N\le\hat n\wedge Z=1]$. On $\{N_j\le\hat n\}$, Lemma~1 and the admission test~(\ref{eq:admit}) give completion by $d_j-\mu$. The commit rule~(\ref{eq:commit}) then commits the large-model label, which is correct iff $Z_j=1$. Given $\mathcal A$, $x\sim\mathrm{Bin}(|\mathcal B|,p)$, so $\underline p\le p$ with probability $\ge1-\delta'$.
+
+
+\paragraph{Proof of Proposition 2}
+Let input $0$ arrive at time $0$ and be uncertain with escalation demand $e$. The adversary releases no input in $(0,r')$ and input $1$ at $r'=D-D_F+\epsilon$ with $0<\epsilon<\min(C_F-\mu,\,D_F-\mu)$. This is legal because $r'\ge T_I$, and fast job 1 is released before escalation $0$ is dropped, because $r'<D-\mu$ by $D_F>\mu+\epsilon$. Fast job $0$ finishes at $C_F$, and escalation $0$ (deadline $D$) runs from $C_F$. At $r'$ the fast job of input $1$ has deadline $r'+D_F=D+\epsilon>D$, so EDF keeps running escalation $0$'s chunks. Escalation $0$ stays eligible at least until $D-\mu$ because $C_F+e\ge D-\mu$. A nonpreemptive chunk in progress at cutoff can only extend the wait. The second fast job therefore finishes no earlier than $D-\mu+C_F>D+\epsilon$ and misses. It triggers no escalation. Choose the next repetition after both jobs finish and at least $T_I$ after the second release. The processor is then idle, so the same construction gives one miss in each repetition. A count-based admission rule that admits escalation $0$ (one token suffices) leaves the construction unchanged. Neither $\hat p$ nor the mean escalation time enters it.
+
+
+\paragraph{Testing interval} For $L\ge L^\ast$ we have \[\textstyle\sum_i\dbf_i(L)\le\sum_i\big(C_iL/T_i+C_i\max(0,T_i-D_i)/T_i\big).\] The left-hand side of the test is then at most $B_{\max}+\sum_iC_i\max(0,T_i-D_i)/T_i+UL$, which is $\le L$ whenever \[L\ge\textstyle\big(B_{\max}+\sum_iC_i\max(0,T_i-D_i)/T_i\big)/(1-U).\] Hence checking $\mathcal T\cap(0,L^\ast]$ suffices.
+
+\paragraph{The server as a sporadic task} Rules (S1)--(S4), with releases at $\max(d_s,t_e)$ by a timer, make $\tau_S$ a sporadic task with minimum separation $P$, relative deadline $P$ and execution demand at most $Q$ per job. Rule (S2) never starts a chunk with $c_s<\qbar$, and every chunk is at most $\qbar$ long by (A2), so no job consumes more than $Q$. Rule (S3) discards residual budget below $\qbar$. This choice is deliberate. A standard CBS could be used instead, invoking the isolation property of Abeni and Buttazzo~\cite{abeni1998cbs,abeni2004resource}: in the processor-demand sense, the execution of server jobs released and due within any interval of length $L$ is at most $U_sL$, so the server can be accounted for like a task of utilisation $U_s$. This is a statement about the demand of jobs with deadlines in the interval, enforced by the budget and deadline-postponement rules. It is not a cap of $U_sL$ on the execution in every interval: a CBS with $Q=1$ and $P=2$ may execute for one time unit in its first unit-length interval. The CBS's postponed deadlines would then enter the analysis through this reservation bound rather than through the processor-demand criterion used here, and Lemma~1 would need a separate supply argument. The sporadic server~\cite{ghazalie1995aperiodic} gives up CBS's reclaiming. In \DIA{} that slack goes to the background lane anyway, and in exchange the server's deadlines are checked directly by the processor-demand criterion, which Lemma~1 needs.
+
+\paragraph{Arbitrary deadlines} The demand bound function $\dbf_i(L)=\max\{0,\lfloor(L-D_i)/T_i\rfloor+1\}C_i$ counts the jobs of $\tau_i$ with release and deadline in an interval of length $L$ for any $D_i$; the proof of Theorem~1 never uses $D_i\le T_i$, and $L^\ast$ uses $\max(0,T_i-D_i)$.
+
+\paragraph{Why background and tenant segments only block} Background-lane chunks and soft-tenant segments start only when no hard or server job is ready. In the proof of Theorem~1, such a segment can therefore execute in $(t_0,t_d]$ only if it started before $t_0$. It then contributes at most $\qbar$ to the blocking term $B(L)$.
+
+
+\needspace{0.45\textheight}
+\Needspace{8\baselineskip}
+\section{Admissible timing region and safe-mode hold}\label{sec:s-region}
+\begin{table}[pos=h]\centering\small
+\caption{Shortest admissible $T_B=D_B$ (s) by Theorem~1 with the in-situ bounds, $D_F=\DF$\,s, as a function of the job period $T_I$. (a) Evaluated grid, without the server (\DIA{}, Hard-first BG) and with the promise lane ($Q=m\qbar$, $P=Q/U_s$). ``--'': nothing admissible up to 20\,s. Lanes with $U_s<\UsThreshZero$ never promise (Corollary~2).}\label{tab:s-region}
+\adjustbox{max width=\textwidth}{\input{generated/tab_region.tex}}
+
+\medskip
+(b) Lanes near the Corollary~2 threshold ($Q=m\qbar$; minimum over $m\in\{1,2\}$). Lanes with $U_s\in[\UsThreshZero,\UsThresh)$ promise only if the actual trigger offset is short enough; at or above $\UsThresh$, admission still depends on hard schedulability and the finish-bound check at the actual trigger.
+
+\smallskip
+\input{generated/tab_region_band.tex}
+\end{table}
+\begin{table}[pos=h]\centering\small
+\caption{Historical safe-mode hold sensitivity for default \DIA{} in the wider-margin configuration ($T_I=\TI$\,s, $D_B=\DB$\,s). Each hold and scenario uses five seeds of \HorizonS\,s. Misses sum brake and fast jobs across seeds. Useful and Safe are the mean seed-level percentages of correct nonfallback decisions among all inputs and time spent in safe mode, respectively.}\label{tab:s-tsafe}
+\input{generated/tab_tsafe.tex}
+\end{table}
+
+\needspace{0.45\textheight}
+\Needspace{8\baselineskip}
+\section{Live-run details}\label{sec:s-live}
+\begin{table}[pos=h]\centering
+\caption{Historical live runs, all columns (mean$\pm$sd over runs; misses and exceedances summed; Safe = time in safe mode, n/a for runs that predate trigger logging, although the Session-1 \DIA{}+G injection run entered safe mode \InjDiaSafe{} times; $R_B$, $R_F$ pooled p99 / max; $^\ast$earlier server-release rule).}\label{tab:s-live}
+\adjustbox{max width=\textwidth}{\input{generated/tab_live_full.tex}}
+\end{table}
+\begin{table}[pos=h]\centering
+\caption{Historical in-dispatcher calibration on the first machine. Rows group individual segments by kind and preceding model. $n$ counts measured segments. Median, p99 and maximum are elapsed durations in seconds within each row.}\label{tab:s-trans}
+\small\input{generated/tab_transitions.tex}
+\end{table}
+\begin{table}[pos=h]\centering
+\caption{Historical nominal replay for 35 runs. The five tabulated policies each contribute five Session~1 runs. FIFO and Hard-first BG also each contribute five Session~2 runs. Cells are mean counts per run, with \NSeeds{} seeds for each replay.}\label{tab:s-fid}
+\small\input{generated/tab_fidelity.tex}
+\end{table}
+
+\needspace{0.45\textheight}
+\Needspace{8\baselineskip}
+\section{Simulation details}\label{sec:s-sim}
+\begin{table}[pos=h]\centering
+\caption{Historical wider-margin ablations (useful-correct \%, hard misses summed over \NSeeds{} seeds of \HorizonS\,s). The one-shot variant bypasses finish-bound admission in nominal mode. The variant without admission uses an effectively unlimited allowance and directs arrivals to the reserved lane.}\label{tab:s-abl}
+\adjustbox{max width=\textwidth}{\input{generated/tab_ablation.tex}}
+\end{table}
+\begin{table}[pos=h]\centering
+\caption{Historical wider-margin simulations (\NSeeds{} seeds of \HorizonS\,s per scenario). Utility $u_w$ is per input with scores $+1$ for a correct answer, $-w$ for a wrong commit and zero for fallback. Cells give seed means in percentage points with bootstrap half-widths.}\label{tab:s-util}
+\adjustbox{max width=\textwidth}{\input{generated/tab_utility.tex}}
+\end{table}
+\begin{table}[pos=h]\centering
+\caption{Simulated brake and fast-tier response times (s; maxima over 10 seeds of the per-run p99 and max; live configuration, $D_B=\DB$\,s, $D_F=\DF$\,s).}\label{tab:s-resp}
+\adjustbox{max width=\textwidth}{\input{generated/tab_resp_sim.tex}}
+\end{table}
+\begin{table}[pos=h]\centering
+\caption{Historical tight simulations ($T_I=\TightTI$\,s, $D_B=\TightDB$\,s) over \NSeeds{} seeds of \HorizonS\,s per scenario. Useful is mean correct nonfallback decisions as a percentage of all inputs, computed within each seed. Misses sum brake and fast misses across seeds.}\label{tab:s-tight}
+\adjustbox{max width=\textwidth}{\input{generated/tab_tight_full.tex}}
+\end{table}
+
+\input{generated/tab_main_readable.tex}
+\input{generated/tab_main_readable2.tex}
+
+\Needspace{8\baselineskip}
+\section{Counterfactual replay of the preliminary run}\label{sec:s-replay}
+Segment durations of a preliminary live run of DIA+G (preliminary configuration, heavy interference) replayed under every policy (simulation, 10 seeds).
+\begin{table}[pos=h]\centering
+\caption{Historical counterfactual simulation sampling durations from one disturbed preliminary run of \DIA{}+G. Each policy replays the recorded input stream using \NSeeds{} seeds and a 150-s horizon. Cells are mean counts per replay run of brake and fast misses and correct nonfallback decisions.}\label{tab:s-contam}
+\small\input{generated/tab_contam.tex}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Repeated calibration/test splits}\label{sec:s-splits}
+\begin{table}[pos=h]\centering
+\caption{Median and empirical [2.5\%, 97.5\%] percentiles of useful-correct (\%) over \SplitN{} overlapping full-pipeline splits (3 seeds $\times$ 600\,s; total hard misses in parentheses). Across splits, $\theta$ ranges over \SplitTheta, $\hat n\in\{\SplitNhat\}$ and $\underline p$ ranges over \SplitLower\%.}\label{tab:s-splits}
+\adjustbox{max width=\textwidth}{\input{generated/tab_splits.tex}}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Drift-monitor population}\label{sec:s-monitor}
+The specification (Section~\ref{sec:promise} of the main text) updates the CUSUM only when a \emph{promised} escalation finishes or exhausts its allowance; Theorem~2 covers exactly that population. An earlier version of the artifact also updated it when a background escalation finished. Background escalations carry no promise and are selected by the lane decision, so they are not a sample of the promised population. The code now follows the specification. Table~\ref{tab:s-monsens} compares the \DIA{}+G results before and after this alignment; the earlier outputs are archived unchanged with the artifact. Only the synthetic drift changed: the alarm came \AlarmDriftMin--\AlarmDriftMax\,s after the shift instead of earlier, and \DIA{}+G made more promises before it. The prompt-drift alarms (one in each of the \MonAlarmsPromptdriftNew{} runs) and the false alarms in the other scenarios (\MonFalseOld{} before, \MonFalseNew{} after) did not change. The default design does not use the monitor. No live run raised a drift alarm under either rule. Observing background escalations detects a drift earlier, but from a population selected by the lane decision, so its alarm no longer means that promises are being broken. The specified monitor trades detection speed for an alarm about the promised population; Section~\ref{sec:s-hsweep} shows how the threshold $h$ moves this trade-off.
+\begin{table}[pos=h]\centering\small
+\caption{Historical simulation of \DIA{}+G with the original monitor (Before) and the promise-only monitor (Promise only). Each scenario uses ten seeds at the wider-margin configuration. Kept counts timely answers regardless of label correctness.}\label{tab:s-monsens}
+\input{generated/tab_monitor_sens.tex}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Independence check for (E2)}\label{sec:s-indep}
+In the real system the trigger time of an escalation includes the fast model's latency for that input, so (E2) could fail if latency were related to output length $N$ or large-model correctness $Z$. Table~\ref{tab:s-indep} reports Spearman correlations and admitted-minus-background differences with two-sided permutation $p$-values (5000 permutations, fixed seed). The largest absolute correlation is \IndMaxAbsRho{} and the smallest reported permutation $p$-value is \IndMinP{}. These diagnostics did not detect the specified associations at the 5\% level. (E2) remains an assumption. The assumption differs from the dependence model of Abdelzaher et al.~\cite{abdelzaher2023arbitrary}, which captures dependence between the successes of the classifiers in a cascade; (E2) instead concerns independence between an escalated input's outcome and the scheduler's state when it is escalated.
+\begin{table}[pos=h]\centering\footnotesize
+\caption{Historical association diagnostics for (E2), with 5,000 permutations per comparison. Populations distinguish unique uncertain utterances, sampled live escalations and the Session~1 admission comparison.}\label{tab:s-indep}
+\adjustbox{max width=\textwidth}{\input{generated/tab_independence.tex}}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Finish-bound and tail-fidelity checks}\label{sec:s-checks}
+\paragraph{Finish bound} In the simulator, which implements the ideal serialised machine, every promise whose escalation needed at most its allowance finished by $d_j-\mu$ in all \FBNoOverrunScn{} scenarios without overruns (\FBNoOverrunWithin{} promises, \FBNoOverrunLate{} late). Under overrun stress and the co-runner, where (E1) fails, \FBOverrunLate{} of \FBOverrunWithin{} were late.
+
+\paragraph{Tail fidelity} Table~\ref{tab:s-tails} covers \FidTailRuns{} historical nominal campaign runs held out from timing calibration. It reports the mean of each run's 95th percentile by session, policy and task, as well as maxima and mean brake-segment duration. A typical run contains about 40 brake jobs, making its 99th percentile a single maximum. The calibration-based replay understates the AccIDK-EDF brake tail and overstates the FIFO brake tail. For AccIDK-EDF, substituting each evaluated run's own observed durations raises the mean brake $p_{95}$ from \FidTailAccidkBrakeSim{} to \FidTailAccidkBrakeOwn\,s, closer to the live \FidTailAccidkBrakeLive\,s. The result is consistent with timing-input mismatch contributing to the error. This diagnostic uses evaluation-run information. Temporal dependence or other modeling omissions could also account for the remaining gap. Across the other session--policy cells, the maximum absolute difference between mean live and own-duration replay $p_{95}$ is \FidTailOwnOtherBrakeMaxDiff\,s for brake and \FidTailOwnOtherFastMaxDiff\,s for fast, computed from unrounded run values.
+\begin{table}[pos=h]\centering\footnotesize
+\caption{Historical nominal response-time tails (s) per session and policy: mean over runs of the per-run 95th percentile, as live / replay with calibration durations / diagnostic replay with the run's own durations; maximum over runs, as live / calibration replay; mean brake segment duration in the live runs.}\label{tab:s-tails}
+\adjustbox{max width=\textwidth}{\input{generated/tab_fid_tails.tex}}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Drift-monitor threshold}\label{sec:s-hsweep}
+Table~\ref{tab:s-hsweep} reruns \DIA{}+G in every scenario, with the same seeds and inputs as the main campaign, for several CUSUM thresholds $h$. The paper uses $h=6$, fixed before this analysis; we report the trade-off and do not select $h$ from it. Lowering $h$ shortens the detection delay under the synthetic drift (\MonHFiveDriftMin--\MonHFiveDriftMax\,s at $h=5$ against \MonHSixDriftMin--\MonHSixDriftMax\,s at $h=6$) at the price of false alarms: \MonHFourFalse{} of \MonHNominalRuns{} nominal runs at $h=4$ and \MonHThreeFalse{} at $h=3$, where \MonHThreeEarly{} alarm also came before the shift. The smallest tested threshold without false alarms on this campaign is $h=\MonHMinClean$. Lowering $h$ did not reproduce the earlier monitor's delay behaviour without false alarms in this campaign. Negative delays denote alarms before the shift. The sweep illustrates the trade-off between observing more background outcomes and monitoring only the promised population.
+\begin{table}[pos=h]\centering\small
+\caption{Retrospective historical CUSUM threshold sweep for \DIA{}+G at the wider-margin configuration, with ten seeds of \HorizonS\,s per scenario. Alarm entries count runs with an alarm. Delays are ranges among those runs, in seconds relative to the shift, with negative values for pre-shift alarms. False-alarm denominators cover scenarios without a shift.}\label{tab:s-hsweep}
+\adjustbox{max width=\textwidth}{\input{generated/tab_monitor_h.tex}}
+\end{table}
+
+\Needspace{8\baselineskip}
+\section{Session 3: second machine}\label{sec:s-session3}
+Session~3 ran on a second Apple M5 Max (\SesThreeMemGB\,GB unified memory, macOS~\SesThreeMacOS, Ollama~\SesThreeOllama; the model digests are recorded with the data). The first machine had 64\,GB, so the two are different machines, and nothing is pooled across them. Both historical sweeps used the then-current drivers and designs and calibrated the machine themselves; every planned run is kept, including those with misses or overruns. Spotlight indexing (up to \SesThreeMdsMaxPct\% CPU) and other desktop processes were active throughout and are recorded in the incident logs; no foreign model was loaded. Tables~\ref{tab:s-l3levels}--\ref{tab:s-l3runsb} give the load sweep in full: the configuration of every level, every group, and every run. Table~\ref{tab:s-ksweep} gives the chunk-size sweep and Table~\ref{tab:s-l3kruns} its individual runs. The shortest certifiable brake deadline without the server was the same for every $T_I\in\{\KSwRegionTIs\}$\,s. The dispatcher runs used the configuration sized by the same grid search as the live configuration, whose shortest grid deadline ($D_B=\KSwEightSizedDB$\,s) admitted every $k$; their zero misses therefore say nothing about the shortest deadlines, which the load sweep tests at $k=8$.
+\begin{table}[pos=h]\centering\small
+\caption{Historical Session~3 chunk-size sweep. Allowances, pooled chunk counts and median durations come from re-measuring uncertain inputs. Minimum $D_B$ is the shortest grid point passing the sufficient test with the in-situ bounds. Actual misses are totals over two runs per $k$ at $D_B=1.5$\,s.}\label{tab:s-ksweep}
+\adjustbox{max width=\textwidth}{\input{generated/tab_live3_chunk.tex}}
+\end{table}
+\begin{table}[pos=h]\centering\small
+\caption{Load sweep (Session~3): configuration of each level. The in-situ bounds come from this machine's own calibration; $T_B=D_B$ is the slack factor times the shortest certifiable brake deadline without the server (\SesThreeDBmin\,s); $D$ = decision deadline; $\hat n$ = escalation allowance.}\label{tab:s-l3levels}
+\adjustbox{max width=\textwidth}{\input{generated/tab_live3_levels.tex}}
+\end{table}
+\begin{table}[pos=h]\centering\small
+\caption{Load sweep (Session~3) by group: misses and bound exceedances summed over runs; useful-correct decisions per run; jobs per run; safe-mode entries summed; largest brake and fast-tier response times. ``hardonly'' = one Hard-only run per level; ``tightinj'' = L4 with the co-runner during $[40,80]$\,s.}\label{tab:s-l3groups}
+\adjustbox{max width=\textwidth}{\input{generated/tab_live3_groups.tex}}
+\end{table}
+\input{generated/tab_live3_readable_a.tex}
+\input{generated/tab_live3_readable_b.tex}
+\FloatBarrier% the per-run tables above take their own pages; this short table then heads the page of Section S14
+\input{generated/tab_live3_chunk_readable.tex}
+
+\Needspace{8\baselineskip}
+\section{Execution-time bounds}\label{sec:s-bounds}
+Table~\ref{tab:s-insitu} gives the values plotted in Figure~\ref{fig:timing}a of the main text.
+\begin{table}[pos=h]\centering\footnotesize
+\caption{Execution-time bounds (seconds), first machine. Isolated maxima come from single-model traces. In-situ maxima were measured inside the live dispatcher, which interleaves three models through one HTTP client. In-situ bound = in-situ max $\times$\InsituMargin; isolated bound = isolated max $\times$1.1, what isolated traces would have suggested. Second machine (Session~3): $C_B=\SesThreeCB$, $C_F=\SesThreeCF$, $\qbar=\SesThreeQbar$\,s.}\label{tab:s-insitu}
+\input{generated/tab_insitu.tex}
+\end{table}
+
+
+\FloatBarrier
+\Needspace{12\baselineskip}
+\section{Revised-executor no-server supplement}\label{sec:s-v4}
+
+\paragraph{Lineage} The completed no-server cohort used commit \texttt{eef2293}. The session and protocol identifiers are:\par
+{\small\ttfamily m5-noserver-20261210-review\par
+ supplemental-m5-v4-independent-noserver\par}
+ It completed fifteen evaluations and nine calibration logs: six inherited byte-for-byte from one audited parent, three newly measured at $k=16$. The earlier 3/29 and 6/29 stopped sessions remain distinct. The current no-server protocol is complete; the five promise-service runs of the former 29-run plan remain deferred. Source/dataset hashes, original provenance, streams, raw flags and worker completion were checked. An independent recount agrees with the saved summaries. These checks establish data consistency, not WCETs or exclusive hardware access.
+
+\paragraph{Configurations} Bounds are observed maxima multiplied by 1.2 (Table~\ref{tab:s-v4bounds}); allowances are selected on A. The common fast and decision deadlines were fixed at 3 and 6\,s before the evaluations, independently of promise sizing. The six chunk runs used $T_I=1.5$\,s and $T_B=D_B=1.5$\,s. Each run had 70 decisions and 80 brake jobs. The nine injection runs used $k=8$, $T_I=0.75$\,s and $T_B=D_B=1.35$\,s; each had 89 brake jobs. Policies within each triplet used the same stream and scheduled co-runner window $[40,80]$\,s. Run order was randomised. Actual request counts differed (Table~\ref{tab:s-v4triplets}).
+
+\begin{table}[pos=h]\centering\small
+\caption{Revised-executor calibration. Each cap has three calibration logs, with six inherited logs for $k=4,8$ and three new logs for $k=16$. Each elapsed bound is the corresponding measured maximum times 1.2. $\hat n$ is the allowance selected on calibration split $\mathcal A$.}\label{tab:s-v4bounds}
+\input{generated/tab_v4_bounds.tex}
+\end{table}
+
+\begin{table}[pos=h]\centering\small
+\caption{Revised chunk comparison, two runs per $k$ at $D_B=1.5$\,s, $D_F=3$\,s and $D=6$\,s. Each row totals 140 decisions and 160 brake jobs. Correct means correct nonfallback commits. All fast misses were zero.}\label{tab:s-v4chunks}
+\input{generated/tab_v4_chunks.tex}
+\end{table}
+
+\paragraph{Chunk outcomes} All six runs met brake and fast deadlines. At $k=4$, one repetition incurred one overrun, one safe-mode entry and seven fallbacks. At $k=8/16$, neither repetition overran. Their equal aggregate correctness on these two streams does not justify a general ranking.
+
+\begin{table}[pos=h]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Revised interference triplets at $D_B=1.35$\,s, $D_F=3$\,s and $D=6$\,s. Each row reports one run with 89 brake jobs. Co-runner calls count actual completed requests. All fast misses were zero.}\label{tab:s-v4triplets}
+\input{generated/tab_v4_triplets.tex}
+\end{table}
+
+\begin{table}[pos=h]\centering\small
+\caption{Revised interference totals by policy across three repetitions at $D_B=1.35$\,s, $D_F=3$\,s and $D=6$\,s. Each policy has 416 input decisions and 267 brake jobs across the three runs.}\label{tab:s-v4totals}
+\input{generated/tab_v4_totals.tex}
+\end{table}
+
+\paragraph{Interference outcomes} BG-minus-\DIA{} brake-miss differences were $0,4,-1$. The pooled 5-versus-2 contrast is driven by repetition 1; repetition 2 reverses it. Fast-only had no miss, but only 147 correct nonfallback decisions versus 243 for \DIA{} and 267 for BG, with 260 fallbacks versus 139 and 111. Unequal co-runner counts and uncontrolled desktop activity limit a causal interpretation. There are no fresh nominal counterparts for all three policies. No commit exceeded its 6-s decision deadline in the 1,668 evaluation commits. We retain every run and do not claim uniform improvement, statistical significance or replication of the historical 39-to-4 result.
+
+\paragraph{Promise sizing on the revised executor} The $k=8$ grid covers 24,840 candidates and decision deadlines of 6, 7 and 8\,s. The archived hard-side test returned 19,497 passes. The configured promise-sizing gate returned zero passes. The sizing rule reserves $C_F=0.547$\,s for the fast tier before the trigger. The smallest idle service bound, 7.86\,s, exceeds even the largest remaining budget, $8-0.05-0.547=7.403$\,s. This comparison alone rules out every candidate under the recorded sizing rule, independently of its hard-test outcome. The revised cohort therefore evaluates no-server policies.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

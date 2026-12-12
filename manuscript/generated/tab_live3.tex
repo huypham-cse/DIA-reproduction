@@ -1,0 +1,9 @@
+\begin{tabular}{@{}lccccccc@{}}\toprule
+ & & & Hard-only & \multicolumn{2}{c}{\DIA{}} & \multicolumn{2}{c}{Hard-first BG}\\\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Level & $T_I$ (s) & $D_B$ (s) & misses & misses & useful & misses & useful\\\midrule
+L1 & 1.5 & 1.30 & 0 & 0 & 61.4 & 0 & 61.4\\
+L2 & 1.5 & 0.65 & 0 & 0 & 61.4 & 0 & 61.4\\
+L3 & 1 & 0.65 & 0 & 0 & 87.6 & 0 & 88.2\\
+L4 & 0.75 & 0.65 & 0 & 0 & 107.4 & 0 & 108.8\\
+L4 + co-runner & 0.75 & 0.65 & -- & 4 & 83.7 & 39 & 92.7\\
+\bottomrule\end{tabular}

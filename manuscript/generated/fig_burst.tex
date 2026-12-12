@@ -1,0 +1,9 @@
+\begin{tikzpicture}\begin{axis}[width=0.49\textwidth, height=5cm, xlabel={Burst length (uncertain inputs)}, ylabel={Hard misses per run},
+legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west}, ymajorgrids, ymin=0]
+\addplot[color=gray, mark=diamond*, thick] coordinates {(0,0.00) (5,0.00) (10,0.00) (20,0.00) (30,0.00) (40,0.00)};
+\addplot[color=orange!80!black, mark=square*, thick] coordinates {(0,0.00) (5,0.00) (10,0.00) (20,0.00) (30,0.00) (40,0.00)};
+\addplot[color=red!80!black, mark=triangle*, thick] coordinates {(0,0.00) (5,0.00) (10,0.00) (20,0.00) (30,0.00) (40,0.00)};
+\addplot[color=green!50!black, mark=o, thick] coordinates {(0,0.00) (5,0.00) (10,0.00) (20,0.00) (30,0.00) (40,0.00)};
+\addplot[color=blue!80!black, mark=*, thick] coordinates {(0,0.00) (5,0.00) (10,0.00) (20,0.00) (30,0.00) (40,0.00)};
+\legend{FIFO, AccIDK-EDF, Mean-budget, Hard-first BG, DIA}
+\end{axis}\end{tikzpicture}

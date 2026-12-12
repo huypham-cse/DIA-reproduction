@@ -1,0 +1,64 @@
+\input{fig_arch_preamble}
+\input{../generated/macros.tex}% compiled from figs/; values such as the bound margin come from the artifact
+\tikzset{
+  aseg/.style={minimum height=5.2mm, minimum width=#1, anchor=west},
+  aseg/.default=6.2mm,
+}
+\begin{document}
+\begin{tikzpicture}[diagram, font=\small, line width=0.6pt, >={Stealth[round, length=4.6pt, width=3.5pt]}, node distance=4mm and 7mm]
+% Sizes: main labels \small (9 pt), edge labels, segment letters and notes \footnotesize (8 pt), as in figures/fig1.tex.
+\tikzset{seg/.append style={font=\footnotesize}, edgelbl/.append style={font=\footnotesize},
+  num/.append style={font=\footnotesize\bfseries, minimum size=4.3mm},
+  block/.append style={minimum height=7.5mm}, data/.append style={minimum height=7mm}}
+% ---------------- runtime pipeline (middle row)
+\node[data] (in) {input $x_j$\\every $T_I$};
+\node[tagged=figblue, right=12mm of in] (fast) {fast tier (3B)\\label, confidence $\kappa_j$};
+\node[block, right=11mm of fast, minimum width=12mm] (gate) {$\kappa_j<\theta$?};
+\node[ours, right=20mm of gate] (chunker) {chunker\\$\le k$ tokens per call};
+\node[block, right=11mm of chunker] (commit) {commit at $d_j-\mu$};
+\draw[flow] (in) -- (fast);
+\draw[flow] (fast) -- (gate);
+\draw[flow] (gate) -- node[edgelbl, above=1pt] {escalate} (chunker);
+\draw[flow] (chunker) -- (commit);
+% ---------------- calibration and certification (top row)
+\node[ours, above=9mm of fast.north west, anchor=south west] (calib) {measure every segment\\in the running dispatcher};
+\node[block, right=10mm of calib] (bounds) {$C_B, C_F, \bar q$ $=$\\$\InsituMargin\times$ observed max};
+\node[block, right=10mm of bounds] (test) {demand test\\(Theorem~1)};
+\node[right=5mm of test, align=left, text=black!70] (cert) {certified\\$T_I$, $D_B$};
+\draw[flow] (calib) -- (bounds);
+\draw[flow] (bounds) -- (test);
+\draw[flow] (test) -- (cert);
+% ---------------- accelerator timeline (bottom row)
+\node[brakeseg, aseg, below=13mm of in.south west, anchor=north west] (s1) {B};
+\node[fastseg, aseg=7.75mm, right=0pt of s1] (s2) {F};
+\node[chunkseg, aseg, right=0pt of s2] (s3) {c};
+\node[chunkseg, aseg, right=0pt of s3] (s4) {c};
+\node[chunkseg, aseg, right=0pt of s4] (s5) {c};
+\node[brakeseg, aseg, right=0pt of s5] (s6) {B};
+\node[fastseg, aseg=7.75mm, right=0pt of s6] (s7) {F};
+\node[chunkseg, aseg, right=0pt of s7] (s8) {c};
+\node[brakeseg, aseg, right=0pt of s8] (s9) {B};
+\node[chunkseg, aseg, right=0pt of s9] (s10) {c};
+\node[chunkseg, aseg, right=0pt of s10] (s11) {c};
+\node[fastseg, aseg=7.75mm, right=0pt of s11] (s12) {F};
+\node[chunkseg, aseg, right=0pt of s12] (s13) {c};
+\node[chunkseg, aseg, right=0pt of s13] (s14) {c};
+\node[brakeseg, aseg, right=0pt of s14] (s15) {B};
+\node[chunkseg, aseg, right=0pt of s15] (s16) {c};
+\node[chunkseg, aseg, right=0pt of s16] (s17) {c};
+\draw[->, black!60] (s1.south west) -- ([xshift=4.5mm]s17.south east) node[right, text=black!60, inner sep=1pt] {$t$};
+\node[anchor=south west, font=\small\bfseries, text=black!75, inner sep=0pt] at ([yshift=1.4mm]s1.north west) {one accelerator};
+\node[anchor=north west, align=left, font=\footnotesize, text=black!70, inner sep=0pt] at ([yshift=-1.8mm]s1.south west)
+  {hard segments (B: brake, F: fast tier) run by EDF; a chunk (c) runs only when no hard job is ready};
+\draw[flow] (fast.south) -- ++(0,-4mm) -| (s7.north);
+\draw[flow] (chunker.south) -- ++(0,-4mm) -| node[edgelbl, pos=0.25, below=0.5pt, fill=none] {lowest priority} (s11.north);
+% ---------------- safe mode
+\node[ours, below=13mm of commit.south east, anchor=north east] (safe) {safe mode:\\no escalation for $T_{\mathrm{safe}}$};
+\draw[backflow] ([xshift=7mm]s17.east) -- node[edgelbl, below=0.5pt, text=figorange!85!black, fill=none] {overrun} (safe.west |- s17.east);
+\draw[backflow] (safe.north) |- ([xshift=9mm, yshift=-2.8mm]chunker.south) node[pos=0.25, right, edgelbl, fill=none, text=figorange!85!black] {flush queue} -- ([xshift=9mm]chunker.south);
+% ---------------- numbered stages
+\node[num] at ([xshift=-1.4mm, yshift=1.4mm]calib.north west) {1};
+\node[num] at ([xshift=-1.4mm, yshift=1.4mm]chunker.north west) {2};
+\node[num] at ([xshift=-1.4mm, yshift=1.4mm]safe.north west) {3};
+\end{tikzpicture}
+\end{document}

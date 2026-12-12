@@ -1,0 +1,8 @@
+# Matplotlib SVG and captured tool logs contain formatter-generated trailing spaces.
+manuscript/figs/*.svg -whitespace
+artifact/validation/*.log -whitespace
+
+# Preserve the supplied completed session byte-for-byte on every platform.
+artifact/results/m5-reruns/m5-noserver-20261210-review/** -text whitespace=cr-at-eol
+
+artifact/validation/m5-noserver-delivery/** -text whitespace=cr-at-eol

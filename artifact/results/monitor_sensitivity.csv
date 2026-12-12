@@ -1,0 +1,14 @@
+scenario,alarms_new,alarms_old,hard_miss_new,hard_miss_old,promise_kept_new,promise_kept_old,promised_new,promised_old,useful_new,useful_old
+iid,,,0,0,927,927,1023,1023,0.883478,0.883478
+burst,,,0,0,1013,1013,1134,1134,0.854466,0.854466
+markov,,,0,0,819,819,925,925,0.886195,0.886195
+overload,,,0,0,1097,1097,1249,1249,0.800434,0.800434
+drift,10,10,0,0,461,459,598,552,0.833312,0.840637
+promptdrift,10,10,0,0,1321,1321,1381,1381,0.880433,0.880433
+hardburst,,,0,0,918,918,1067,1067,0.763429,0.763429
+stress,,,0,0,533,533,664,664,0.71498,0.71498
+false_alarms_all_nominal,0,0,,,,,,,,
+changed_cells,drift:dia;drift:dia_nosafe;drift:dia_r,,,,,,,,,
+max_useful_shift_pts,1.0,,,,,,,,,
+drift_alarm_delay_s,53.0..102.1,13.7..47.8,,,,,,,,
+promptdrift_alarm_delay_s,11.7..23.7,11.7..23.7,,,,,,,,

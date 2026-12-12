@@ -1,0 +1,521 @@
+{"e": "seg", "kind": "brake", "id": 0, "start": 0.00023683300241827965, "end": 0.1144860000058543, "rel": 0.0, "dl": 1.5, "miss": false, "t": 0.11448958300752565}
+{"e": "seg", "kind": "fast", "id": 0, "start": 1.000289542003884, "end": 1.1814302499988116, "rel": 1.0, "dl": 3.0, "miss": false, "pred": "lists", "conf": 0.9988604784356192, "label": "lists", "t": 1.181432750003296}
+{"e": "seg", "kind": "brake", "id": 1, "start": 1.5006512499967357, "end": 1.6157047919987235, "rel": 1.5, "dl": 3.0, "miss": false, "t": 1.6157066250016214}
+{"e": "seg", "kind": "fast", "id": 1, "start": 2.066172542006825, "end": 2.2384723750001285, "rel": 2.0652, "dl": 4.0652, "miss": false, "pred": "datetime", "conf": 0.9999973773956583, "label": "datetime", "t": 2.2384749580087373}
+{"e": "seg", "kind": "brake", "id": 2, "start": 3.000718333001714, "end": 3.1303004170040367, "rel": 3.0, "dl": 4.5, "miss": false, "t": 3.1303022079955554}
+{"e": "seg", "kind": "fast", "id": 2, "start": 3.130309208005201, "end": 3.320210917008808, "rel": 3.1038, "dl": 5.1038, "miss": false, "pred": "general", "conf": 0.5162502615351792, "label": "audio", "t": 3.32021295800223}
+{"e": "admit", "job": 2, "fin": 8.920210917008808, "backlog": 0, "t": 3.3202316249953583}
+{"e": "seg", "kind": "chunk", "id": 2, "start": 3.320238625005004, "end": 3.7075409579992993, "dur": 0.3873023329942953, "over_qbar": false, "fin": false, "bg": false, "t": 3.7075517080083955}
+{"e": "seg", "kind": "chunk", "id": 2, "start": 3.7075660420086933, "end": 4.107243042002665, "dur": 0.39967699999397155, "over_qbar": false, "fin": false, "bg": false, "t": 4.10726520800381}
+{"e": "seg", "kind": "chunk", "id": 2, "start": 4.107289167004637, "end": 4.85137033299543, "dur": 0.7440811659907922, "over_qbar": true, "fin": false, "bg": false, "t": 4.851386374997674}
+{"e": "seg", "kind": "brake", "id": 3, "start": 4.851412332995096, "end": 5.768588582999655, "rel": 4.5, "dl": 6.0, "miss": false, "t": 5.768594124994706}
+{"e": "commit", "job": 0, "src": "fast", "pred": "lists", "label": "lists", "esc_state": "none", "fast_done": true, "lateness": -0.048872625004150905, "t": 6.951133333001053}
+{"e": "seg", "kind": "fast", "id": 3, "start": 5.768620041999384, "end": 7.028806832997361, "rel": 4.1623, "dl": 6.1623, "miss": true, "pred": "takeaway", "conf": 0.6652517929344445, "label": "recommendation", "t": 7.028813124998123}
+{"e": "background", "job": 3, "fin": 14.520210917008809, "backlog": 1, "t": 7.028848500005552}
+{"e": "seg", "kind": "fast", "id": 4, "start": 7.028868374996819, "end": 7.911821625006269, "rel": 5.3622, "dl": 7.3622, "miss": true, "pred": "calendar", "conf": 0.973229288646771, "label": "calendar", "t": 7.911829000004218}
+{"e": "background", "job": 4, "fin": 14.520210917008809, "backlog": 1, "t": 7.911856125007034}
+{"e": "commit", "job": 1, "src": "fast", "pred": "datetime", "label": "datetime", "esc_state": "none", "fast_done": true, "lateness": -0.03979574999811675, "t": 8.025409167006728}
+{"e": "seg", "kind": "brake", "id": 4, "start": 7.911877000005916, "end": 8.379204791999655, "rel": 6.0, "dl": 7.5, "miss": true, "t": 8.3792101250001}
+{"e": "commit", "job": 2, "src": "fallback", "pred": null, "label": "audio", "esc_state": "queued", "fast_done": true, "lateness": -0.049347875002375474, "t": 9.054458333004732}
+{"e": "seg", "kind": "fast", "id": 5, "start": 8.379238249995979, "end": 9.10072412500449, "rel": 6.3913, "dl": 8.391300000000001, "miss": true, "pred": "play", "conf": 0.9975873231110705, "label": "play", "t": 9.100730542006204}
+{"e": "background", "job": 5, "fin": 16.10072412500449, "backlog": 1, "t": 9.100756083003944}
+{"e": "esc_abort", "job": 2, "used": 1.531060498979059, "t": 9.100766000003205}
+{"e": "seg", "kind": "brake", "id": 5, "start": 9.100779250002233, "end": 9.49659083300503, "rel": 7.5, "dl": 9.0, "miss": true, "t": 9.496595542004798}
+{"e": "seg", "kind": "fast", "id": 6, "start": 9.496617875003722, "end": 9.901594708004268, "rel": 7.5235, "dl": 9.5235, "miss": true, "pred": "iot", "conf": 0.9999700784685093, "label": "iot", "t": 9.901600750003126}
+{"e": "commit", "job": 3, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "background", "fast_done": true, "lateness": -0.045055333004752285, "t": 10.117249542003265}
+{"e": "seg", "kind": "brake", "id": 6, "start": 9.901626624996425, "end": 10.214655917006894, "rel": 9.0, "dl": 10.5, "miss": false, "t": 10.214660083001945}
+{"e": "bg_abort", "job": 3, "t": 10.214670333007234}
+{"e": "seg", "kind": "fast", "id": 7, "start": 10.214681583005586, "end": 10.608032957999967, "rel": 8.6938, "dl": 10.6938, "miss": false, "pred": "calendar", "conf": 0.7148317052067743, "label": "calendar", "t": 10.60803833299724}
+{"e": "background", "job": 7, "fin": 16.20803295799997, "backlog": 0, "t": 10.608059000005596}
+{"e": "seg", "kind": "fast", "id": 8, "start": 10.60807320800086, "end": 11.07270587500534, "rel": 9.8608, "dl": 11.8608, "miss": false, "pred": "datetime", "conf": 0.9999953508376009, "label": "datetime", "t": 11.072711667002295}
+{"e": "commit", "job": 4, "src": "fallback", "pred": null, "label": "calendar", "esc_state": "background", "fast_done": true, "lateness": -0.04534133299281784, "t": 11.316863750005723}
+{"e": "seg", "kind": "brake", "id": 7, "start": 11.07273562499904, "end": 11.617576582997572, "rel": 10.5, "dl": 12.0, "miss": false, "t": 11.617580375008401}
+{"e": "bg_abort", "job": 4, "t": 11.61759229200834}
+{"e": "seg", "kind": "fast", "id": 9, "start": 11.617603375008912, "end": 12.034485333002522, "rel": 10.8954, "dl": 12.8954, "miss": false, "pred": "audio", "conf": 0.969977974873648, "label": "audio", "t": 12.034491124999477}
+{"e": "background", "job": 9, "fin": 17.634485333002523, "backlog": 0, "t": 12.034510750003392}
+{"e": "commit", "job": 5, "src": "fallback", "pred": null, "label": "play", "esc_state": "background", "fast_done": true, "lateness": -0.04675216700411511, "t": 12.344552374997875}
+{"e": "seg", "kind": "brake", "id": 8, "start": 12.034525750001194, "end": 12.380397250002716, "rel": 12.0, "dl": 13.5, "miss": false, "t": 12.380404208000982}
+{"e": "bg_abort", "job": 5, "t": 12.380414541999926}
+{"e": "seg", "kind": "fast", "id": 10, "start": 12.380424625007436, "end": 12.816902833001222, "rel": 11.9968, "dl": 13.9968, "miss": false, "pred": "audio", "conf": 0.9999657869334646, "label": "audio", "t": 12.816908082997543}
+{"e": "seg", "kind": "chunk", "id": 9, "start": 12.816963250006665, "end": 13.46611954200489, "dur": 0.6491562919982243, "over_qbar": true, "fin": false, "bg": true, "t": 13.466134208007134}
+{"e": "commit", "job": 6, "src": "fast", "pred": "iot", "label": "iot", "esc_state": "none", "fast_done": true, "lateness": -0.046121916999924295, "t": 13.477382333003334}
+{"e": "seg", "kind": "fast", "id": 11, "start": 13.46615500000189, "end": 14.448818457996822, "rel": 13.0334, "dl": 15.0334, "miss": false, "pred": "calendar", "conf": 0.9972313047286772, "label": "calendar", "t": 14.448824667008012}
+{"e": "background", "job": 11, "fin": 20.048818457996823, "backlog": 0, "t": 14.448847457999364}
+{"e": "commit", "job": 7, "src": "fallback", "pred": null, "label": "calendar", "esc_state": "background", "fast_done": true, "lateness": -0.04160983299424359, "t": 14.652194541995414}
+{"e": "seg", "kind": "brake", "id": 9, "start": 14.448906125006033, "end": 15.09468687500339, "rel": 13.5, "dl": 15.0, "miss": true, "t": 15.094693499995628}
+{"e": "bg_abort", "job": 7, "t": 15.094705625000643}
+{"e": "commit", "job": 8, "src": "fast", "pred": "datetime", "label": "datetime", "esc_state": "none", "fast_done": true, "lateness": -0.04561579200306376, "t": 15.815188042004593}
+{"e": "seg", "kind": "fast", "id": 12, "start": 15.094722167006694, "end": 15.945882875006646, "rel": 14.0569, "dl": 16.0569, "miss": false, "pred": "weather", "conf": 0.8513724245309885, "label": "weather", "t": 15.94588820800709}
+{"e": "background", "job": 12, "fin": 21.545882875006644, "backlog": 0, "t": 15.945908458001213}
+{"e": "seg", "kind": "brake", "id": 10, "start": 15.945924166997429, "end": 16.5133884579991, "rel": 15.0, "dl": 16.5, "miss": true, "t": 16.513394875000813}
+{"e": "commit", "job": 9, "src": "fallback", "pred": null, "label": "audio", "esc_state": "background", "fast_done": true, "lateness": -0.044763082993661385, "t": 16.850642582998262}
+{"e": "seg", "kind": "fast", "id": 13, "start": 16.51342033299443, "end": 17.094874917005654, "rel": 15.2126, "dl": 17.212600000000002, "miss": false, "pred": "takeaway", "conf": 0.7642035147144425, "label": "play", "t": 17.094880457996624}
+{"e": "background", "job": 13, "fin": 22.694874917005652, "backlog": 0, "t": 17.094904541998403}
+{"e": "bg_abort", "job": 9, "t": 17.09491133299889}
+{"e": "seg", "kind": "brake", "id": 11, "start": 17.094922125004814, "end": 17.431374250008957, "rel": 16.5, "dl": 18.0, "miss": false, "t": 17.431380916998023}
+{"e": "seg", "kind": "fast", "id": 14, "start": 17.431404083006782, "end": 17.8471226249967, "rel": 16.3066, "dl": 18.3066, "miss": false, "pred": "general", "conf": 0.9978721142751208, "label": "general", "t": 17.847127250002814}
+{"e": "commit", "job": 10, "src": "fast", "pred": "audio", "label": "audio", "esc_state": "none", "fast_done": true, "lateness": -0.04926858300233761, "t": 17.94757116699475}
+{"e": "seg", "kind": "fast", "id": 15, "start": 17.847146291998797, "end": 18.26856479200069, "rel": 17.3449, "dl": 19.3449, "miss": false, "pred": "datetime", "conf": 0.9997954964663724, "label": "qa", "t": 18.26857091700367}
+{"e": "seg", "kind": "brake", "id": 12, "start": 18.268592499996885, "end": 18.571347749995766, "rel": 18.0, "dl": 19.5, "miss": false, "t": 18.57135341700632}
+{"e": "commit", "job": 11, "src": "fallback", "pred": null, "label": "calendar", "esc_state": "background", "fast_done": true, "lateness": -0.04830429199475361, "t": 18.985099375000573}
+{"e": "seg", "kind": "fast", "id": 16, "start": 18.571377208005288, "end": 19.022404917006497, "rel": 18.514, "dl": 20.514, "miss": false, "pred": "play", "conf": 0.7065641374271705, "label": "play", "t": 19.022410624995246}
+{"e": "background", "job": 16, "fin": 24.622404917006495, "backlog": 0, "t": 19.02242933299567}
+{"e": "bg_abort", "job": 11, "t": 19.02243537499453}
+{"e": "seg", "kind": "chunk", "id": 16, "start": 19.022454000005382, "end": 19.707207375002326, "dur": 0.6847533749969443, "over_qbar": true, "fin": false, "bg": true, "t": 19.707219542004168}
+{"e": "commit", "job": 12, "src": "fallback", "pred": null, "label": "weather", "esc_state": "background", "fast_done": true, "lateness": -0.04705079200034845, "t": 20.00985420800862}
+{"e": "seg", "kind": "brake", "id": 13, "start": 19.707240292002098, "end": 20.46917612499965, "rel": 19.5, "dl": 21.0, "miss": false, "t": 20.46918200000073}
+{"e": "bg_abort", "job": 12, "t": 20.469194083008915}
+{"e": "commit", "job": 13, "src": "fallback", "pred": null, "label": "play", "esc_state": "background", "fast_done": true, "lateness": -0.03857383299435213, "t": 21.174047167005483}
+{"e": "seg", "kind": "fast", "id": 17, "start": 20.469210167007986, "end": 21.442270291998284, "rel": 19.6942, "dl": 21.6942, "miss": false, "pred": "news", "conf": 0.9999976158140953, "label": "news", "t": 21.442276125002536}
+{"e": "bg_abort", "job": 13, "t": 21.442290833001607}
+{"e": "seg", "kind": "brake", "id": 14, "start": 21.442302750001545, "end": 22.031231583008775, "rel": 21.0, "dl": 22.5, "miss": false, "t": 22.031237292001606}
+{"e": "commit", "job": 14, "src": "fast", "pred": "general", "label": "general", "esc_state": "none", "fast_done": true, "lateness": -0.04084895800417243, "t": 22.26581020800222}
+{"e": "seg", "kind": "fast", "id": 18, "start": 22.031260500007193, "end": 22.59913741699711, "rel": 20.8351, "dl": 22.8351, "miss": false, "pred": "music", "conf": 0.9959862829769243, "label": "music", "t": 22.599143667001044}
+{"e": "background", "job": 18, "fin": 28.199137416997107, "backlog": 0, "t": 22.599162750004325}
+{"e": "seg", "kind": "fast", "id": 19, "start": 22.599178999997093, "end": 23.066618458004086, "rel": 21.855, "dl": 23.855, "miss": false, "pred": "takeaway", "conf": 0.9933133809917536, "label": "takeaway", "t": 23.066623708000407}
+{"e": "background", "job": 19, "fin": 28.666618458004084, "backlog": 0, "t": 23.066645416998654}
+{"e": "commit", "job": 15, "src": "fast", "pred": "datetime", "label": "qa", "esc_state": "none", "fast_done": true, "lateness": -0.0431797499949802, "t": 23.30172491700796}
+{"e": "seg", "kind": "brake", "id": 15, "start": 23.066661167002167, "end": 23.42310220800573, "rel": 22.5, "dl": 24.0, "miss": false, "t": 23.42310745800205}
+{"e": "seg", "kind": "fast", "id": 20, "start": 23.423130167007912, "end": 23.853690167001332, "rel": 23.0036, "dl": 25.0036, "miss": false, "pred": "takeaway", "conf": 0.9835338865108417, "label": "takeaway", "t": 23.853695875004632}
+{"e": "background", "job": 20, "fin": 29.45369016700133, "backlog": 0, "t": 23.853715624994948}
+{"e": "commit", "job": 16, "src": "fallback", "pred": null, "label": "play", "esc_state": "background", "fast_done": true, "lateness": -0.046865582994417565, "t": 24.467139125001268}
+{"e": "seg", "kind": "chunk", "id": 20, "start": 23.85373708300176, "end": 24.609917000008863, "dur": 0.7561799170071026, "over_qbar": true, "fin": false, "bg": true, "t": 24.60993099999905}
+{"e": "bg_abort", "job": 16, "t": 24.609944124997128}
+{"e": "seg", "kind": "brake", "id": 16, "start": 24.609957958004088, "end": 25.144598708007834, "rel": 24.0, "dl": 25.5, "miss": false, "t": 25.14460445800796}
+{"e": "commit", "job": 17, "src": "fast", "pred": "news", "label": "news", "esc_state": "none", "fast_done": true, "lateness": -0.04667633299149898, "t": 25.647528542001965}
+{"e": "seg", "kind": "fast", "id": 21, "start": 25.144627417001175, "end": 25.944689042007667, "rel": 24.0226, "dl": 26.0226, "miss": false, "pred": "cooking", "conf": 0.9886118765996568, "label": "cooking", "t": 25.944695833008154}
+{"e": "background", "job": 21, "fin": 31.544689042007665, "backlog": 0, "t": 25.94471708299534}
+{"e": "seg", "kind": "brake", "id": 17, "start": 25.944734667005832, "end": 26.543980542002828, "rel": 25.5, "dl": 27.0, "miss": false, "t": 26.543986167002004}
+{"e": "commit", "job": 18, "src": "fallback", "pred": null, "label": "music", "esc_state": "background", "fast_done": true, "lateness": -0.045013124999730536, "t": 26.790091167000355}
+{"e": "seg", "kind": "fast", "id": 22, "start": 26.544014208004228, "end": 27.148953791998792, "rel": 25.1881, "dl": 27.1881, "miss": false, "pred": "general", "conf": 0.5803634685468336, "label": "iot", "t": 27.148960542006535}
+{"e": "background", "job": 22, "fin": 32.74895379199879, "backlog": 0, "t": 27.148983833001694}
+{"e": "bg_abort", "job": 18, "t": 27.14899129200785}
+{"e": "seg", "kind": "fast", "id": 23, "start": 27.149101957998937, "end": 27.651937125003315, "rel": 26.3828, "dl": 28.3828, "miss": false, "pred": "music", "conf": 0.9946789743681748, "label": "play", "t": 27.65194320799492}
+{"e": "background", "job": 23, "fin": 33.25193712500331, "backlog": 0, "t": 27.65197820799949}
+{"e": "commit", "job": 19, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.042043166995863857, "t": 27.812962374999188}
+{"e": "seg", "kind": "brake", "id": 18, "start": 27.65199566699448, "end": 27.973567791996174, "rel": 27.0, "dl": 28.5, "miss": false, "t": 27.97357450000709}
+{"e": "bg_abort", "job": 19, "t": 27.973590167006478}
+{"e": "seg", "kind": "fast", "id": 24, "start": 27.973609167005634, "end": 28.403552208008477, "rel": 27.4717, "dl": 29.4717, "miss": false, "pred": "datetime", "conf": 0.9892421366468843, "label": "datetime", "t": 28.403557041994645}
+{"e": "background", "job": 24, "fin": 34.00355220800847, "backlog": 0, "t": 28.403574167008628}
+{"e": "commit", "job": 20, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.043739958000507784, "t": 28.959863916999893}
+{"e": "seg", "kind": "chunk", "id": 24, "start": 28.40359337499831, "end": 29.327128999997512, "dur": 0.9235356249992037, "over_qbar": true, "fin": false, "bg": true, "t": 29.327146249997895}
+{"e": "bg_abort", "job": 20, "t": 29.327160832996015}
+{"e": "seg", "kind": "brake", "id": 19, "start": 29.327178082996397, "end": 29.879304041998694, "rel": 28.5, "dl": 30.0, "miss": false, "t": 29.87931133300299}
+{"e": "commit", "job": 21, "src": "fallback", "pred": null, "label": "cooking", "esc_state": "background", "fast_done": true, "lateness": -0.03974158299728359, "t": 29.982863416997134}
+{"e": "seg", "kind": "fast", "id": 25, "start": 29.879340208004578, "end": 30.63422120800533, "rel": 28.6667, "dl": 30.6667, "miss": false, "pred": "weather", "conf": 0.37085782722739125, "label": "recommendation", "t": 30.634227625007043}
+{"e": "background", "job": 25, "fin": 36.23422120800532, "backlog": 0, "t": 30.63424812500307}
+{"e": "bg_abort", "job": 21, "t": 30.634256500008632}
+{"e": "commit", "job": 22, "src": "fallback", "pred": null, "label": "iot", "esc_state": "background", "fast_done": true, "lateness": -0.04247937499955157, "t": 31.14562762499554}
+{"e": "seg", "kind": "brake", "id": 20, "start": 30.634268916997826, "end": 31.200605417005136, "rel": 30.0, "dl": 31.5, "miss": false, "t": 31.200611874999595}
+{"e": "bg_abort", "job": 22, "t": 31.200631957995938}
+{"e": "seg", "kind": "fast", "id": 26, "start": 31.20065012499981, "end": 31.91368570800114, "rel": 29.8541, "dl": 31.8541, "miss": true, "pred": "takeaway", "conf": 0.9917107960322609, "label": "recommendation", "t": 31.913691666995874}
+{"e": "background", "job": 26, "fin": 37.513685708001134, "backlog": 0, "t": 31.913713333007763}
+{"e": "seg", "kind": "brake", "id": 21, "start": 31.913729791995138, "end": 32.21144045800611, "rel": 31.5, "dl": 33.0, "miss": false, "t": 32.211446832996444}
+{"e": "commit", "job": 23, "src": "fallback", "pred": null, "label": "play", "esc_state": "background", "fast_done": true, "lateness": -0.04047829200194997, "t": 32.34232537500793}
+{"e": "seg", "kind": "fast", "id": 27, "start": 32.21147641699645, "end": 32.682321500004036, "rel": 31.0197, "dl": 33.0197, "miss": false, "pred": "play", "conf": 0.5299880561084417, "label": "music", "t": 32.682325999994646}
+{"e": "background", "job": 27, "fin": 38.28232150000403, "backlog": 0, "t": 32.68234237500292}
+{"e": "bg_abort", "job": 23, "t": 32.68234758300241}
+{"e": "seg", "kind": "fast", "id": 28, "start": 32.68235570800607, "end": 33.07546150000417, "rel": 32.17, "dl": 34.17, "miss": false, "pred": "music", "conf": 0.6618974827656602, "label": "music", "t": 33.07546658300271}
+{"e": "background", "job": 28, "fin": 38.67546150000416, "backlog": 0, "t": 33.0754879169981}
+{"e": "seg", "kind": "brake", "id": 22, "start": 33.075505583008635, "end": 33.41132362499775, "rel": 33.0, "dl": 34.5, "miss": false, "t": 33.41132870799629}
+{"e": "commit", "job": 24, "src": "fallback", "pred": null, "label": "datetime", "esc_state": "background", "fast_done": true, "lateness": -0.04373162499354066, "t": 33.42797129199607}
+{"e": "seg", "kind": "fast", "id": 29, "start": 33.411353917006636, "end": 33.976209875007044, "rel": 33.2762, "dl": 35.2762, "miss": false, "pred": "play", "conf": 0.9964087604516685, "label": "play", "t": 33.97621529200114}
+{"e": "background", "job": 29, "fin": 39.57620987500704, "backlog": 0, "t": 33.97623833300895}
+{"e": "bg_abort", "job": 24, "t": 33.976247875005356}
+{"e": "commit", "job": 25, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "background", "fast_done": true, "lateness": -0.04190583299919837, "t": 34.62479841700406}
+{"e": "seg", "kind": "chunk", "id": 29, "start": 33.97626725000737, "end": 34.951601499997196, "dur": 0.9753342499898281, "over_qbar": true, "fin": false, "bg": true, "t": 34.95161679200828}
+{"e": "bg_abort", "job": 25, "t": 34.95162941700255}
+{"e": "seg", "kind": "brake", "id": 23, "start": 34.95164387499972, "end": 35.42557629200746, "rel": 34.5, "dl": 36.0, "miss": false, "t": 35.42558204200759}
+{"e": "commit", "job": 26, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "background", "fast_done": true, "lateness": -0.03990054199265103, "t": 35.81420383299701}
+{"e": "seg", "kind": "fast", "id": 30, "start": 35.425608874997124, "end": 36.28490512500866, "rel": 34.3907, "dl": 36.3907, "miss": false, "pred": "play", "conf": 0.5299880561084417, "label": "music", "t": 36.284911541995825}
+{"e": "background", "job": 30, "fin": 41.88490512500866, "backlog": 0, "t": 36.284932916998514}
+{"e": "bg_abort", "job": 26, "t": 36.28494229199714}
+{"e": "seg", "kind": "brake", "id": 24, "start": 36.284956375006004, "end": 36.71904920799716, "rel": 36.0, "dl": 37.5, "miss": false, "t": 36.71905583300395}
+{"e": "commit", "job": 27, "src": "fallback", "pred": null, "label": "music", "esc_state": "background", "fast_done": true, "lateness": -0.046414833002188516, "t": 36.97329150000587}
+{"e": "seg", "kind": "fast", "id": 31, "start": 36.71908845800499, "end": 37.390939624994644, "rel": 35.5383, "dl": 37.5383, "miss": false, "pred": "takeaway", "conf": 0.9932187936041194, "label": "takeaway", "t": 37.390944917002344}
+{"e": "background", "job": 31, "fin": 42.99093962499464, "backlog": 0, "t": 37.390967458006344}
+{"e": "bg_abort", "job": 27, "t": 37.39097399999446}
+{"e": "seg", "kind": "fast", "id": 32, "start": 37.39098520799598, "end": 37.90233654199983, "rel": 36.5409, "dl": 38.5409, "miss": false, "pred": "music", "conf": 0.8997623945748987, "label": "music", "t": 37.90234212500218}
+{"e": "background", "job": 32, "fin": 43.502336541999824, "backlog": 0, "t": 37.90236325000296}
+{"e": "commit", "job": 28, "src": "fallback", "pred": null, "label": "music", "esc_state": "background", "fast_done": true, "lateness": -0.04886704200355041, "t": 38.121137167006964}
+{"e": "seg", "kind": "brake", "id": 25, "start": 37.902381292005884, "end": 38.26532125000085, "rel": 37.5, "dl": 39.0, "miss": false, "t": 38.26532533300633}
+{"e": "bg_abort", "job": 28, "t": 38.265336541997385}
+{"e": "seg", "kind": "fast", "id": 33, "start": 38.265351708003436, "end": 38.69118704200082, "rel": 37.5513, "dl": 39.5513, "miss": false, "pred": "alarm", "conf": 0.9999790191650422, "label": "alarm", "t": 38.691192541999044}
+{"e": "seg", "kind": "fast", "id": 34, "start": 38.69121299999824, "end": 39.11675658299646, "rel": 38.5592, "dl": 40.5592, "miss": false, "pred": "datetime", "conf": 0.9999955892564643, "label": "datetime", "t": 39.116762958001345}
+{"e": "commit", "job": 29, "src": "fallback", "pred": null, "label": "play", "esc_state": "background", "fast_done": true, "lateness": -0.0473853329965408, "t": 39.22881816700101}
+{"e": "seg", "kind": "brake", "id": 26, "start": 39.11678795800253, "end": 39.395811916998355, "rel": 39.0, "dl": 40.5, "miss": false, "t": 39.39581766699848}
+{"e": "bg_abort", "job": 29, "t": 39.39582750000409}
+{"e": "commit", "job": 30, "src": "fallback", "pred": null, "label": "music", "esc_state": "background", "fast_done": true, "lateness": -0.04258270799990527, "t": 40.34812387499551}
+{"e": "seg", "kind": "chunk", "id": 32, "start": 39.39585020800587, "end": 40.368301292008255, "dur": 0.9724510840023868, "over_qbar": true, "fin": false, "bg": true, "t": 40.36831512500066}
+{"e": "bg_abort", "job": 30, "t": 40.3683288750035}
+{"e": "seg", "kind": "fast", "id": 35, "start": 40.36834058300883, "end": 41.16501770800096, "rel": 39.7112, "dl": 41.7112, "miss": false, "pred": "general", "conf": 0.9999513626103563, "label": "play", "t": 41.165024417001405}
+{"e": "commit", "job": 31, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.03896620799771, "t": 41.4993385830021}
+{"e": "seg", "kind": "brake", "id": 27, "start": 41.165050249997876, "end": 41.71601583300799, "rel": 40.5, "dl": 42.0, "miss": false, "t": 41.71602175000589}
+{"e": "bg_abort", "job": 31, "t": 41.71603454199794}
+{"e": "seg", "kind": "fast", "id": 36, "start": 41.716048457994475, "end": 42.47974970799987, "rel": 40.7348, "dl": 42.7348, "miss": false, "pred": "transport", "conf": 0.9999806880942141, "label": "transport", "t": 42.47975654200127}
+{"e": "commit", "job": 32, "src": "fallback", "pred": null, "label": "music", "esc_state": "background", "fast_done": true, "lateness": -0.045003792001843124, "t": 42.49590204200649}
+{"e": "seg", "kind": "brake", "id": 28, "start": 42.479781875008484, "end": 42.829523374995915, "rel": 42.0, "dl": 43.5, "miss": false, "t": 42.82953045799513}
+{"e": "bg_abort", "job": 32, "t": 42.82954170800804}
+{"e": "seg", "kind": "fast", "id": 37, "start": 42.82955429199501, "end": 43.32845095799712, "rel": 41.9158, "dl": 43.9158, "miss": false, "pred": "iot", "conf": 0.8441252744406367, "label": "news", "t": 43.328460083008395}
+{"e": "background", "job": 37, "fin": 48.928450957997114, "backlog": 0, "t": 43.32849100000749}
+{"e": "commit", "job": 33, "src": "fast", "pred": "alarm", "label": "alarm", "esc_state": "none", "fast_done": true, "lateness": -0.043526624992324514, "t": 43.50778362499841}
+{"e": "commit", "job": 34, "src": "fast", "pred": "datetime", "label": "datetime", "esc_state": "none", "fast_done": true, "lateness": -0.044739375004006376, "t": 44.51447145799466}
+{"e": "seg", "kind": "fast", "id": 38, "start": 43.32851570799539, "end": 44.65904437500285, "rel": 42.927, "dl": 44.927, "miss": false, "pred": "cooking", "conf": 0.9886118765996568, "label": "cooking", "t": 44.65905683299934}
+{"e": "background", "job": 38, "fin": 50.259044375002844, "backlog": 0, "t": 44.659098707998055}
+{"e": "seg", "kind": "brake", "id": 29, "start": 44.65913433300739, "end": 45.342640582995955, "rel": 43.5, "dl": 45.0, "miss": true, "t": 45.34264800000528}
+{"e": "commit", "job": 35, "src": "fast", "pred": "general", "label": "play", "esc_state": "none", "fast_done": true, "lateness": -0.04136133299679301, "t": 45.66984779199993}
+{"e": "seg", "kind": "fast", "id": 39, "start": 45.3426809579978, "end": 46.27376729200478, "rel": 44.0916, "dl": 46.0916, "miss": true, "pred": "music", "conf": 0.9000276944521135, "label": "lists", "t": 46.27377770800376}
+{"e": "background", "job": 39, "fin": 51.87376729200477, "backlog": 0, "t": 46.27380870800698}
+{"e": "commit", "job": 36, "src": "fast", "pred": "transport", "label": "transport", "esc_state": "none", "fast_done": true, "lateness": -0.03969174999820524, "t": 46.69511658299598}
+{"e": "seg", "kind": "brake", "id": 30, "start": 46.27384091699787, "end": 46.95277387500391, "rel": 45.0, "dl": 46.5, "miss": true, "t": 46.95278162500472}
+{"e": "commit", "job": 37, "src": "fallback", "pred": null, "label": "news", "esc_state": "background", "fast_done": true, "lateness": -0.039602000001885074, "t": 47.87620691700431}
+{"e": "seg", "kind": "fast", "id": 40, "start": 46.95281658299791, "end": 47.90117687500606, "rel": 45.1106, "dl": 47.1106, "miss": true, "pred": "datetime", "conf": 0.9999970197676546, "label": "datetime", "t": 47.90118620800786}
+{"e": "bg_abort", "job": 37, "t": 47.90120670800388}
+{"e": "seg", "kind": "brake", "id": 31, "start": 47.901231499999994, "end": 48.62386445800075, "rel": 46.5, "dl": 48.0, "miss": true, "t": 48.623873167001875}
+{"e": "commit", "job": 38, "src": "fallback", "pred": null, "label": "cooking", "esc_state": "background", "fast_done": true, "lateness": -0.041498374998219845, "t": 48.88550970800861}
+{"e": "seg", "kind": "fast", "id": 41, "start": 48.62391312500404, "end": 49.67028241700609, "rel": 46.2168, "dl": 48.2168, "miss": true, "pred": "social", "conf": 0.9401700482064408, "label": "social", "t": 49.67029120800726}
+{"e": "background", "job": 41, "fin": 55.27028241700609, "backlog": 0, "t": 49.670324457998504}
+{"e": "bg_abort", "job": 38, "t": 49.67033745799563}
+{"e": "commit", "job": 39, "src": "fallback", "pred": null, "label": "lists", "esc_state": "background", "fast_done": true, "lateness": -0.04286549999986278, "t": 50.048743082996225}
+{"e": "seg", "kind": "fast", "id": 42, "start": 49.670359333002125, "end": 50.64761816700047, "rel": 47.3855, "dl": 49.3855, "miss": true, "pred": "weather", "conf": 0.37085782722739125, "label": "recommendation", "t": 50.64763020799728}
+{"e": "background", "job": 42, "fin": 56.24761816700047, "backlog": 0, "t": 50.64767095800198}
+{"e": "bg_abort", "job": 39, "t": 50.647685500007356}
+{"e": "commit", "job": 40, "src": "fast", "pred": "datetime", "label": "datetime", "esc_state": "none", "fast_done": true, "lateness": -0.04846541699955509, "t": 51.06214437499875}
+{"e": "seg", "kind": "brake", "id": 32, "start": 50.64771154199843, "end": 51.37061425000138, "rel": 48.0, "dl": 49.5, "miss": true, "t": 51.370622333008214}
+{"e": "commit", "job": 41, "src": "fallback", "pred": null, "label": "social", "esc_state": "background", "fast_done": true, "lateness": -0.049469791998340895, "t": 52.1673370829958}
+{"e": "seg", "kind": "fast", "id": 43, "start": 51.37066558300285, "end": 52.33824787499907, "rel": 48.5703, "dl": 50.5703, "miss": true, "pred": "social", "conf": 0.9998818635950666, "label": "social", "t": 52.33825554199575}
+{"e": "bg_abort", "job": 41, "t": 52.33827254200878}
+{"e": "seg", "kind": "brake", "id": 33, "start": 52.33829087500635, "end": 53.02189695800189, "rel": 49.5, "dl": 51.0, "miss": true, "t": 53.021904708002694}
+{"e": "commit", "job": 42, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "background", "fast_done": true, "lateness": -0.04272637499857268, "t": 53.3427806670079}
+{"e": "seg", "kind": "fast", "id": 44, "start": 53.02194820799923, "end": 54.0700308749947, "rel": 49.6854, "dl": 51.6854, "miss": true, "pred": "takeaway", "conf": 0.9905119627253648, "label": "takeaway", "t": 54.07004333300574}
+{"e": "background", "job": 44, "fin": 59.670030874994694, "backlog": 0, "t": 54.07008541699906}
+{"e": "bg_abort", "job": 42, "t": 54.07010133299627}
+{"e": "commit", "job": 43, "src": "fast", "pred": "social", "label": "social", "esc_state": "none", "fast_done": true, "lateness": -0.04159133300041162, "t": 54.52871574999881}
+{"e": "seg", "kind": "brake", "id": 34, "start": 54.070131250002305, "end": 54.8534842079971, "rel": 51.0, "dl": 52.5, "miss": true, "t": 54.85349370799668}
+{"e": "commit", "job": 44, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.04606795799706731, "t": 55.639340167006594}
+{"e": "seg", "kind": "fast", "id": 45, "start": 54.85353395799757, "end": 55.8268447080045, "rel": 50.8442, "dl": 52.8442, "miss": true, "pred": "weather", "conf": 0.999970912932562, "label": "weather", "t": 55.82685529200535}
+{"e": "bg_abort", "job": 44, "t": 55.82688325000345}
+{"e": "commit", "job": 45, "src": "fast", "pred": "weather", "label": "weather", "esc_state": "none", "fast_done": true, "lateness": -0.03934720799634306, "t": 56.804860457996256}
+{"e": "seg", "kind": "fast", "id": 46, "start": 55.82690962500055, "end": 56.83529387500312, "rel": 51.9963, "dl": 53.9963, "miss": true, "pred": "weather", "conf": 0.9999824762351839, "label": "weather", "t": 56.835307707995526}
+{"e": "seg", "kind": "brake", "id": 35, "start": 56.83535712500452, "end": 57.495657624996966, "rel": 52.5, "dl": 54.0, "miss": true, "t": 57.49566450000566}
+{"e": "commit", "job": 46, "src": "fast", "pred": "weather", "label": "weather", "esc_state": "none", "fast_done": true, "lateness": -0.046876207999254405, "t": 57.94943125000282}
+{"e": "seg", "kind": "fast", "id": 47, "start": 57.49569670800702, "end": 58.44139837499824, "rel": 53.1365, "dl": 55.1365, "miss": true, "pred": "transport", "conf": 0.9999603033050728, "label": "transport", "t": 58.44140700000571}
+{"e": "commit", "job": 47, "src": "fast", "pred": "transport", "label": "transport", "esc_state": "none", "fast_done": true, "lateness": -0.04209404199302469, "t": 59.094412833001115}
+{"e": "seg", "kind": "brake", "id": 36, "start": 58.44144820800284, "end": 59.137925125003676, "rel": 54.0, "dl": 55.5, "miss": true, "t": 59.13793512500706}
+{"e": "commit", "job": 48, "src": "fallback", "pred": null, "label": "email", "esc_state": "none", "fast_done": false, "lateness": -0.046854458002655974, "t": 60.10735408299661}
+{"e": "seg", "kind": "fast", "id": 48, "start": 59.137980166997295, "end": 60.13755341700744, "rel": 54.1542, "dl": 56.1542, "miss": true, "pred": "email", "conf": 0.9997014403250646, "label": "email", "t": 60.13756483299949}
+{"e": "seg", "kind": "brake", "id": 37, "start": 60.137610292003956, "end": 60.8468540830072, "rel": 55.5, "dl": 57.0, "miss": true, "t": 60.84686308300297}
+{"e": "commit", "job": 49, "src": "fallback", "pred": null, "label": "audio", "esc_state": "none", "fast_done": false, "lateness": -0.04254016700140539, "t": 61.134367082995595}
+{"e": "seg", "kind": "fast", "id": 49, "start": 60.846907875005854, "end": 61.82382454200706, "rel": 55.1769, "dl": 57.1769, "miss": true, "pred": "audio", "conf": 0.9999793767927472, "label": "audio", "t": 61.82383741700323}
+{"e": "commit", "job": 50, "src": "fallback", "pred": null, "label": "news", "esc_state": "none", "fast_done": false, "lateness": -0.04058062500219961, "t": 62.33112733300368}
+{"e": "seg", "kind": "fast", "id": 50, "start": 61.8238890000066, "end": 62.76967479199811, "rel": 56.3717, "dl": 58.3717, "miss": true, "pred": "news", "conf": 0.9999903440477812, "label": "news", "t": 62.76968370800023}
+{"e": "seg", "kind": "brake", "id": 38, "start": 62.76972162499442, "end": 63.40848724999523, "rel": 57.0, "dl": 58.5, "miss": true, "t": 63.408494167000754}
+{"e": "commit", "job": 51, "src": "fallback", "pred": null, "label": "iot", "esc_state": "none", "fast_done": false, "lateness": -0.042011291992032795, "t": 63.50649549999798}
+{"e": "seg", "kind": "fast", "id": 51, "start": 63.408529332999024, "end": 64.37998587499897, "rel": 57.5485, "dl": 59.5485, "miss": true, "pred": "iot", "conf": 0.9999029636390934, "label": "iot", "t": 64.37999533300172}
+{"e": "commit", "job": 52, "src": "fallback", "pred": null, "label": "datetime", "esc_state": "none", "fast_done": false, "lateness": -0.043219874996438534, "t": 64.55318849999458}
+{"e": "seg", "kind": "brake", "id": 39, "start": 64.38003604199912, "end": 65.10595637500228, "rel": 58.5, "dl": 60.0, "miss": true, "t": 65.10596554199583}
+{"e": "commit", "job": 53, "src": "fallback", "pred": null, "label": "audio", "esc_state": "none", "fast_done": false, "lateness": -0.038805499998687765, "t": 65.7120047500066}
+{"e": "seg", "kind": "fast", "id": 52, "start": 65.1060077919974, "end": 66.13110174999747, "rel": 58.5964, "dl": 60.5964, "miss": true, "pred": "datetime", "conf": 0.9999945163727092, "label": "datetime", "t": 66.13111358300375}
+{"e": "commit", "job": 54, "src": "fallback", "pred": null, "label": "audio", "esc_state": "none", "fast_done": false, "lateness": -0.042210999992107645, "t": 66.74089908300084}
+{"e": "seg", "kind": "brake", "id": 40, "start": 66.1311689169961, "end": 66.88766920800845, "rel": 60.0, "dl": 61.5, "miss": true, "t": 66.88767820800422}
+{"e": "commit", "job": 55, "src": "fallback", "pred": null, "label": "lists", "esc_state": "none", "fast_done": false, "lateness": -0.04476858299518938, "t": 67.74339762500313}
+{"e": "seg", "kind": "fast", "id": 53, "start": 66.88771720799559, "end": 67.85963925000397, "rel": 59.7508, "dl": 61.7508, "miss": true, "pred": "alarm", "conf": 0.9156841631210678, "label": "audio", "t": 67.85964883300767}
+{"e": "seg", "kind": "fast", "id": 54, "start": 67.85969079200004, "end": 68.79502566700103, "rel": 60.7831, "dl": 62.7831, "miss": true, "pred": "alarm", "conf": 0.7911695221850226, "label": "audio", "t": 68.79503820800164}
+{"e": "commit", "job": 56, "src": "fallback", "pred": null, "label": "email", "esc_state": "none", "fast_done": false, "lateness": -0.043971874997652094, "t": 68.87823800000479}
+{"e": "seg", "kind": "brake", "id": 41, "start": 68.79508454199822, "end": 69.53586012500455, "rel": 61.5, "dl": 63.0, "miss": true, "t": 69.53586891699524}
+{"e": "commit", "job": 57, "src": "fallback", "pred": null, "label": "weather", "esc_state": "none", "fast_done": false, "lateness": -0.04284729199835624, "t": 70.07275995799864}
+{"e": "seg", "kind": "fast", "id": 55, "start": 69.53590904199518, "end": 70.53776312500122, "rel": 61.7881, "dl": 63.7881, "miss": true, "pred": "lists", "conf": 0.9999539852142943, "label": "lists", "t": 70.53777562499454}
+{"e": "commit", "job": 58, "src": "fallback", "pred": null, "label": "email", "esc_state": "none", "fast_done": false, "lateness": -0.04172720799233787, "t": 71.2162812500028}
+{"e": "seg", "kind": "brake", "id": 42, "start": 70.53782495799533, "end": 71.28326487500453, "rel": 63.0, "dl": 64.5, "miss": true, "t": 71.28327612500289}
+{"e": "seg", "kind": "fast", "id": 56, "start": 71.28333654200833, "end": 72.2396469170053, "rel": 62.9222, "dl": 64.9222, "miss": true, "pred": "general", "conf": 0.4748424304159362, "label": "email", "t": 72.2396587080002}
+{"e": "commit", "job": 59, "src": "fallback", "pred": null, "label": "general", "esc_state": "none", "fast_done": false, "lateness": -0.042474541997506776, "t": 72.29893304199504}
+{"e": "seg", "kind": "brake", "id": 43, "start": 72.2397101670067, "end": 72.95632820800529, "rel": 64.5, "dl": 66.0, "miss": true, "t": 72.95633758300391}
+{"e": "commit", "job": 60, "src": "fallback", "pred": null, "label": "news", "esc_state": "none", "fast_done": false, "lateness": -0.04742637500341118, "t": 73.3475821250031}
+{"e": "seg", "kind": "fast", "id": 57, "start": 72.9563812080014, "end": 73.9377500420087, "rel": 64.1156, "dl": 66.1156, "miss": true, "pred": "weather", "conf": 0.5064624050954409, "label": "weather", "t": 73.93776104200515}
+{"e": "commit", "job": 61, "src": "fallback", "pred": null, "label": "general", "esc_state": "none", "fast_done": false, "lateness": -0.039219666998903335, "t": 74.450087833}
+{"e": "seg", "kind": "fast", "id": 58, "start": 73.93781133300217, "end": 74.9164066670055, "rel": 65.258, "dl": 67.258, "miss": true, "pred": "calendar", "conf": 0.9367543469509401, "label": "email", "t": 74.9164172919991}
+{"e": "commit", "job": 62, "src": "fallback", "pred": null, "label": "news", "esc_state": "none", "fast_done": false, "lateness": -0.044288208000196505, "t": 75.50401887499902}
+{"e": "seg", "kind": "brake", "id": 44, "start": 74.91646341700107, "end": 75.68071499999496, "rel": 66.0, "dl": 67.5, "miss": true, "t": 75.6807233330037}
+{"e": "commit", "job": 63, "src": "fallback", "pred": null, "label": "iot", "esc_state": "none", "fast_done": false, "lateness": -0.04572129199614494, "t": 76.56008695800847}
+{"e": "seg", "kind": "fast", "id": 59, "start": 75.68076170800487, "end": 76.66369004199805, "rel": 66.3414, "dl": 68.3414, "miss": true, "pred": "general", "conf": 0.9996262788792071, "label": "general", "t": 76.66370016700239}
+{"e": "seg", "kind": "brake", "id": 45, "start": 76.66374737500155, "end": 77.35808449999604, "rel": 67.5, "dl": 69.0, "miss": true, "t": 77.35809129200061}
+{"e": "commit", "job": 64, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "none", "fast_done": false, "lateness": -0.03949350000172558, "t": 77.57001512500574}
+{"e": "seg", "kind": "fast", "id": 60, "start": 77.35813137500372, "end": 78.3555112920003, "rel": 67.395, "dl": 69.395, "miss": true, "pred": "news", "conf": 0.9999903440477812, "label": "news", "t": 78.35552095800813}
+{"e": "commit", "job": 65, "src": "fallback", "pred": null, "label": "social", "esc_state": "none", "fast_done": false, "lateness": -0.043722124996847356, "t": 78.57988508300332}
+{"e": "seg", "kind": "fast", "id": 61, "start": 78.35556633300439, "end": 79.31443700000818, "rel": 68.4893, "dl": 70.4893, "miss": true, "pred": "alarm", "conf": 0.9585039603884391, "label": "general", "t": 79.31444654200459}
+{"e": "commit", "job": 66, "src": "fallback", "pred": null, "label": "audio", "esc_state": "none", "fast_done": false, "lateness": -0.038765749992478504, "t": 79.73184204200516}
+{"e": "seg", "kind": "brake", "id": 46, "start": 79.31449400000565, "end": 80.01384924999729, "rel": 69.0, "dl": 70.5, "miss": true, "t": 80.01385970800766}
+{"e": "commit", "job": 67, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "none", "fast_done": false, "lateness": -0.039748666997326154, "t": 80.74885929199809}
+{"e": "seg", "kind": "fast", "id": 62, "start": 80.01391062499897, "end": 81.00101791700581, "rel": 69.5483, "dl": 71.5483, "miss": true, "pred": "news", "conf": 0.9928010700942043, "label": "news", "t": 81.00102929200511}
+{"e": "seg", "kind": "brake", "id": 47, "start": 81.00109304199577, "end": 81.6749526670028, "rel": 70.5, "dl": 72.0, "miss": true, "t": 81.67496091700741}
+{"e": "commit", "job": 68, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "none", "fast_done": false, "lateness": -0.03908437500292905, "t": 81.85162349999882}
+{"e": "seg", "kind": "fast", "id": 63, "start": 81.67500691700843, "end": 82.66518537500815, "rel": 70.6058, "dl": 72.6058, "miss": true, "pred": "iot", "conf": 0.9488453266951314, "label": "iot", "t": 82.66519554199476}
+{"e": "commit", "job": 69, "src": "fallback", "pred": null, "label": "audio", "esc_state": "none", "fast_done": false, "lateness": -0.04568458299361566, "t": 83.00082324999676}
+{"e": "seg", "kind": "brake", "id": 48, "start": 82.665245917, "end": 83.34892583300825, "rel": 72.0, "dl": 73.5, "miss": true, "t": 83.34893408299831}
+{"e": "commit", "job": 70, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "none", "fast_done": false, "lateness": -0.046382541992286974, "t": 84.02182508300757}
+{"e": "seg", "kind": "fast", "id": 64, "start": 83.34897920800722, "end": 84.37963333299558, "rel": 71.6095, "dl": 73.6095, "miss": true, "pred": "takeaway", "conf": 0.9946903631887275, "label": "takeaway", "t": 84.37964683299651}
+{"e": "commit", "job": 71, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "none", "fast_done": false, "lateness": -0.04704495800251607, "t": 85.07796695800789}
+{"e": "seg", "kind": "fast", "id": 65, "start": 84.37970362500346, "end": 85.38809970799775, "rel": 72.6236, "dl": 74.6236, "miss": true, "pred": "social", "conf": 0.9401700482064408, "label": "social", "t": 85.38811087500653}
+{"e": "seg", "kind": "brake", "id": 49, "start": 85.38816404200043, "end": 86.16473274999589, "rel": 73.5, "dl": 75.0, "miss": true, "t": 86.16474158300844}
+{"e": "commit", "job": 72, "src": "fallback", "pred": null, "label": "qa", "esc_state": "none", "fast_done": false, "lateness": -0.04556270799925244, "t": 86.18594325000595}
+{"e": "seg", "kind": "fast", "id": 66, "start": 86.16478962500696, "end": 87.15364274999592, "rel": 73.7706, "dl": 75.7706, "miss": true, "pred": "general", "conf": 0.9913472532503327, "label": "audio", "t": 87.15365337500407}
+{"e": "commit", "job": 73, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "none", "fast_done": false, "lateness": -0.03858120800201448, "t": 87.23172700000578}
+{"e": "seg", "kind": "brake", "id": 50, "start": 87.15371654200135, "end": 87.90212854200217, "rel": 75.0, "dl": 76.5, "miss": true, "t": 87.9021380829945}
+{"e": "commit", "job": 74, "src": "fallback", "pred": null, "label": "calendar", "esc_state": "none", "fast_done": false, "lateness": -0.044780542002158086, "t": 88.31112837500405}
+{"e": "seg", "kind": "fast", "id": 67, "start": 87.90218900000036, "end": 88.97221387500758, "rel": 74.7886, "dl": 76.7886, "miss": true, "pred": "takeaway", "conf": 0.9938286718862154, "label": "takeaway", "t": 88.97222504200181}
+{"e": "commit", "job": 75, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "none", "fast_done": false, "lateness": -0.0456960420018504, "t": 89.36691237500054}
+{"e": "seg", "kind": "fast", "id": 68, "start": 88.97228170800372, "end": 90.01960374999908, "rel": 75.8907, "dl": 77.8907, "miss": true, "pred": "takeaway", "conf": 0.9185080406319547, "label": "recommendation", "t": 90.0196140420012}
+{"e": "commit", "job": 76, "src": "fallback", "pred": null, "label": "email", "esc_state": "none", "fast_done": false, "lateness": -0.04095466700049144, "t": 90.54325250000693}
+{"e": "seg", "kind": "brake", "id": 51, "start": 90.01966608299699, "end": 90.70734208299837, "rel": 76.5, "dl": 78.0, "miss": true, "t": 90.7073501249979}
+{"e": "commit", "job": 77, "src": "fallback", "pred": null, "label": "cooking", "esc_state": "none", "fast_done": false, "lateness": -0.039516707991992917, "t": 91.6076940829953}
+{"e": "seg", "kind": "fast", "id": 69, "start": 90.70739879200119, "end": 91.67008637500112, "rel": 77.0465, "dl": 79.0465, "miss": true, "pred": "alarm", "conf": 0.7911695221850226, "label": "audio", "t": 91.67009904200677}
+{"e": "seg", "kind": "brake", "id": 52, "start": 91.67016516700096, "end": 92.39923599999747, "rel": 78.0, "dl": 79.5, "miss": true, "t": 92.3992438330024}
+{"e": "commit", "job": 78, "src": "fallback", "pred": null, "label": "general", "esc_state": "none", "fast_done": false, "lateness": -0.04183112499546837, "t": 92.76057883299654}
+{"e": "seg", "kind": "fast", "id": 70, "start": 92.39929124999617, "end": 93.43313212500652, "rel": 78.0682, "dl": 80.0682, "miss": true, "pred": "takeaway", "conf": 0.9932187936041194, "label": "takeaway", "t": 93.43314279199694}
+{"e": "commit", "job": 79, "src": "fallback", "pred": null, "label": "audio", "esc_state": "none", "fast_done": false, "lateness": -0.047362541999646623, "t": 93.90604916699522}
+{"e": "seg", "kind": "brake", "id": 53, "start": 93.43319391700788, "end": 94.15347070799908, "rel": 79.5, "dl": 81.0, "miss": true, "t": 94.15347958300845}
+{"e": "commit", "job": 80, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "none", "fast_done": false, "lateness": -0.0410033749954124, "t": 95.10940491700603}
+{"e": "seg", "kind": "fast", "id": 71, "start": 94.15353254199727, "end": 95.26394250000885, "rel": 79.125, "dl": 81.125, "miss": true, "pred": "takeaway", "conf": 0.9939809642543358, "label": "recommendation", "t": 95.26395500000217}
+{"e": "commit", "job": 81, "src": "fallback", "pred": null, "label": "transport", "esc_state": "none", "fast_done": false, "lateness": -0.039551207995117466, "t": 96.21575920800387}
+{"e": "seg", "kind": "fast", "id": 72, "start": 95.26401670799532, "end": 96.22823066699493, "rel": 80.2315, "dl": 82.2315, "miss": true, "pred": "qa", "conf": 0.989354014096924, "label": "qa", "t": 96.22824179200688}
+{"e": "seg", "kind": "brake", "id": 54, "start": 96.22830666700611, "end": 96.91963308300183, "rel": 81.0, "dl": 82.5, "miss": true, "t": 96.91964824999741}
+{"e": "commit", "job": 82, "src": "fallback", "pred": null, "label": "social", "esc_state": "none", "fast_done": false, "lateness": -0.039946916994892945, "t": 97.32216095800686}
+{"e": "seg", "kind": "fast", "id": 73, "start": 96.91969341700315, "end": 98.00556912500178, "rel": 81.2703, "dl": 83.2703, "miss": true, "pred": "takeaway", "conf": 0.7501363923069783, "label": "recommendation", "t": 98.0055810000049}
+{"e": "commit", "job": 83, "src": "fallback", "pred": null, "label": "qa", "esc_state": "none", "fast_done": false, "lateness": -0.042794249991047195, "t": 98.39511583300191}
+{"e": "seg", "kind": "brake", "id": 55, "start": 98.00563808300649, "end": 98.74022241700732, "rel": 82.5, "dl": 84.0, "miss": true, "t": 98.74023329200281}
+{"e": "commit", "job": 84, "src": "fallback", "pred": null, "label": "email", "esc_state": "none", "fast_done": false, "lateness": -0.039298583002292276, "t": 99.56721179200395}
+{"e": "seg", "kind": "fast", "id": 74, "start": 98.74030666700855, "end": 99.730685292001, "rel": 82.3559, "dl": 84.3559, "miss": true, "pred": "calendar", "conf": 0.973229288646771, "label": "calendar", "t": 99.73075324999809}
+{"e": "commit", "job": 85, "src": "fallback", "pred": null, "label": "iot", "esc_state": "none", "fast_done": false, "lateness": -0.04096179200196559, "t": 100.75054587499471}
+{"e": "seg", "kind": "fast", "id": 75, "start": 99.7308226669993, "end": 100.77819320799608, "rel": 83.4126, "dl": 85.4126, "miss": true, "pred": "takeaway", "conf": 0.9835338865108417, "label": "takeaway", "t": 100.77820391699788}
+{"e": "seg", "kind": "brake", "id": 56, "start": 100.77826079200895, "end": 101.46294900000794, "rel": 84.0, "dl": 85.5, "miss": true, "t": 101.46295716700843}
+{"e": "commit", "job": 86, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "none", "fast_done": false, "lateness": -0.0426262079938482, "t": 101.88398108299589}
+{"e": "seg", "kind": "fast", "id": 76, "start": 101.46300608299498, "end": 102.40771841700189, "rel": 84.5842, "dl": 86.5842, "miss": true, "pred": "social", "conf": 0.8881053303362907, "label": "email", "t": 102.40772904199548}
+{"e": "commit", "job": 87, "src": "fallback", "pred": null, "label": "weather", "esc_state": "none", "fast_done": false, "lateness": -0.048578083003192774, "t": 102.90553025000554}
+{"e": "seg", "kind": "brake", "id": 57, "start": 102.40779254199879, "end": 103.28719087499485, "rel": 85.5, "dl": 87.0, "miss": true, "t": 103.28719454200473}
+{"e": "seg", "kind": "fast", "id": 77, "start": 103.28721637499984, "end": 103.59826054199948, "rel": 85.6472, "dl": 87.6472, "miss": true, "pred": "cooking", "conf": 0.742352305445051, "label": "cooking", "t": 103.59826533299929}
+{"e": "seg", "kind": "brake", "id": 58, "start": 103.59828474999813, "end": 103.87517170800129, "rel": 87.0, "dl": 88.5, "miss": true, "t": 103.87533195799915}
+{"e": "commit", "job": 88, "src": "fallback", "pred": null, "label": "email", "esc_state": "none", "fast_done": false, "lateness": -0.04295591699226975, "t": 103.95354800000496}
+{"e": "seg", "kind": "fast", "id": 78, "start": 103.87540995799645, "end": 104.50384025000676, "rel": 86.8024, "dl": 88.8024, "miss": true, "pred": "general", "conf": 0.9022556564530342, "label": "general", "t": 104.50384791700344}
+{"e": "seg", "kind": "fast", "id": 79, "start": 104.50388637500873, "end": 105.03386266699817, "rel": 87.9534, "dl": 89.9534, "miss": true, "pred": "audio", "conf": 0.999929070470854, "label": "audio", "t": 105.0338645419979}
+{"e": "commit", "job": 89, "src": "fallback", "pred": null, "label": "audio", "esc_state": "none", "fast_done": false, "lateness": -0.045811208004735704, "t": 105.07529062499816}
+{"e": "seg", "kind": "brake", "id": 59, "start": 105.0338743750035, "end": 105.14542929199524, "rel": 88.5, "dl": 90.0, "miss": true, "t": 105.14543108300131}
+{"e": "seg", "kind": "fast", "id": 80, "start": 105.14544237499649, "end": 105.33043629200256, "rel": 89.1504, "dl": 91.1504, "miss": true, "pred": "takeaway", "conf": 0.7501363923069783, "label": "recommendation", "t": 105.33043829200324}
+{"e": "seg", "kind": "brake", "id": 60, "start": 105.33044916699873, "end": 105.44198704199516, "rel": 90.0, "dl": 91.5, "miss": true, "t": 105.44198895800218}
+{"e": "seg", "kind": "fast", "id": 81, "start": 105.44199970799673, "end": 105.61381483300647, "rel": 90.2553, "dl": 92.2553, "miss": true, "pred": "transport", "conf": 0.9999806880942141, "label": "transport", "t": 105.6138170829945}
+{"e": "seg", "kind": "brake", "id": 61, "start": 105.61382870799571, "end": 105.7257437500084, "rel": 91.5, "dl": 93.0, "miss": true, "t": 105.7257454579958}
+{"e": "seg", "kind": "fast", "id": 82, "start": 105.72575508299633, "end": 105.89403741700517, "rel": 91.3621, "dl": 93.3621, "miss": true, "pred": "social", "conf": 0.9999172687557698, "label": "social", "t": 105.89403949999542}
+{"e": "seg", "kind": "fast", "id": 83, "start": 105.89405045799504, "end": 106.07676250000077, "rel": 92.4379, "dl": 94.4379, "miss": true, "pred": "weather", "conf": 0.9938921928982346, "label": "qa", "t": 106.07676504200208}
+{"e": "seg", "kind": "brake", "id": 62, "start": 106.07677650000551, "end": 106.18880687499768, "rel": 93.0, "dl": 94.5, "miss": true, "t": 106.18880891699519}
+{"e": "commit", "job": 90, "src": "fallback", "pred": null, "label": "iot", "esc_state": "none", "fast_done": false, "lateness": -0.04346666700125468, "t": 106.21303579199594}
+{"e": "seg", "kind": "fast", "id": 84, "start": 106.18881916700047, "end": 106.35888591699768, "rel": 93.6065, "dl": 95.6065, "miss": true, "pred": "email", "conf": 0.9998664855892214, "label": "email", "t": 106.35888791699836}
+{"e": "seg", "kind": "brake", "id": 63, "start": 106.35889733300428, "end": 106.47299679199932, "rel": 94.5, "dl": 96.0, "miss": true, "t": 106.4729985419981}
+{"e": "seg", "kind": "fast", "id": 85, "start": 106.47300645800715, "end": 106.64659862499684, "rel": 94.7915, "dl": 96.7915, "miss": true, "pred": "iot", "conf": 0.9996026158235023, "label": "iot", "t": 106.6466008330026}
+{"e": "seg", "kind": "brake", "id": 64, "start": 106.6466117920063, "end": 106.75973904199782, "rel": 96.0, "dl": 97.5, "miss": true, "t": 106.75974100000167}
+{"e": "seg", "kind": "fast", "id": 86, "start": 106.75975145799748, "end": 106.94680454200716, "rel": 95.9266, "dl": 97.9266, "miss": true, "pred": "takeaway", "conf": 0.9912546393887749, "label": "takeaway", "t": 106.94680670800153}
+{"e": "seg", "kind": "fast", "id": 87, "start": 106.94681662500079, "end": 107.11682883300819, "rel": 96.9541, "dl": 98.9541, "miss": true, "pred": "weather", "conf": 0.9998512268004633, "label": "weather", "t": 107.11683083300886}
+{"e": "seg", "kind": "brake", "id": 65, "start": 107.11683895799797, "end": 107.23164537499542, "rel": 97.5, "dl": 99.0, "miss": true, "t": 107.231647624998}
+{"e": "commit", "job": 91, "src": "fallback", "pred": null, "label": "news", "esc_state": "none", "fast_done": false, "lateness": -0.04071899999843254, "t": 107.32138275000034}
+{"e": "seg", "kind": "fast", "id": 88, "start": 107.23165816700202, "end": 107.39909379200253, "rel": 97.9965, "dl": 99.9965, "miss": true, "pred": "lists", "conf": 0.945035993592756, "label": "email", "t": 107.39909620799881}
+{"e": "seg", "kind": "brake", "id": 66, "start": 107.3991069580079, "end": 107.51250179200724, "rel": 99.0, "dl": 100.5, "miss": true, "t": 107.51250337500824}
+{"e": "seg", "kind": "fast", "id": 89, "start": 107.51251133299957, "end": 107.68308595800772, "rel": 99.1211, "dl": 101.1211, "miss": true, "pred": "general", "conf": 0.9999977350235625, "label": "audio", "t": 107.6830883329967}
+{"e": "seg", "kind": "brake", "id": 67, "start": 107.68309816700639, "end": 107.79616158299905, "rel": 100.5, "dl": 102.0, "miss": true, "t": 107.79616304200317}
+{"e": "seg", "kind": "fast", "id": 90, "start": 107.79617083299672, "end": 107.9703239579976, "rel": 100.2565, "dl": 102.2565, "miss": true, "pred": "iot", "conf": 0.9998871088017475, "label": "iot", "t": 107.9703264169948}
+{"e": "seg", "kind": "fast", "id": 91, "start": 107.97033866700076, "end": 108.15273779199924, "rel": 101.3621, "dl": 103.3621, "miss": true, "pred": "news", "conf": 0.9995106458478468, "label": "news", "t": 108.1527402500069}
+{"e": "seg", "kind": "brake", "id": 68, "start": 108.15275170799578, "end": 108.26503929200408, "rel": 102.0, "dl": 103.5, "miss": true, "t": 108.26504125000793}
+{"e": "commit", "job": 92, "src": "fallback", "pred": null, "label": "calendar", "esc_state": "none", "fast_done": false, "lateness": -0.043336125000053016, "t": 108.34276537499682}
+{"e": "seg", "kind": "fast", "id": 92, "start": 108.26505045800877, "end": 108.4356972079986, "rel": 102.3861, "dl": 104.3861, "miss": true, "pred": "datetime", "conf": 0.9997273087424787, "label": "calendar", "t": 108.43569920799928}
+{"e": "seg", "kind": "brake", "id": 69, "start": 108.435726583004, "end": 108.54875895800069, "rel": 103.5, "dl": 105.0, "miss": true, "t": 108.54876070799946}
+{"e": "seg", "kind": "fast", "id": 93, "start": 108.54876883300312, "end": 108.74998991700704, "rel": 103.4402, "dl": 105.4402, "miss": true, "pred": "takeaway", "conf": 0.7313770247690887, "label": "recommendation", "t": 108.74999266699888}
+{"e": "background", "job": 93, "fin": 114.34998991700705, "backlog": 0, "t": 108.7500059580052}
+{"e": "seg", "kind": "brake", "id": 70, "start": 108.75001458299812, "end": 108.86235679200036, "rel": 105.0, "dl": 106.5, "miss": true, "t": 108.86235891700198}
+{"e": "seg", "kind": "fast", "id": 94, "start": 108.86236745800124, "end": 109.04809995800315, "rel": 104.5708, "dl": 106.5708, "miss": true, "pred": "takeaway", "conf": 0.9906318350602066, "label": "takeaway", "t": 109.04810195800383}
+{"e": "background", "job": 94, "fin": 114.64809995800316, "backlog": 0, "t": 109.04810899999575}
+{"e": "seg", "kind": "fast", "id": 95, "start": 109.0481150419946, "end": 109.23682200000621, "rel": 105.5829, "dl": 107.5829, "miss": true, "pred": "takeaway", "conf": 0.9694157315494987, "label": "recommendation", "t": 109.23682404200372}
+{"e": "background", "job": 95, "fin": 114.83682200000622, "backlog": 0, "t": 109.23683245800203}
+{"e": "seg", "kind": "brake", "id": 71, "start": 109.23683916700247, "end": 109.35078445800173, "rel": 106.5, "dl": 108.0, "miss": true, "t": 109.35078591700585}
+{"e": "commit", "job": 93, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "background", "fast_done": true, "lateness": -0.04715633299474575, "t": 109.39304504200118}
+{"e": "seg", "kind": "fast", "id": 96, "start": 109.35079450000194, "end": 109.52040020799905, "rel": 106.7294, "dl": 108.7294, "miss": true, "pred": "audio", "conf": 0.9999603033050728, "label": "audio", "t": 109.5204021249956}
+{"e": "bg_abort", "job": 93, "t": 109.52040770799795}
+{"e": "seg", "kind": "brake", "id": 72, "start": 109.52041316700343, "end": 109.63180945800559, "rel": 108.0, "dl": 109.5, "miss": true, "t": 109.63181129199802}
+{"e": "seg", "kind": "fast", "id": 97, "start": 109.63182012499601, "end": 109.8038921670086, "rel": 107.9204, "dl": 109.9204, "miss": false, "pred": "alarm", "conf": 0.9156841631210678, "label": "audio", "t": 109.80389399999694}
+{"e": "background", "job": 97, "fin": 115.4038921670086, "backlog": 0, "t": 109.80390041699866}
+{"e": "seg", "kind": "brake", "id": 73, "start": 109.80390579199593, "end": 109.91629758299678, "rel": 109.5, "dl": 111.0, "miss": false, "t": 109.91629916700185}
+{"e": "seg", "kind": "fast", "id": 98, "start": 109.91630770800111, "end": 110.08967562500038, "rel": 109.0963, "dl": 111.0963, "miss": false, "pred": "datetime", "conf": 0.9999891519543742, "label": "datetime", "t": 110.08967741699598}
+{"e": "seg", "kind": "chunk", "id": 97, "start": 110.08968679199461, "end": 110.46603416699509, "dur": 0.37634737500047777, "over_qbar": false, "fin": false, "bg": true, "t": 110.46603937499458}
+{"e": "commit", "job": 94, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.04524945799362001, "t": 110.52555220799695}
+{"e": "seg", "kind": "fast", "id": 99, "start": 110.46604645800835, "end": 110.64469291700516, "rel": 110.1121, "dl": 112.1121, "miss": false, "pred": "weather", "conf": 0.9999995231628418, "label": "weather", "t": 110.64469520800048}
+{"e": "bg_abort", "job": 94, "t": 110.64470129199617}
+{"e": "seg", "kind": "chunk", "id": 97, "start": 110.6447079579957, "end": 110.91613812500145, "dur": 0.2714301670057466, "over_qbar": false, "fin": false, "bg": true, "t": 110.91614262500661}
+{"e": "seg", "kind": "chunk", "id": 97, "start": 110.9161529999983, "end": 111.17900158300472, "dur": 0.26284858300641645, "over_qbar": false, "fin": false, "bg": true, "t": 111.17900629200449}
+{"e": "seg", "kind": "brake", "id": 74, "start": 111.17901370799518, "end": 111.28836045799835, "rel": 111.0, "dl": 112.5, "miss": false, "t": 111.28836233299808}
+{"e": "seg", "kind": "fast", "id": 100, "start": 111.28836933300772, "end": 111.46047566700145, "rel": 111.2415, "dl": 113.2415, "miss": false, "pred": "news", "conf": 0.9980455636298566, "label": "news", "t": 111.46047741700022}
+{"e": "commit", "job": 95, "src": "fallback", "pred": null, "label": "recommendation", "esc_state": "background", "fast_done": true, "lateness": -0.044649041991419836, "t": 111.53825245800545}
+{"e": "seg", "kind": "chunk", "id": 97, "start": 111.4604853750061, "end": 111.73480166700028, "dur": 0.2743162919941824, "over_qbar": false, "fin": false, "bg": true, "t": 111.73480712500168}
+{"e": "bg_abort", "job": 95, "t": 111.73482341700583}
+{"e": "seg", "kind": "chunk", "id": 97, "start": 111.73483070799557, "end": 112.00490929200896, "dur": 0.27007858401339035, "over_qbar": false, "fin": false, "bg": true, "t": 112.00491804200283}
+{"e": "seg", "kind": "chunk", "id": 97, "start": 112.00492791700526, "end": 112.27544658300758, "dur": 0.27051866600231733, "over_qbar": false, "fin": false, "bg": true, "t": 112.2754514170083}
+{"e": "seg", "kind": "fast", "id": 101, "start": 112.27545899999677, "end": 112.46286337499623, "rel": 112.251, "dl": 114.251, "miss": false, "pred": "alarm", "conf": 0.7911695221850226, "label": "audio", "t": 112.46286616699945}
+{"e": "admit", "job": 101, "fin": 118.06286337499624, "backlog": 0, "t": 112.46287566699903}
+{"e": "commit", "job": 96, "src": "fast", "pred": "audio", "label": "audio", "esc_state": "none", "fast_done": true, "lateness": -0.04130354199497788, "t": 112.68809854199935}
+{"e": "seg", "kind": "chunk", "id": 101, "start": 112.46288583299611, "end": 112.84193437499925, "dur": 0.3790485420031473, "over_qbar": false, "fin": false, "bg": false, "t": 112.8419402080035}
+{"e": "seg", "kind": "brake", "id": 75, "start": 112.84195154199551, "end": 112.99693495800602, "rel": 112.5, "dl": 114.0, "miss": false, "t": 112.99693712500448}
+{"e": "seg", "kind": "chunk", "id": 101, "start": 112.9969476670085, "end": 113.33068191699567, "dur": 0.3337342499871738, "over_qbar": false, "fin": false, "bg": false, "t": 113.33069124999747}
+{"e": "seg", "kind": "chunk", "id": 101, "start": 113.33070604200475, "end": 113.78381604200695, "dur": 0.4531100000021979, "over_qbar": false, "fin": false, "bg": false, "t": 113.78383208300511}
+{"e": "commit", "job": 97, "src": "fallback", "pred": null, "label": "audio", "esc_state": "background", "fast_done": true, "lateness": -0.04530433300263326, "t": 113.87510050000856}
+{"e": "commit", "job": 98, "src": "fast", "pred": "datetime", "label": "datetime", "esc_state": "none", "fast_done": true, "lateness": -0.045456542003037725, "t": 115.05084833300498}
+{"e": "seg", "kind": "fast", "id": 102, "start": 113.78385991700634, "end": 115.17675308299658, "rel": 113.3501, "dl": 115.3501, "miss": false, "pred": "transport", "conf": 0.9999374151242683, "label": "transport", "t": 115.17676016699988}
+{"e": "bg_abort", "job": 97, "t": 115.17678091699781}
+{"e": "seg", "kind": "brake", "id": 76, "start": 115.17679433300509, "end": 115.97842549999768, "rel": 114.0, "dl": 115.5, "miss": true, "t": 115.97842758300249}
+{"e": "commit", "job": 99, "src": "fast", "pred": "weather", "label": "weather", "esc_state": "none", "fast_done": true, "lateness": -0.04969870799840237, "t": 116.06240300000354}
+{"e": "seg", "kind": "fast", "id": 103, "start": 115.9784373750008, "end": 116.17208037500677, "rel": 114.5202, "dl": 116.5202, "miss": false, "pred": "takeaway", "conf": 0.9871396625595141, "label": "takeaway", "t": 116.17208233299607}
+{"e": "background", "job": 103, "fin": 123.66286337499625, "backlog": 1, "t": 116.17209175000608}
+{"e": "seg", "kind": "brake", "id": 77, "start": 116.1720988330053, "end": 116.29078554200532, "rel": 115.5, "dl": 117.0, "miss": false, "t": 116.29078816699621}
+{"e": "seg", "kind": "fast", "id": 104, "start": 116.29082791700785, "end": 116.46196820800833, "rel": 115.6061, "dl": 117.6061, "miss": false, "pred": "alarm", "conf": 0.9856451156682827, "label": "audio", "t": 116.46197004200076}
+{"e": "background", "job": 104, "fin": 123.66286337499625, "backlog": 1, "t": 116.4619769580022}
+{"e": "seg", "kind": "chunk", "id": 101, "start": 116.46198166700196, "end": 116.70667129200592, "dur": 0.2446896250039572, "over_qbar": false, "fin": true, "bg": false, "t": 116.70667558300192}
+{"e": "seg", "kind": "fast", "id": 105, "start": 116.70669220799755, "end": 116.8798553749948, "rel": 116.6124, "dl": 118.6124, "miss": false, "pred": "news", "conf": 0.9999847412109387, "label": "news", "t": 116.87985712500813}
+{"e": "commit", "job": 100, "src": "fast", "pred": "news", "label": "news", "esc_state": "none", "fast_done": true, "lateness": -0.048544832996327614, "t": 117.19295700000657}
+{"e": "seg", "kind": "chunk", "id": 104, "start": 116.87986600000295, "end": 117.23030791700876, "dur": 0.35044191700580996, "over_qbar": false, "fin": false, "bg": true, "t": 117.23031387499941}
+{"e": "seg", "kind": "brake", "id": 78, "start": 117.23032358300406, "end": 117.34382491699944, "rel": 117.0, "dl": 118.5, "miss": false, "t": 117.34382658300456}
+{"e": "seg", "kind": "chunk", "id": 104, "start": 117.34383587499906, "end": 117.60970724999788, "dur": 0.26587137499882374, "over_qbar": false, "fin": false, "bg": true, "t": 117.6097123750078}
+{"e": "seg", "kind": "chunk", "id": 104, "start": 117.60972316699917, "end": 117.88032495800871, "dur": 0.27060179100953974, "over_qbar": false, "fin": false, "bg": true, "t": 117.880329874999}
+{"e": "seg", "kind": "fast", "id": 106, "start": 117.88033887499478, "end": 118.06124245800311, "rel": 117.6201, "dl": 119.6201, "miss": false, "pred": "general", "conf": 0.9999960660934519, "label": "general", "t": 118.06124495800759}
+{"e": "commit", "job": 101, "src": "large", "pred": "audio", "label": "audio", "esc_state": "done", "fast_done": true, "lateness": -0.04505541700544313, "t": 118.20594629200059}
+{"e": "seg", "kind": "chunk", "id": 104, "start": 118.061257207999, "end": 118.21271925000474, "dur": 0.15146204200573266, "over_qbar": false, "fin": true, "bg": true, "t": 118.21272329200292}
+{"e": "seg", "kind": "chunk", "id": 103, "start": 118.21274437500688, "end": 118.57342324999627, "dur": 0.36067887498938944, "over_qbar": false, "fin": false, "bg": true, "t": 118.57342779199826}
+{"e": "seg", "kind": "brake", "id": 79, "start": 118.57343575000414, "end": 118.68942679199972, "rel": 118.5, "dl": 120.0, "miss": false, "t": 118.68942916700325}
+{"e": "seg", "kind": "chunk", "id": 103, "start": 118.68944112499594, "end": 118.95368145800603, "dur": 0.2642403330100933, "over_qbar": false, "fin": false, "bg": true, "t": 118.95368704199791}
+{"e": "seg", "kind": "fast", "id": 107, "start": 118.95369479199871, "end": 119.13562879200617, "rel": 118.7816, "dl": 120.7816, "miss": false, "pred": "email", "conf": 0.9989983439543427, "label": "email", "t": 119.1356308329996}
+{"e": "commit", "job": 102, "src": "fast", "pred": "transport", "label": "transport", "esc_state": "none", "fast_done": true, "lateness": -0.0449237500037043, "t": 119.30517820800014}
+{"e": "seg", "kind": "chunk", "id": 103, "start": 119.13564120800584, "end": 119.4079233329976, "dur": 0.2722821249917615, "over_qbar": false, "fin": false, "bg": true, "t": 119.40792841700022}
+{"e": "seg", "kind": "chunk", "id": 103, "start": 119.40793808300805, "end": 119.59242295799777, "dur": 0.184484874989721, "over_qbar": false, "fin": true, "bg": true, "t": 119.59242812500452}
+{"e": "seg", "kind": "fast", "id": 108, "start": 119.96994395799993, "end": 120.20349829200131, "rel": 119.9689, "dl": 121.9689, "miss": false, "pred": "takeaway", "conf": 0.9948345453187564, "label": "takeaway", "t": 120.20350150000013}
+{"e": "admit", "job": 108, "fin": 125.80349829200132, "backlog": 0, "t": 120.20351333300641}
+{"e": "seg", "kind": "brake", "id": 80, "start": 120.20352162500785, "end": 120.37915541700204, "rel": 120.0, "dl": 121.5, "miss": false, "t": 120.37915791700652}
+{"e": "commit", "job": 103, "src": "large", "pred": "social", "label": "takeaway", "esc_state": "done", "fast_done": true, "lateness": -0.02440716700319001, "t": 120.49579499999527}
+{"e": "seg", "kind": "chunk", "id": 108, "start": 120.37916825000138, "end": 120.81879604200367, "dur": 0.43962779200228397, "over_qbar": false, "fin": false, "bg": false, "t": 120.81880704200012}
+{"e": "commit", "job": 104, "src": "large", "pred": "audio", "label": "audio", "esc_state": "done", "fast_done": true, "lateness": -0.04223229200127321, "t": 121.56387220800389}
+{"e": "seg", "kind": "chunk", "id": 108, "start": 120.81882412500272, "end": 121.56761545799964, "dur": 0.748791332996916, "over_qbar": true, "fin": false, "bg": false, "t": 121.56762841700402}
+{"e": "seg", "kind": "brake", "id": 81, "start": 121.56765554200683, "end": 122.21190879200003, "rel": 121.5, "dl": 123.0, "miss": false, "t": 122.21191358299984}
+{"e": "commit", "job": 105, "src": "fast", "pred": "news", "label": "news", "esc_state": "none", "fast_done": true, "lateness": -0.04131591700026149, "t": 122.571089457997}
+{"e": "seg", "kind": "fast", "id": 109, "start": 122.21193729199877, "end": 122.94583708299615, "rel": 121.1502, "dl": 123.1502, "miss": false, "pred": "social", "conf": 0.8937745718555625, "label": "social", "t": 122.94583966700884}
+{"e": "background", "job": 109, "fin": 131.40349829200133, "backlog": 2, "t": 122.94586066700867}
+{"e": "seg", "kind": "fast", "id": 110, "start": 122.94586799999524, "end": 123.1409118330048, "rel": 122.2588, "dl": 124.2588, "miss": false, "pred": "takeaway", "conf": 0.9835338865108417, "label": "takeaway", "t": 123.14091341699532}
+{"e": "background", "job": 110, "fin": 131.40349829200133, "backlog": 2, "t": 123.14091945800465}
+{"e": "seg", "kind": "chunk", "id": 108, "start": 123.14092408299621, "end": 123.35174174999702, "dur": 0.21081766700081062, "over_qbar": false, "fin": true, "bg": false, "t": 123.35174574999837}
+{"e": "seg", "kind": "brake", "id": 82, "start": 123.3517606670066, "end": 123.45779162499821, "rel": 123.0, "dl": 124.5, "miss": false, "t": 123.45779337499698}
+{"e": "commit", "job": 106, "src": "fast", "pred": "general", "label": "general", "esc_state": "none", "fast_done": true, "lateness": -0.046949499999655586, "t": 123.57315216699499}
+{"e": "seg", "kind": "fast", "id": 111, "start": 123.4578004579962, "end": 123.62323658300738, "rel": 123.2727, "dl": 125.2727, "miss": false, "pred": "weather", "conf": 0.9938921928982346, "label": "qa", "t": 123.62323850000394}
+{"e": "background", "job": 111, "fin": 129.22323658300738, "backlog": 0, "t": 123.62324566699681}
+{"e": "seg", "kind": "chunk", "id": 111, "start": 123.62325187500392, "end": 123.97972575000313, "dur": 0.35647387499921024, "over_qbar": false, "fin": false, "bg": true, "t": 123.97973329199885}
+{"e": "seg", "kind": "chunk", "id": 111, "start": 123.97974470800546, "end": 124.23957600000722, "dur": 0.25983129200176336, "over_qbar": false, "fin": false, "bg": true, "t": 124.23958154200227}
+{"e": "seg", "kind": "chunk", "id": 111, "start": 124.23959345799813, "end": 124.50122624999494, "dur": 0.2616327919968171, "over_qbar": false, "fin": true, "bg": true, "t": 124.50122933300736}
+{"e": "seg", "kind": "brake", "id": 83, "start": 124.50124312500702, "end": 124.60777841700474, "rel": 124.5, "dl": 126.0, "miss": false, "t": 124.60778041700542}
+{"e": "commit", "job": 107, "src": "fast", "pred": "email", "label": "email", "esc_state": "none", "fast_done": true, "lateness": -0.04364529199457934, "t": 124.73795633300324}
+{"e": "seg", "kind": "fast", "id": 112, "start": 124.60778729199956, "end": 124.78084691699769, "rel": 124.4725, "dl": 126.4725, "miss": false, "pred": "news", "conf": 0.996908962619104, "label": "news", "t": 124.78084854199551}
+{"e": "admit", "job": 112, "fin": 130.38084691699768, "backlog": 0, "t": 124.78085574999568}
+{"e": "seg", "kind": "chunk", "id": 112, "start": 124.78086045800592, "end": 125.12010120799823, "dur": 0.3392407499923138, "over_qbar": false, "fin": false, "bg": false, "t": 125.12010579199705}
+{"e": "seg", "kind": "chunk", "id": 112, "start": 125.1201134580042, "end": 125.38926429199637, "dur": 0.2691508339921711, "over_qbar": false, "fin": false, "bg": false, "t": 125.38926845800597}
+{"e": "seg", "kind": "chunk", "id": 112, "start": 125.38927554199472, "end": 125.54354404199694, "dur": 0.15426850000221748, "over_qbar": false, "fin": true, "bg": false, "t": 125.54354816699924}
+{"e": "seg", "kind": "chunk", "id": 110, "start": 125.5435672080057, "end": 125.90374516700103, "dur": 0.36017795899533667, "over_qbar": false, "fin": false, "bg": true, "t": 125.90375108299486}
+{"e": "commit", "job": 108, "src": "large", "pred": "takeaway", "label": "takeaway", "esc_state": "done", "fast_done": true, "lateness": -0.044692916992218557, "t": 125.92420900000434}
+{"e": "seg", "kind": "fast", "id": 113, "start": 125.90376008300518, "end": 126.07740304199979, "rel": 125.5748, "dl": 127.5748, "miss": false, "pred": "music", "conf": 0.5240795535851813, "label": "music", "t": 126.07740504200046}
+{"e": "background", "job": 113, "fin": 134.5808469169977, "backlog": 0, "t": 126.07741262500349}
+{"e": "seg", "kind": "brake", "id": 84, "start": 126.0774176249979, "end": 126.19618991699826, "rel": 126.0, "dl": 127.5, "miss": false, "t": 126.19619170800433}
+{"e": "seg", "kind": "chunk", "id": 110, "start": 126.19620287499856, "end": 126.46979412500514, "dur": 0.27359125000657514, "over_qbar": false, "fin": false, "bg": true, "t": 126.46980004200304}
+{"e": "seg", "kind": "chunk", "id": 110, "start": 126.46981233300176, "end": 126.75356941700738, "dur": 0.2837570840056287, "over_qbar": false, "fin": false, "bg": true, "t": 126.75357570800406}
+{"e": "seg", "kind": "fast", "id": 114, "start": 126.75358566700015, "end": 127.00141166700632, "rel": 126.6105, "dl": 128.6105, "miss": false, "pred": "takeaway", "conf": 0.9949491918946266, "label": "takeaway", "t": 127.00141445800546}
+{"e": "background", "job": 114, "fin": 134.5808469169977, "backlog": 0, "t": 127.00142795800639}
+{"e": "commit", "job": 109, "src": "fallback", "pred": null, "label": "social", "esc_state": "background", "fast_done": true, "lateness": -0.04335079199150016, "t": 127.10685120799462}
+{"e": "seg", "kind": "chunk", "id": 110, "start": 127.00143933300569, "end": 127.34526491700672, "dur": 0.34382558400102425, "over_qbar": false, "fin": false, "bg": true, "t": 127.34527566700126}
+{"e": "bg_abort", "job": 109, "t": 127.34528479199798}
+{"e": "seg", "kind": "chunk", "id": 110, "start": 127.34530012500181, "end": 127.86382300000696, "dur": 0.5185228750051465, "over_qbar": false, "fin": true, "bg": true, "t": 127.86383795800793}
+{"e": "commit", "job": 110, "src": "large", "pred": "takeaway", "label": "takeaway", "esc_state": "done", "fast_done": true, "lateness": -0.0448887919960157, "t": 128.2139162079984}
+{"e": "seg", "kind": "brake", "id": 85, "start": 127.86393120800494, "end": 128.69628608299536, "rel": 127.5, "dl": 129.0, "miss": false, "t": 128.69629141699988}
+{"e": "seg", "kind": "fast", "id": 115, "start": 128.69631524999568, "end": 129.05921258300077, "rel": 127.6513, "dl": 129.6513, "miss": false, "pred": "weather", "conf": 0.5064624050954409, "label": "weather", "t": 129.059214916997}
+{"e": "background", "job": 115, "fin": 134.65921258300077, "backlog": 0, "t": 129.0592231250048}
+{"e": "seg", "kind": "brake", "id": 86, "start": 129.05922912500682, "end": 129.16590066700883, "rel": 129.0, "dl": 130.5, "miss": false, "t": 129.16590274999908}
+{"e": "commit", "job": 111, "src": "large", "pred": "qa", "label": "qa", "esc_state": "done", "fast_done": true, "lateness": -0.04033954199849177, "t": 129.23236220800027}
+{"e": "seg", "kind": "fast", "id": 116, "start": 129.16591158299707, "end": 129.3440582500043, "rel": 128.8052, "dl": 130.8052, "miss": false, "pred": "social", "conf": 0.8881053303362907, "label": "email", "t": 129.344060250005}
+{"e": "background", "job": 116, "fin": 134.9440582500043, "backlog": 0, "t": 129.34406820799632}
+{"e": "seg", "kind": "chunk", "id": 116, "start": 129.3440763749968, "end": 129.69613050000044, "dur": 0.3520541250036331, "over_qbar": false, "fin": false, "bg": true, "t": 129.69613516700338}
+{"e": "seg", "kind": "chunk", "id": 116, "start": 129.69614466700295, "end": 129.9607709999982, "dur": 0.26462633299524896, "over_qbar": false, "fin": false, "bg": true, "t": 129.96077600000717}
+{"e": "seg", "kind": "fast", "id": 117, "start": 129.96078437499818, "end": 130.14421537499584, "rel": 129.8701, "dl": 131.8701, "miss": false, "pred": "iot", "conf": 0.9968061446252594, "label": "iot", "t": 130.14421762499842}
+{"e": "admit", "job": 117, "fin": 135.74421537499583, "backlog": 0, "t": 130.14422524999827}
+{"e": "commit", "job": 112, "src": "large", "pred": "news", "label": "news", "esc_state": "done", "fast_done": true, "lateness": -0.04396849999844221, "t": 130.4285331669962}
+{"e": "seg", "kind": "chunk", "id": 117, "start": 130.14423145800538, "end": 130.50593749999825, "dur": 0.3617060419928748, "over_qbar": false, "fin": false, "bg": false, "t": 130.5059423329949}
+{"e": "seg", "kind": "brake", "id": 87, "start": 130.50595208299637, "end": 130.6258297500026, "rel": 130.5, "dl": 132.0, "miss": false, "t": 130.62583137500042}
+{"e": "seg", "kind": "chunk", "id": 117, "start": 130.62583925000217, "end": 130.87256091700692, "dur": 0.24672166700474918, "over_qbar": false, "fin": true, "bg": false, "t": 130.87256508300197}
+{"e": "seg", "kind": "chunk", "id": 116, "start": 130.87258254199696, "end": 131.23259779199725, "dur": 0.3600152500002878, "over_qbar": false, "fin": false, "bg": true, "t": 131.23260316699452}
+{"e": "seg", "kind": "fast", "id": 118, "start": 131.23261191700294, "end": 131.43003579200013, "rel": 130.9081, "dl": 132.9081, "miss": false, "pred": "music", "conf": 0.8481222387112168, "label": "play", "t": 131.43003812500683}
+{"e": "background", "job": 118, "fin": 138.54421537499584, "backlog": 0, "t": 131.43004616700637}
+{"e": "commit", "job": 113, "src": "fallback", "pred": null, "label": "music", "esc_state": "background", "fast_done": true, "lateness": -0.04387016700422919, "t": 131.53093220799929}
+{"e": "seg", "kind": "chunk", "id": 116, "start": 131.4300550420012, "end": 131.57464462499775, "dur": 0.14458958299655933, "over_qbar": false, "fin": true, "bg": true, "t": 131.57465033300105}
+{"e": "bg_abort", "job": 113, "t": 131.57466500000737}
+{"e": "seg", "kind": "chunk", "id": 118, "start": 131.57467512499716, "end": 131.9706155830063, "dur": 0.3959404580091359, "over_qbar": false, "fin": false, "bg": true, "t": 131.97062204200483}
+{"e": "seg", "kind": "chunk", "id": 118, "start": 131.97063870800775, "end": 132.34033404200454, "dur": 0.36969533399678767, "over_qbar": false, "fin": false, "bg": true, "t": 132.34034424999845}
+{"e": "commit", "job": 114, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.04765341699135206, "t": 132.5628521250037}
+{"e": "seg", "kind": "brake", "id": 88, "start": 132.34036445799575, "end": 132.9366315829975, "rel": 132.0, "dl": 133.5, "miss": false, "t": 132.93663679200108}
+{"e": "bg_abort", "job": 114, "t": 132.936649167008}
+{"e": "commit", "job": 115, "src": "fallback", "pred": null, "label": "weather", "esc_state": "background", "fast_done": true, "lateness": -0.03965666699741632, "t": 133.61164779200044}
+{"e": "seg", "kind": "fast", "id": 119, "start": 132.93666674999986, "end": 133.97144633300195, "rel": 131.9953, "dl": 133.9953, "miss": false, "pred": "takeaway", "conf": 0.9916309816559337, "label": "takeaway", "t": 133.97145220800303}
+{"e": "background", "job": 119, "fin": 139.57144633300194, "backlog": 0, "t": 133.97147404200223}
+{"e": "bg_abort", "job": 115, "t": 133.9714821670059}
+{"e": "seg", "kind": "brake", "id": 89, "start": 133.97149408300174, "end": 134.6738973330066, "rel": 133.5, "dl": 135.0, "miss": false, "t": 134.67390245800198}
+{"e": "commit", "job": 116, "src": "large", "pred": "email", "label": "email", "esc_state": "done", "fast_done": true, "lateness": -0.04626779199793418, "t": 134.7589369579946}
+{"e": "seg", "kind": "fast", "id": 120, "start": 134.67392516700784, "end": 135.13417829200625, "rel": 133.0727, "dl": 135.0727, "miss": true, "pred": "music", "conf": 0.9824304572792769, "label": "music", "t": 135.13418241700856}
+{"e": "background", "job": 120, "fin": 140.73417829200625, "backlog": 0, "t": 135.13419799999974}
+{"e": "seg", "kind": "fast", "id": 121, "start": 135.13421016700158, "end": 135.46001079199777, "rel": 134.2294, "dl": 136.2294, "miss": false, "pred": "qa", "conf": 0.989354014096924, "label": "qa", "t": 135.46001554200484}
+{"e": "background", "job": 121, "fin": 141.06001079199777, "backlog": 0, "t": 135.4600311670074}
+{"e": "seg", "kind": "brake", "id": 90, "start": 135.46004287499818, "end": 135.7029473750008, "rel": 135.0, "dl": 136.5, "miss": false, "t": 135.70295087499835}
+{"e": "commit", "job": 117, "src": "large", "pred": "iot", "label": "iot", "esc_state": "done", "fast_done": true, "lateness": -0.046991041992356486, "t": 135.82311258300615}
+{"e": "seg", "kind": "fast", "id": 122, "start": 135.70296583299933, "end": 136.00809808299528, "rel": 135.3687, "dl": 137.3687, "miss": false, "pred": "takeaway", "conf": 0.9933133809917536, "label": "takeaway", "t": 136.00810150000325}
+{"e": "background", "job": 122, "fin": 141.60809808299527, "backlog": 0, "t": 136.008116625002}
+{"e": "seg", "kind": "chunk", "id": 118, "start": 136.0081291670067, "end": 136.38194624999596, "dur": 0.3738170829892624, "over_qbar": false, "fin": false, "bg": true, "t": 136.38195633300347}
+{"e": "seg", "kind": "chunk", "id": 118, "start": 136.38197791700077, "end": 136.630913083005, "dur": 0.24893516600423027, "over_qbar": false, "fin": true, "bg": true, "t": 136.6309223749995}
+{"e": "seg", "kind": "brake", "id": 91, "start": 136.6309564999974, "end": 136.85129720800614, "rel": 136.5, "dl": 138.0, "miss": false, "t": 136.85130075000052}
+{"e": "commit", "job": 118, "src": "large", "pred": "music", "label": "play", "esc_state": "done", "fast_done": true, "lateness": -0.045473707999349244, "t": 136.8626296250004}
+{"e": "seg", "kind": "fast", "id": 123, "start": 136.85131791699678, "end": 137.15596725000069, "rel": 136.5259, "dl": 138.5259, "miss": false, "pred": "music", "conf": 0.9000276944521135, "label": "lists", "t": 137.15597083300236}
+{"e": "background", "job": 123, "fin": 142.75596725000068, "backlog": 0, "t": 137.1559859580011}
+{"e": "seg", "kind": "chunk", "id": 123, "start": 137.15600133300177, "end": 137.66907849999552, "dur": 0.513077166993753, "over_qbar": false, "fin": false, "bg": true, "t": 137.66909066699736}
+{"e": "commit", "job": 119, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.040821291991449016, "t": 137.95448300000862}
+{"e": "seg", "kind": "fast", "id": 124, "start": 137.6691155830049, "end": 138.0692874170054, "rel": 137.5872, "dl": 139.5872, "miss": false, "pred": "iot", "conf": 0.9996108412879973, "label": "iot", "t": 138.0692922080052}
+{"e": "bg_abort", "job": 119, "t": 138.06930962500337}
+{"e": "seg", "kind": "brake", "id": 92, "start": 138.06931829200767, "end": 138.36542945800466, "rel": 138.0, "dl": 139.5, "miss": false, "t": 138.36543458300002}
+{"e": "seg", "kind": "chunk", "id": 123, "start": 138.36546691700642, "end": 138.82338345800235, "dur": 0.4579165409959387, "over_qbar": false, "fin": false, "bg": true, "t": 138.82339458299975}
+{"e": "commit", "job": 120, "src": "fallback", "pred": null, "label": "music", "esc_state": "background", "fast_done": true, "lateness": -0.04328249999826994, "t": 139.02942295800312}
+{"e": "seg", "kind": "fast", "id": 125, "start": 138.8234154170059, "end": 139.27068470799713, "rel": 138.6551, "dl": 140.6551, "miss": false, "pred": "alarm", "conf": 0.9998706579188945, "label": "alarm", "t": 139.27069045799726}
+{"e": "bg_abort", "job": 120, "t": 139.2707049580058}
+{"e": "seg", "kind": "chunk", "id": 123, "start": 139.27072204199794, "end": 139.63009091699496, "dur": 0.359368874997017, "over_qbar": false, "fin": true, "bg": true, "t": 139.63010900000518}
+{"e": "seg", "kind": "brake", "id": 93, "start": 139.63020195800345, "end": 139.96615916700102, "rel": 139.5, "dl": 141.0, "miss": false, "t": 139.96616270800587}
+{"e": "commit", "job": 121, "src": "fallback", "pred": null, "label": "qa", "esc_state": "background", "fast_done": true, "lateness": -0.03815412499881177, "t": 140.19124879200535}
+{"e": "seg", "kind": "fast", "id": 126, "start": 139.96617895799864, "end": 140.3178872080025, "rel": 139.741, "dl": 141.741, "miss": false, "pred": "qa", "conf": 0.696941318819023, "label": "news", "t": 140.3178910419956}
+{"e": "background", "job": 126, "fin": 145.9178872080025, "backlog": 0, "t": 140.31790599999658}
+{"e": "bg_abort", "job": 121, "t": 140.31791141700523}
+{"e": "seg", "kind": "chunk", "id": 126, "start": 140.31792254200263, "end": 140.80739429200185, "dur": 0.48947174999921117, "over_qbar": false, "fin": false, "bg": true, "t": 140.8074048749986}
+{"e": "seg", "kind": "chunk", "id": 126, "start": 140.80742425000062, "end": 141.27221095800633, "dur": 0.464786708005704, "over_qbar": false, "fin": false, "bg": true, "t": 141.2722225000034}
+{"e": "commit", "job": 122, "src": "fallback", "pred": null, "label": "takeaway", "esc_state": "background", "fast_done": true, "lateness": -0.04910066699903837, "t": 141.3196024170029}
+{"e": "seg", "kind": "brake", "id": 94, "start": 141.27224083300098, "end": 141.63489354199555, "rel": 141.0, "dl": 142.5, "miss": false, "t": 141.6348998750036}
+{"e": "bg_abort", "job": 122, "t": 141.63491320800676}
+{"e": "seg", "kind": "fast", "id": 127, "start": 141.63492525000765, "end": 142.0224182499951, "rel": 140.8411, "dl": 142.8411, "miss": false, "pred": "iot", "conf": 0.9992759823817358, "label": "iot", "t": 142.02242337500502}
+{"e": "seg", "kind": "fast", "id": 128, "start": 142.02244045800762, "end": 142.3990294999967, "rel": 141.8838, "dl": 143.8838, "miss": false, "pred": "datetime", "conf": 0.549469948401351, "label": "calendar", "t": 142.39903420800692}
+{"e": "background", "job": 128, "fin": 147.99902949999668, "backlog": 0, "t": 142.3990502079978}
+{"e": "commit", "job": 123, "src": "large", "pred": "audio", "label": "lists", "esc_state": "done", "fast_done": true, "lateness": -0.03915254200492768, "t": 142.4867516670056}
+{"e": "seg", "kind": "chunk", "id": 126, "start": 142.39906450000126, "end": 142.8442715419951, "dur": 0.44520704199385364, "over_qbar": false, "fin": false, "bg": true, "t": 142.84428037500766}
+{"e": "seg", "kind": "brake", "id": 95, "start": 142.8442960829998, "end": 143.51865591699607, "rel": 142.5, "dl": 144.0, "miss": false, "t": 143.51866445799533}
+{"e": "commit", "job": 124, "src": "fast", "pred": "iot", "label": "iot", "esc_state": "none", "fast_done": true, "lateness": -0.044621707993485415, "t": 143.5425854579953}
+{"e": "seg", "kind": "fast", "id": 129, "start": 143.51870133299963, "end": 144.5432798749971, "rel": 143.043, "dl": 145.043, "miss": false, "pred": "music", "conf": 0.9987492560739953, "label": "music", "t": 144.5433188330062}
+{"e": "commit", "job": 125, "src": "fast", "pred": "alarm", "label": "alarm", "esc_state": "none", "fast_done": true, "lateness": -0.041401249993270994, "t": 144.61370600000373}
+{"e": "seg", "kind": "brake", "id": 96, "start": 144.5433675420063, "end": 145.41007174999686, "rel": 144.0, "dl": 145.5, "miss": false, "t": 145.41007845800777}
+{"e": "commit", "job": 126, "src": "fallback", "pred": null, "label": "news", "esc_state": "background", "fast_done": true, "lateness": -0.04907795800502868, "t": 145.69192933299928}
+{"e": "seg", "kind": "fast", "id": 130, "start": 145.41010708300746, "end": 146.32371645800595, "rel": 144.112, "dl": 146.112, "miss": true, "pred": "weather", "conf": 0.999970912932562, "label": "weather", "t": 146.32372625000426}
+{"e": "bg_abort", "job": 126, "t": 146.32374870800413}
+{"e": "commit", "job": 127, "src": "fast", "pred": "iot", "label": "iot", "esc_state": "none", "fast_done": true, "lateness": -0.04497770800153944, "t": 146.79613070799678}
+{"e": "seg", "kind": "brake", "id": 97, "start": 146.32376695799758, "end": 146.96899116699933, "rel": 145.5, "dl": 147.0, "miss": false, "t": 146.96899808300077}
+{"e": "seg", "kind": "brake", "id": 98, "start": 147.00153870800568, "end": 147.64983741700416, "rel": 147.0, "dl": 148.5, "miss": false, "t": 147.6498447920021}
+{"e": "commit", "job": 128, "src": "fallback", "pred": null, "label": "calendar", "esc_state": "background", "fast_done": true, "lateness": -0.046758999993869566, "t": 147.83704712499457}
+{"e": "bg_abort", "job": 128, "t": 147.83991545799654}
+{"e": "commit", "job": 129, "src": "fast", "pred": "music", "label": "music", "esc_state": "none", "fast_done": true, "lateness": -0.04596620800509754, "t": 148.9970422500046}
+{"e": "seg", "kind": "brake", "id": 99, "start": 148.50039637500595, "end": 149.14412491700205, "rel": 148.5, "dl": 150.0, "miss": false, "t": 149.144132292}
+{"e": "commit", "job": 130, "src": "fast", "pred": "weather", "label": "weather", "esc_state": "none", "fast_done": true, "lateness": -0.03939199999777543, "t": 150.0726152080024}
+{"e": "retries", "n": 0, "t": 0}

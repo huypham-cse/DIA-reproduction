@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Setting & $n$ & Med.\,(s) & p99\,(s) & Max\,(s) & Overhead & Agree\,(\%)\\\midrule
+fast alone & 200 & 0.157 & 0.177 & 0.203 & -- & --\\
+fast with concurrent 14B & 200 & 0.295 & 0.383 & 0.418 & -- & --\\
+14B, 1 concurrent client(s) & 64 & 0.937 & 1.843 & 2.752 & -- & --\\
+14B, 2 concurrent client(s) & 64 & 1.821 & 3.694 & 3.748 & -- & --\\
+14B, 4 concurrent client(s) & 64 & 3.500 & 5.387 & 5.457 & -- & --\\
+\midrule
+14B chunk, $k=4$ (per chunk) & 60 & 0.196 & -- & 0.470 & 1.35$\times$ & 100\\
+14B chunk, $k=8$ (per chunk) & 60 & 0.298 & -- & 0.572 & 1.09$\times$ & 100\\
+14B chunk, $k=16$ (per chunk) & 60 & 0.654 & -- & 0.828 & 1.15$\times$ & 100\\
+\bottomrule\end{tabular}

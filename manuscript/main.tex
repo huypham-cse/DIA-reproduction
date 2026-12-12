@@ -1,0 +1,116 @@
+%% Brake First, Think Later: Deadline Isolation for LLM Escalation on a Shared Edge Accelerator
+%% Target: Journal of Systems Architecture (Elsevier), AEiC 2027 journal track; submissions should not exceed 25 pages.
+%% Elsevier CAS double-column template (cas-dc v2.4, shipped with TeX Live and MiKTeX as els-cas-templates),
+%% the layout of the papers JSA publishes. Highlights are a separate file (highlights.txt), as the JSA guide asks;
+%% numbers come from generated/macros.tex.
+\documentclass[a4paper]{cas-dc}% without fleqn: displayed equations are centred
+% Text "Email address:" instead of the class's icon from a thumbnails/ subfolder (Editorial Manager takes no subfolders).
+\ExplSyntaxOn
+\bool_gset_true:N \g_stm_nologo_bool
+\ExplSyntaxOff
+% The faces the class intends: Charis SIL for text with STIX mathematics (the class loads STIX; its file test looks
+% for charis.sty, which current TeX distributions ship as CharisSIL.sty), and Inconsolata for code. Captions, tables
+% and headings, which the class sets in \sffamily, use the text face too, as in the papers JSA publishes.
+\usepackage{CharisSIL}
+\renewcommand*{\sfdefault}{\rmdefault}
+\usepackage[scaled=.85]{inconsolata}
+\usepackage{microtype}% margin kerning and font expansion: fewer overfull and loose lines in the narrow columns
+\setlength{\emergencystretch}{1.5em}% a slightly loose line rather than one that runs into the margin
+\hyphenation{anal-ys-able}
+% Figure captions as JSA prints them: "Fig. 1." in bold, then the caption, justified, in the text face.
+\renewcommand{\figurename}{Fig.}
+\ExplSyntaxOn
+\cs_set:Npn \__make_fig_caption:nn #1#2
+  {
+    \skip_vertical:N \l_fig_abovecap_skip
+    \parbox { \l_fig_width_dim } { \rightskip=0pt \small \textbf{#1.}~#2 \par }
+    \skip_vertical:N \l_fig_belowcap_skip
+  }
+\ExplSyntaxOff
+\usepackage{algorithm,algpseudocode}
+\usepackage{tabularx,ragged2e}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\usepackage[numbers,sort&compress]{natbib}% sorted, compressed numeric citations, e.g. [5, 6, 15, 16] and [26--28]
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+% The class sets pages ragged-bottom; with LaTeX's default bonus of -300 for breaking before a heading, pages then
+% end early with a blank band before a section or run-in paragraph. Without the bonus they are filled.
+\makeatletter\@secpenalty=0\makeatother
+% Theorem and definition heads run into the text with ordinary spaces (the class boxes them as list labels, so in a
+% narrow column the first line of a statement can only stretch its one or two spaces and comes out very loose).
+\makeatletter
+\def\@begintheorem#1#2{\trivlist\let\baselinestretch\@blstr\item\relax{\bfseries #1\ #2.}\ \itshape\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\let\baselinestretch\@blstr\item\relax{\bfseries #1\ #2\ (#3).}\ \itshape\ignorespaces}
+\def\@begindefinition#1#2{\trivlist\item\relax{\bfseries #1\ #2.}\ \upshape\ignorespaces}
+\def\@opargbegindefinition#1#2#3{\trivlist\item\relax{\bfseries #1\ #2\ (#3).}\ \upshape\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newdefinition{assumption}{Assumption}
+\newproof{proofsketch}{Proof sketch}
+\newproof{proofidea}{Proof idea}
+\newcommand{\DIA}{\textup{DIA}}
+\newcommand{\qbar}{\bar{q}}
+\newcommand{\dbf}{\mathrm{dbf}}
+\input{generated/macros.tex}
+\input{generated/revised_service.tex}
+
+\input{author-style}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+\shorttitle{Brake First, Think Later}
+\shortauthors{Huynh-Gia-Huy Pham et al.}
+
+\title[mode=title]{Brake First, Think Later: Deadline Isolation for LLM Escalation on a Shared Edge Accelerator}
+
+\author[1]{Huynh-Gia-Huy Pham}
+\credit{Conceptualization, Methodology, Software, Writing -- original draft}
+
+\author[1]{Hoang-Minh-Long Ho}
+\credit{Investigation, Formal analysis, Writing -- review \& editing, Validation}
+
+\author[1]{Minh-Hieu Le}
+\credit{Writing -- review \& editing}
+
+\author[1]{Xuan-Bach Le}
+\cormark[1]
+\ead{lexuanbach@hcmut.edu.vn}
+\credit{Supervision, Conceptualization, Writing -- review \& editing}
+
+\affiliation[1]{organization={Ho Chi Minh City University of Technology (HCMUT), VNU-HCM},
+            country={Vietnam}}
+
+\cortext[1]{Corresponding author}
+
+\input{sections/00-abstract}
+
+\maketitle
+\hypersetup{pdfauthor={Huynh-Gia-Huy Pham, Hoang-Minh-Long Ho, Minh-Hieu Le, Xuan-Bach Le}}
+
+\input{sections/01-introduction}
+\input{sections/02-related-work}
+\input{sections/03-model}
+\input{sections/04-design}
+\input{sections/05-analysis}
+\input{sections/06-setup}
+\input{sections/07-results}
+\input{sections/08-lessons}
+\input{sections/09-limitations}
+\input{sections/10-conclusion}
+\input{sections/declarations}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+% Author biographies (at most 100 words each, with a passport-type photograph supplied as a separate file),
+% requested by the JSA guide; to be completed by the authors, e.g.
+% \bio{photo_author_one}
+% Biography text goes here.
+% \endbio
+
+\end{document}

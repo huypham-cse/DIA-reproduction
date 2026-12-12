@@ -1,0 +1,1008 @@
+{"text": "Please speak loud.", "label": "audio", "intent": "volume_up", "src_id": "2352", "id": 0}
+{"text": "Turn up the volume on my speakers.", "label": "audio", "intent": "volume_up", "src_id": "15391", "id": 1}
+{"text": "olly call me a cab", "label": "transport", "intent": "taxi", "src_id": "14640", "id": 2}
+{"text": "Please start me some coffee.", "label": "iot", "intent": "coffee", "src_id": "10795", "id": 3}
+{"text": "play only particular singer songs", "label": "music", "intent": "settings", "src_id": "2724", "id": 4}
+{"text": "bbc breaking news", "label": "news", "intent": "query", "src_id": "18220", "id": 5}
+{"text": "Increase the volume a bit", "label": "audio", "intent": "volume_up", "src_id": "7795", "id": 6}
+{"text": "whats the weather", "label": "weather", "intent": "query", "src_id": "24643", "id": 7}
+{"text": "Find a train ticket to Philadelphia.", "label": "transport", "intent": "ticket", "src_id": "10816", "id": 8}
+{"text": "What time is it in Karachi right now.", "label": "datetime", "intent": "query", "src_id": "8575", "id": 9}
+{"text": "what is today's climate here", "label": "weather", "intent": "query", "src_id": "5053", "id": 10}
+{"text": "Olly, tell me the exchange rate between the Euro and the dollar.", "label": "qa", "intent": "currency", "src_id": "15776", "id": 11}
+{"text": "Google save all the songs I have listened to more than once.", "label": "music", "intent": "likeness", "src_id": "13873", "id": 12}
+{"text": "How much of the earth is made up of water?", "label": "qa", "intent": "factoid", "src_id": "26013", "id": 13}
+{"text": "From Wangs Kitchen restaurant, home delivery for a chicken manchow soup.", "label": "takeaway", "intent": "order", "src_id": "9765", "id": 14}
+{"text": "what's the change in best buy stick.", "label": "qa", "intent": "stock", "src_id": "19121", "id": 15}
+{"text": "olly how do i make meatloaf", "label": "cooking", "intent": "recipe", "src_id": "14281", "id": 16}
+{"text": "What is the time in Chicago?", "label": "datetime", "intent": "query", "src_id": "17863", "id": 17}
+{"text": "Olly, what are some restaurants near me?", "label": "recommendation", "intent": "locations", "src_id": "16393", "id": 18}
+{"text": "What event do you suggest for me tonight?", "label": "recommendation", "intent": "events", "src_id": "19154", "id": 19}
+{"text": "Olly, can you turn the volume up?", "label": "audio", "intent": "volume_up", "src_id": "20187", "id": 20}
+{"text": "donald trump", "label": "news", "intent": "query", "src_id": "25777", "id": 21}
+{"text": "Please be quiet for the next 2 hours.", "label": "audio", "intent": "volume_mute", "src_id": "10084", "id": 22}
+{"text": "What time and day is it today?", "label": "datetime", "intent": "query", "src_id": "8314", "id": 23}
+{"text": "I want to listen to elton john in a live concert", "label": "play", "intent": "music", "src_id": "8450", "id": 24}
+{"text": "Olly, accumulation of snow predictions in buffalo", "label": "weather", "intent": "query", "src_id": "11757", "id": 25}
+{"text": "Let's play Checkers.", "label": "play", "intent": "game", "src_id": "24437", "id": 26}
+{"text": "what restaurant is open after midnight", "label": "recommendation", "intent": "locations", "src_id": "17250", "id": 27}
+{"text": "it is not going to rain, is it?", "label": "weather", "intent": "query", "src_id": "13579", "id": 28}
+{"text": "find the most popular recipie for tacos", "label": "cooking", "intent": "recipe", "src_id": "2495", "id": 29}
+{"text": "Siri, what time is it in Denver?", "label": "datetime", "intent": "query", "src_id": "20480", "id": 30}
+{"text": "PDA, cut the lights off", "label": "iot", "intent": "hue_lightoff", "src_id": "21612", "id": 31}
+{"text": "To do list", "label": "lists", "intent": "query", "src_id": "19701", "id": 32}
+{"text": "is there any post from my friend Mike in facebook", "label": "social", "intent": "query", "src_id": "8103", "id": 33}
+{"text": "Play <song> on repeat", "label": "play", "intent": "music", "src_id": "5418", "id": 34}
+{"text": "PDA, can you read me my Lists?", "label": "lists", "intent": "query", "src_id": "18712", "id": 35}
+{"text": "show sock value of goog", "label": "qa", "intent": "stock", "src_id": "20852", "id": 36}
+{"text": "Set alarm to begin", "label": "alarm", "intent": "set", "src_id": "2792", "id": 37}
+{"text": "do i have any emails about chemistry", "label": "email", "intent": "query", "src_id": "2556", "id": 38}
+{"text": "bring me the title of current music.", "label": "music", "intent": "query", "src_id": "8501", "id": 39}
+{"text": "What is my afternoon schedule tomorrow?", "label": "calendar", "intent": "query", "src_id": "3106", "id": 40}
+{"text": "Outlet on/off.", "label": "iot", "intent": "wemo_on", "src_id": "27251", "id": 41}
+{"text": "Give me the recipe of steak", "label": "cooking", "intent": "recipe", "src_id": "4784", "id": 42}
+{"text": "Please look up local restaurants that are open now.", "label": "recommendation", "intent": "locations", "src_id": "14986", "id": 43}
+{"text": "i need a event to be created with only these people", "label": "calendar", "intent": "set", "src_id": "7433", "id": 44}
+{"text": "Which is the next event coming up?", "label": "calendar", "intent": "query", "src_id": "21059", "id": 45}
+{"text": "what is the answer to this math question?", "label": "qa", "intent": "maths", "src_id": "18355", "id": 46}
+{"text": "LAtest event in new york city", "label": "recommendation", "intent": "events", "src_id": "7706", "id": 47}
+{"text": "takeaway status", "label": "takeaway", "intent": "query", "src_id": "24630", "id": 48}
+{"text": "Change color of lights", "label": "iot", "intent": "hue_lightchange", "src_id": "2697", "id": 49}
+{"text": "could you please again clarify your answer to me.", "label": "general", "intent": "explain", "src_id": "395", "id": 50}
+{"text": "i need you to turn on the radio", "label": "play", "intent": "radio", "src_id": "2897", "id": 51}
+{"text": "PDA, Are there any alarms set?", "label": "alarm", "intent": "query", "src_id": "21710", "id": 52}
+{"text": "Who was appointed as deputy CM of Uttar Pradesh", "label": "qa", "intent": "factoid", "src_id": "21306", "id": 53}
+{"text": "Set the Alarm tone", "label": "alarm", "intent": "set", "src_id": "6606", "id": 54}
+{"text": "Please turn my speakers on, Google.", "label": "audio", "intent": "volume_up", "src_id": "18416", "id": 55}
+{"text": "generate a new inventory", "label": "lists", "intent": "createoradd", "src_id": "7957", "id": 56}
+{"text": "Please tell me what the world news headlines are.", "label": "news", "intent": "query", "src_id": "9027", "id": 57}
+{"text": "What is the longest time to a location", "label": "transport", "intent": "query", "src_id": "13773", "id": 58}
+{"text": "PDA, how do you make cookies?", "label": "cooking", "intent": "recipe", "src_id": "16660", "id": 59}
+{"text": "add chives to my shopping list", "label": "lists", "intent": "createoradd", "src_id": "21997", "id": 60}
+{"text": "What's up in the nieghbourhood?", "label": "recommendation", "intent": "events", "src_id": "6170", "id": 61}
+{"text": "When it's 10 pm here what time is it in Brisbane?", "label": "datetime", "intent": "convert", "src_id": "8576", "id": 62}
+{"text": "Define amphibious for me.", "label": "qa", "intent": "definition", "src_id": "25898", "id": 63}
+{"text": "What is the location of my work project meeting?", "label": "calendar", "intent": "query", "src_id": "13958", "id": 64}
+{"text": "Cancel meeting on 4th Oct, 12 pm", "label": "calendar", "intent": "remove", "src_id": "9573", "id": 65}
+{"text": "When is Trumps next press conference?", "label": "news", "intent": "query", "src_id": "18283", "id": 66}
+{"text": "find my thai takeaways around grassmarket", "label": "takeaway", "intent": "query", "src_id": "87", "id": 67}
+{"text": "Dorothy needs to talk to me about our divorce. Can you please set up a meeting as soon as I am available?", "label": "calendar", "intent": "set", "src_id": "12178", "id": 68}
+{"text": "Lower volume of music player", "label": "audio", "intent": "volume_down", "src_id": "16771", "id": 69}
+{"text": "Could you please check the weather in Kansas", "label": "weather", "intent": "query", "src_id": "15767", "id": 70}
+{"text": "be my clock", "label": "datetime", "intent": "query", "src_id": "16941", "id": 71}
+{"text": "Convert USA time in to Indian time.", "label": "datetime", "intent": "convert", "src_id": "6153", "id": 72}
+{"text": "Remove list from the database.", "label": "lists", "intent": "remove", "src_id": "4409", "id": 73}
+{"text": "Take out available, Louies", "label": "takeaway", "intent": "query", "src_id": "11729", "id": 74}
+{"text": "I never want to hear that song again", "label": "music", "intent": "dislikeness", "src_id": "8420", "id": 75}
+{"text": "google the steps for preparing the dish", "label": "cooking", "intent": "recipe", "src_id": "8033", "id": 76}
+{"text": "How do you pan-sear a Porterhouse steak?", "label": "cooking", "intent": "recipe", "src_id": "11994", "id": 77}
+{"text": "Check the status of my order", "label": "takeaway", "intent": "query", "src_id": "17627", "id": 78}
+{"text": "Find shoe shopping near my home.", "label": "recommendation", "intent": "locations", "src_id": "26951", "id": 79}
+{"text": "What is the forecast for the week", "label": "weather", "intent": "query", "src_id": "12510", "id": 80}
+{"text": "set up uber", "label": "transport", "intent": "taxi", "src_id": "17217", "id": 81}
+{"text": "i love this song", "label": "music", "intent": "likeness", "src_id": "11759", "id": 82}
+{"text": "Remove grocery shopping from my to-do list on Sunday", "label": "lists", "intent": "remove", "src_id": "9867", "id": 83}
+{"text": "Add the post office to my list of errands for Saturday.", "label": "lists", "intent": "createoradd", "src_id": "3513", "id": 84}
+{"text": "Read that back", "label": "play", "intent": "audiobook", "src_id": "14668", "id": 85}
+{"text": "are there any train times for...", "label": "transport", "intent": "query", "src_id": "15848", "id": 86}
+{"text": "what is the customer service feedback.", "label": "social", "intent": "post", "src_id": "25962", "id": 87}
+{"text": "Olly, hit me up with the weather news.", "label": "weather", "intent": "query", "src_id": "12411", "id": 88}
+{"text": "Make a laundry setting for the volume at 20.", "label": "music", "intent": "settings", "src_id": "15672", "id": 89}
+{"text": "Is the sun gonna shine in Devon this weekend?", "label": "weather", "intent": "query", "src_id": "7690", "id": 90}
+{"text": "List the latest books published by favorite authors.", "label": "qa", "intent": "factoid", "src_id": "13223", "id": 91}
+{"text": "by switch off", "label": "iot", "intent": "hue_lightoff", "src_id": "2569", "id": 92}
+{"text": "Create an event with Zaf", "label": "calendar", "intent": "set", "src_id": "641", "id": 93}
+{"text": "please tell me one more again.", "label": "general", "intent": "repeat", "src_id": "177", "id": 94}
+{"text": "When will my Chinese food be delivered?", "label": "takeaway", "intent": "query", "src_id": "16136", "id": 95}
+{"text": "Show me how to cook lasagna.", "label": "cooking", "intent": "recipe", "src_id": "13679", "id": 96}
+{"text": "Show me my alarms", "label": "alarm", "intent": "query", "src_id": "6763", "id": 97}
+{"text": "economic affairs", "label": "news", "intent": "query", "src_id": "26498", "id": 98}
+{"text": "Is the DOW up or down?", "label": "qa", "intent": "stock", "src_id": "17450", "id": 99}
+{"text": "Today's weather is awesome .", "label": "weather", "intent": "query", "src_id": "8361", "id": 100}
+{"text": "Britney Spears", "label": "qa", "intent": "factoid", "src_id": "3655", "id": 101}
+{"text": "Set an alarm for 6:30 AM.", "label": "alarm", "intent": "set", "src_id": "18157", "id": 102}
+{"text": "Take off my alarms", "label": "alarm", "intent": "remove", "src_id": "13272", "id": 103}
+{"text": "you didn't do what i said.", "label": "general", "intent": "negate", "src_id": "536", "id": 104}
+{"text": "PDA, show me a cookie recipe", "label": "cooking", "intent": "recipe", "src_id": "16718", "id": 105}
+{"text": "what day is today", "label": "datetime", "intent": "query", "src_id": "1687", "id": 106}
+{"text": "free home delivery", "label": "takeaway", "intent": "order", "src_id": "6633", "id": 107}
+{"text": "Volume settings, please", "label": "audio", "intent": "volume_other", "src_id": "19920", "id": 108}
+{"text": "Daily news from source", "label": "news", "intent": "query", "src_id": "10020", "id": 109}
+{"text": "search for local shops", "label": "recommendation", "intent": "locations", "src_id": "14121", "id": 110}
+{"text": "Find me the recipe for beef stroganoff.", "label": "cooking", "intent": "recipe", "src_id": "7685", "id": 111}
+{"text": "Please see if Chili's has delivery.", "label": "takeaway", "intent": "query", "src_id": "11249", "id": 112}
+{"text": "Move to the next song in the list.", "label": "music", "intent": "settings", "src_id": "16328", "id": 113}
+{"text": "What do I have to do on Monday?", "label": "calendar", "intent": "query", "src_id": "9891", "id": 114}
+{"text": "Tell me the takeaway food around this place", "label": "takeaway", "intent": "query", "src_id": "12343", "id": 115}
+{"text": "closest chipotle", "label": "takeaway", "intent": "order", "src_id": "23421", "id": 116}
+{"text": "Please mark  the wemo socket to off", "label": "iot", "intent": "wemo_off", "src_id": "18610", "id": 117}
+{"text": "Turn on my playlist of country music.", "label": "play", "intent": "music", "src_id": "16140", "id": 118}
+{"text": "olly where can i get a pizza", "label": "recommendation", "intent": "locations", "src_id": "14627", "id": 119}
+{"text": "Send a tweet to Youtube that reads...", "label": "social", "intent": "post", "src_id": "22354", "id": 120}
+{"text": "add a item", "label": "lists", "intent": "createoradd", "src_id": "26779", "id": 121}
+{"text": "What is the result of two by two?", "label": "qa", "intent": "maths", "src_id": "17731", "id": 122}
+{"text": "How cold is today?", "label": "weather", "intent": "query", "src_id": "20202", "id": 123}
+{"text": "Put the news on, BBC.", "label": "play", "intent": "radio", "src_id": "26231", "id": 124}
+{"text": "Which grocery stores have I mad a list with?", "label": "lists", "intent": "query", "src_id": "3335", "id": 125}
+{"text": "I want a reply to the email", "label": "email", "intent": "sendemail", "src_id": "22380", "id": 126}
+{"text": "I need you to turn off the light of my bed room", "label": "iot", "intent": "hue_lightoff", "src_id": "8822", "id": 127}
+{"text": "let's tweet a complaint", "label": "social", "intent": "post", "src_id": "22226", "id": 128}
+{"text": "yeap you have understood it correcly.", "label": "general", "intent": "affirm", "src_id": "9", "id": 129}
+{"text": "I need the volume to be (louder/quieter)", "label": "audio", "intent": "volume_up", "src_id": "19188", "id": 130}
+{"text": "Play for me Rock music", "label": "play", "intent": "music", "src_id": "23815", "id": 131}
+{"text": "Is there anything new happening in politics today?", "label": "news", "intent": "query", "src_id": "14732", "id": 132}
+{"text": "Describe Death", "label": "qa", "intent": "definition", "src_id": "20010", "id": 133}
+{"text": "Set the speakers to mute.", "label": "audio", "intent": "volume_mute", "src_id": "18113", "id": 134}
+{"text": "uh no, i did not ask for it command.", "label": "general", "intent": "negate", "src_id": "44", "id": 135}
+{"text": "How many pesos can I get for a dollar right now?", "label": "qa", "intent": "currency", "src_id": "27069", "id": 136}
+{"text": "check my twitter notification", "label": "social", "intent": "query", "src_id": "4641", "id": 137}
+{"text": "Make the volume to zero", "label": "audio", "intent": "volume_mute", "src_id": "9326", "id": 138}
+{"text": "Make me laugh, I want to hear a joke.", "label": "general", "intent": "joke", "src_id": "14832", "id": 139}
+{"text": "I have multiple meeting today, remind in 30 minutes interval before the start of each meeting.", "label": "calendar", "intent": "set", "src_id": "7605", "id": 140}
+{"text": "Are there are any delays on my commute?", "label": "transport", "intent": "traffic", "src_id": "12696", "id": 141}
+{"text": "What hour is it in New York now?", "label": "datetime", "intent": "query", "src_id": "3891", "id": 142}
+{"text": "Send tweet via message to cardinal cafe and tell them their customer service is outstanding", "label": "social", "intent": "post", "src_id": "22704", "id": 143}
+{"text": "Places to order takeaway food", "label": "takeaway", "intent": "order", "src_id": "5646", "id": 144}
+{"text": "PDA send email to Carl that I will be late for work tomorrow.", "label": "email", "intent": "sendemail", "src_id": "11813", "id": 145}
+{"text": "15:00 to 17:00 how can I spend my time?", "label": "calendar", "intent": "query", "src_id": "11991", "id": 146}
+{"text": "shut down SPS (smart plug socket)", "label": "iot", "intent": "wemo_off", "src_id": "25275", "id": 147}
+{"text": "How many Euros are in a Dollar?", "label": "qa", "intent": "currency", "src_id": "16796", "id": 148}
+{"text": "who delivers near here", "label": "takeaway", "intent": "order", "src_id": "9444", "id": 149}
+{"text": "Isn't Keith Urban wonderful", "label": "music", "intent": "likeness", "src_id": "15065", "id": 150}
+{"text": "show bbc report on migration", "label": "news", "intent": "query", "src_id": "21333", "id": 151}
+{"text": "Call Peking Garden", "label": "takeaway", "intent": "order", "src_id": "8490", "id": 152}
+{"text": "Speaker volume (increase/decrease)", "label": "audio", "intent": "volume_up", "src_id": "19187", "id": 153}
+{"text": "How do I make 'meal'", "label": "cooking", "intent": "recipe", "src_id": "6389", "id": 154}
+{"text": "I can't hear you", "label": "audio", "intent": "volume_up", "src_id": "1762", "id": 155}
+{"text": "what's the forecast for this week", "label": "weather", "intent": "query", "src_id": "17185", "id": 156}
+{"text": "Will there be a fall in temperature by tonight", "label": "weather", "intent": "query", "src_id": "7968", "id": 157}
+{"text": "Can you give me directions from McDonalds, Manhattan to my home.", "label": "transport", "intent": "query", "src_id": "15310", "id": 158}
+{"text": "Remind me to water my plants every Tuesday, Thursday, and Saturday.", "label": "calendar", "intent": "set", "src_id": "18326", "id": 159}
+{"text": "Tell me the singer of this track", "label": "music", "intent": "query", "src_id": "7645", "id": 160}
+{"text": "mute enabled until I say so", "label": "audio", "intent": "volume_mute", "src_id": "14286", "id": 161}
+{"text": "Silence for X amount of hours", "label": "audio", "intent": "volume_mute", "src_id": "18172", "id": 162}
+{"text": "How do I cook a medium rare steak?", "label": "cooking", "intent": "recipe", "src_id": "9963", "id": 163}
+{"text": "alert me at 3pm to goto the concert", "label": "alarm", "intent": "set", "src_id": "1722", "id": 164}
+{"text": "More volume please", "label": "audio", "intent": "volume_up", "src_id": "20976", "id": 165}
+{"text": "what you have said is not clear to me.", "label": "general", "intent": "explain", "src_id": "270", "id": 166}
+{"text": "silence PDA", "label": "audio", "intent": "volume_mute", "src_id": "5780", "id": 167}
+{"text": "turn of speaker", "label": "audio", "intent": "volume_mute", "src_id": "8445", "id": 168}
+{"text": "It's coffee time", "label": "iot", "intent": "coffee", "src_id": "26120", "id": 169}
+{"text": "refer local current events", "label": "recommendation", "intent": "events", "src_id": "22604", "id": 170}
+{"text": "Eliminate the list KICKBALL, but make sure the contacts remain.", "label": "lists", "intent": "remove", "src_id": "14643", "id": 171}
+{"text": "email me the lyrics to this song", "label": "music", "intent": "query", "src_id": "2637", "id": 172}
+{"text": "Add Moong daal in grocery list", "label": "lists", "intent": "createoradd", "src_id": "7174", "id": 173}
+{"text": "Fire in Columbus, Ohio.", "label": "news", "intent": "query", "src_id": "18285", "id": 174}
+{"text": "I need a ride to the airport", "label": "transport", "intent": "taxi", "src_id": "11135", "id": 175}
+{"text": "Open minestart game from previos played level", "label": "play", "intent": "game", "src_id": "23849", "id": 176}
+{"text": "How would I bake the best tasting cookies ever found on this earth", "label": "cooking", "intent": "query", "src_id": "8411", "id": 177}
+{"text": "what is your prescription for long and healthy life?", "label": "general", "intent": "quirky", "src_id": "27027", "id": 178}
+{"text": "Who sings the song that I am listening to right now?", "label": "music", "intent": "query", "src_id": "14493", "id": 179}
+{"text": "What was the news for today from news provider", "label": "news", "intent": "query", "src_id": "8915", "id": 180}
+{"text": "Call the nearest thai restaurant with delivery", "label": "takeaway", "intent": "order", "src_id": "4103", "id": 181}
+{"text": "Set the mood, please.", "label": "iot", "intent": "hue_lightchange", "src_id": "8597", "id": 182}
+{"text": "Do they offer takeaway?", "label": "takeaway", "intent": "query", "src_id": "10824", "id": 183}
+{"text": "social info", "label": "social", "intent": "query", "src_id": "24570", "id": 184}
+{"text": "Continue with my audiobook please.", "label": "play", "intent": "audiobook", "src_id": "26254", "id": 185}
+{"text": "How many reminders are there for tommorrow", "label": "calendar", "intent": "query", "src_id": "4949", "id": 186}
+{"text": "Kickball is over, I do not need the alarm for kickball on Wednesday evening, any longer.", "label": "alarm", "intent": "remove", "src_id": "14685", "id": 187}
+{"text": "PLEASE turn the volume down.", "label": "audio", "intent": "volume_down", "src_id": "6784", "id": 188}
+{"text": "How many notifications do I have on Facebook?", "label": "social", "intent": "query", "src_id": "6129", "id": 189}
+{"text": "Is my order ready for pick up now?", "label": "takeaway", "intent": "query", "src_id": "26624", "id": 190}
+{"text": "anything new on insta", "label": "social", "intent": "query", "src_id": "14022", "id": 191}
+{"text": "Alexa, please save the current song to favorites.", "label": "music", "intent": "likeness", "src_id": "11524", "id": 192}
+{"text": "please will you confirm my last command.", "label": "general", "intent": "confirm", "src_id": "285", "id": 193}
+{"text": "PDA, notify me about the event in my calendar.", "label": "calendar", "intent": "set", "src_id": "18739", "id": 194}
+{"text": "Open the Grubhub app so I can order take-out.", "label": "takeaway", "intent": "order", "src_id": "16692", "id": 195}
+{"text": "Make a list about selena gomez concert schedule", "label": "lists", "intent": "createoradd", "src_id": "23853", "id": 196}
+{"text": "art exhibitions in california", "label": "recommendation", "intent": "events", "src_id": "23169", "id": 197}
+{"text": "Please switch the channel to classic FM.", "label": "play", "intent": "radio", "src_id": "14381", "id": 198}
+{"text": "How is the traffic situation in Houston street?", "label": "transport", "intent": "traffic", "src_id": "2327", "id": 199}
+{"text": "Do i have emails from this sender", "label": "email", "intent": "query", "src_id": "20037", "id": 200}
+{"text": "thanks but i think you have me wrongly.", "label": "general", "intent": "negate", "src_id": "882", "id": 201}
+{"text": "Mute sound", "label": "audio", "intent": "volume_mute", "src_id": "16971", "id": 202}
+{"text": "can u please make a cofee", "label": "iot", "intent": "coffee", "src_id": "20128", "id": 203}
+{"text": "What's the latest on the (specific topic)?", "label": "news", "intent": "query", "src_id": "13198", "id": 204}
+{"text": "tweet british airways that my last flight from Chicago to London was delayed", "label": "social", "intent": "post", "src_id": "26935", "id": 205}
+{"text": "Who and why is on at the theater tonight?", "label": "recommendation", "intent": "events", "src_id": "11865", "id": 206}
+{"text": "change color", "label": "iot", "intent": "hue_lightchange", "src_id": "19476", "id": 207}
+{"text": "Send email to Robert, 'What time is dinner?'", "label": "email", "intent": "sendemail", "src_id": "11683", "id": 208}
+{"text": "Take off item 3", "label": "lists", "intent": "remove", "src_id": "8545", "id": 209}
+{"text": "What kind of shops are near my locality?", "label": "recommendation", "intent": "locations", "src_id": "15466", "id": 210}
+{"text": "Please sent this email to my friend", "label": "email", "intent": "sendemail", "src_id": "11806", "id": 211}
+{"text": "What is a good way to make turkey meatballs?", "label": "cooking", "intent": "recipe", "src_id": "18036", "id": 212}
+{"text": "tweet a customer complaint on the service at the long horn steak house alexa", "label": "social", "intent": "post", "src_id": "18258", "id": 213}
+{"text": "respond to the mail of ash in morning", "label": "email", "intent": "sendemail", "src_id": "22853", "id": 214}
+{"text": "Weather in Paris", "label": "weather", "intent": "query", "src_id": "8972", "id": 215}
+{"text": "tweet at KOC: your waiting time sucks", "label": "social", "intent": "post", "src_id": "19735", "id": 216}
+{"text": "Can you tell me if I have any alarms set?", "label": "alarm", "intent": "query", "src_id": "6819", "id": 217}
+{"text": "What is the current share value for MSNBC?", "label": "qa", "intent": "stock", "src_id": "16005", "id": 218}
+{"text": "Check to see if new emails have come from Title 9", "label": "email", "intent": "query", "src_id": "3676", "id": 219}
+{"text": "How humid is the environment today?", "label": "weather", "intent": "query", "src_id": "3171", "id": 220}
+{"text": "What are the latest news headlines?", "label": "news", "intent": "query", "src_id": "2306", "id": 221}
+{"text": "Where is Los Angeles?", "label": "qa", "intent": "factoid", "src_id": "22429", "id": 222}
+{"text": "put this on my list", "label": "lists", "intent": "createoradd", "src_id": "9362", "id": 223}
+{"text": "Olly, tell how vegetable is cooked", "label": "cooking", "intent": "recipe", "src_id": "6198", "id": 224}
+{"text": "any free events in LA today?", "label": "recommendation", "intent": "events", "src_id": "18933", "id": 225}
+{"text": "Add to the list", "label": "lists", "intent": "createoradd", "src_id": "4059", "id": 226}
+{"text": "Hi, I want to order fried chick with white sauce", "label": "takeaway", "intent": "order", "src_id": "6759", "id": 227}
+{"text": "Please play Gary's podcast", "label": "play", "intent": "podcasts", "src_id": "4779", "id": 228}
+{"text": "What's going on around me?", "label": "recommendation", "intent": "events", "src_id": "8985", "id": 229}
+{"text": "Bring up my current provider information.", "label": "news", "intent": "query", "src_id": "27058", "id": 230}
+{"text": "I like Senatra songs", "label": "music", "intent": "likeness", "src_id": "590", "id": 231}
+{"text": "Echo I can't hear you can you say it again louder.", "label": "audio", "intent": "volume_up", "src_id": "13684", "id": 232}
+{"text": "Will I need an umbrella for today?", "label": "weather", "intent": "query", "src_id": "24460", "id": 233}
+{"text": "provide the list", "label": "lists", "intent": "query", "src_id": "22793", "id": 234}
+{"text": "What day does my birthday fall on next year?", "label": "datetime", "intent": "query", "src_id": "24424", "id": 235}
+{"text": "is there a train ticket available for boston tomorrow?", "label": "transport", "intent": "query", "src_id": "11309", "id": 236}
+{"text": "delete the list please", "label": "lists", "intent": "remove", "src_id": "23734", "id": 237}
+{"text": "please send a mail to Mr. richard  stating that i going to met him on 1/2/2017 at 5 pm at this office.", "label": "email", "intent": "sendemail", "src_id": "4547", "id": 238}
+{"text": "What time is it in New york now?", "label": "datetime", "intent": "query", "src_id": "3889", "id": 239}
+{"text": "Change the lights to red.", "label": "iot", "intent": "hue_lightchange", "src_id": "14168", "id": 240}
+{"text": "Set a wake up call for 10 AM.", "label": "alarm", "intent": "set", "src_id": "2576", "id": 241}
+{"text": "How long should I simmer rice for?", "label": "cooking", "intent": "recipe", "src_id": "17866", "id": 242}
+{"text": "set an alarm for 4 in the afternoon", "label": "alarm", "intent": "set", "src_id": "1721", "id": 243}
+{"text": "Let me hear my list.", "label": "lists", "intent": "query", "src_id": "14221", "id": 244}
+{"text": "How much longer on my order?", "label": "takeaway", "intent": "query", "src_id": "10882", "id": 245}
+{"text": "What's the next event at the library?", "label": "recommendation", "intent": "events", "src_id": "10839", "id": 246}
+{"text": "Music from the 1960s", "label": "play", "intent": "music", "src_id": "15996", "id": 247}
+{"text": "Remind me to play this song tonight.", "label": "play", "intent": "music", "src_id": "2867", "id": 248}
+{"text": "PDA, say a funny.", "label": "general", "intent": "joke", "src_id": "5775", "id": 249}
+{"text": "What is the name of a lake that has dried up over the years?", "label": "qa", "intent": "factoid", "src_id": "25908", "id": 250}
+{"text": "check and confirm details please.", "label": "general", "intent": "confirm", "src_id": "338", "id": 251}
+{"text": "When is my order arriving.", "label": "takeaway", "intent": "query", "src_id": "717", "id": 252}
+{"text": "Will it snow tomorrow at noon?", "label": "weather", "intent": "query", "src_id": "6855", "id": 253}
+{"text": "ah it's awesome, olly.", "label": "general", "intent": "praise", "src_id": "774", "id": 254}
+{"text": "Please tell me the latest on the Houston Texans draft picks.", "label": "news", "intent": "query", "src_id": "14062", "id": 255}
+{"text": "Any good movies?", "label": "recommendation", "intent": "movies", "src_id": "7571", "id": 256}
+{"text": "Book me a train ticket for Saturday.", "label": "transport", "intent": "ticket", "src_id": "25948", "id": 257}
+{"text": "Tell me weather forecast", "label": "weather", "intent": "query", "src_id": "27356", "id": 258}
+{"text": "When is the next train arriving to Union Station from Grand Central Station?", "label": "transport", "intent": "query", "src_id": "16592", "id": 259}
+{"text": "who has responded to my business within the last 24 hours", "label": "social", "intent": "query", "src_id": "2849", "id": 260}
+{"text": "Google search the topic", "label": "news", "intent": "query", "src_id": "21865", "id": 261}
+{"text": "list remove", "label": "lists", "intent": "remove", "src_id": "18061", "id": 262}
+{"text": "What ingredient can be used to replace white wine", "label": "cooking", "intent": "recipe", "src_id": "4342", "id": 263}
+{"text": "How many alarms are listed?", "label": "alarm", "intent": "query", "src_id": "2680", "id": 264}
+{"text": "What's the time now in New Delhi?", "label": "datetime", "intent": "query", "src_id": "21521", "id": 265}
+{"text": "List alll set alarms.", "label": "alarm", "intent": "query", "src_id": "25454", "id": 266}
+{"text": "Delete Task list 1", "label": "lists", "intent": "remove", "src_id": "13070", "id": 267}
+{"text": "What kind of free activities can i do locally this week?", "label": "recommendation", "intent": "events", "src_id": "11127", "id": 268}
+{"text": "What I am going to do today", "label": "lists", "intent": "query", "src_id": "1712", "id": 269}
+{"text": "order ribs for dinner", "label": "takeaway", "intent": "order", "src_id": "14430", "id": 270}
+{"text": "What is the weather like outside? It is cloudy", "label": "weather", "intent": "query", "src_id": "18314", "id": 271}
+{"text": "Silence for two hours", "label": "audio", "intent": "volume_mute", "src_id": "8908", "id": 272}
+{"text": "Remove my list of notes from last week.", "label": "lists", "intent": "remove", "src_id": "15367", "id": 273}
+{"text": "tell comcast i hate them", "label": "social", "intent": "post", "src_id": "19017", "id": 274}
+{"text": "who are the last number of people I got emails from?", "label": "email", "intent": "query", "src_id": "13966", "id": 275}
+{"text": "Go silent for a day.", "label": "audio", "intent": "volume_mute", "src_id": "11213", "id": 276}
+{"text": "Does LeChateau have delivery service or only takeway?", "label": "takeaway", "intent": "query", "src_id": "25502", "id": 277}
+{"text": "Give me the release date of this song", "label": "music", "intent": "query", "src_id": "25632", "id": 278}
+{"text": "can I play golf in afternoon [date : tomorrow]", "label": "weather", "intent": "query", "src_id": "23892", "id": 279}
+{"text": "I need to get the definition of a word", "label": "qa", "intent": "definition", "src_id": "27190", "id": 280}
+{"text": "Easy home cooking recipes", "label": "cooking", "intent": "recipe", "src_id": "10263", "id": 281}
+{"text": "Why did gotse shoot Mahatma gandhi", "label": "qa", "intent": "factoid", "src_id": "23799", "id": 282}
+{"text": "I like top 40 music", "label": "music", "intent": "likeness", "src_id": "16375", "id": 283}
+{"text": "What do I need to make lamb pathia?", "label": "cooking", "intent": "recipe", "src_id": "7684", "id": 284}
+{"text": "Recommend artists similar to Rihanna", "label": "music", "intent": "query", "src_id": "20398", "id": 285}
+{"text": "Read me the front page of the New York Times.", "label": "news", "intent": "query", "src_id": "12630", "id": 286}
+{"text": "Play tic-tac-toe with me", "label": "play", "intent": "game", "src_id": "23354", "id": 287}
+{"text": "Remind me to go to dinner with Dave on friday at 5:00PM", "label": "calendar", "intent": "set", "src_id": "16252", "id": 288}
+{"text": "set alarm for 03/06/2017 at 5am", "label": "alarm", "intent": "set", "src_id": "12336", "id": 289}
+{"text": "Completely clear my calendar please.", "label": "calendar", "intent": "remove", "src_id": "14354", "id": 290}
+{"text": "tell me any yard sales happening", "label": "recommendation", "intent": "events", "src_id": "17356", "id": 291}
+{"text": "please tell me what is the time in tokyo japan.?", "label": "datetime", "intent": "query", "src_id": "20663", "id": 292}
+{"text": "best bar in local area", "label": "recommendation", "intent": "locations", "src_id": "7788", "id": 293}
+{"text": "open alarm", "label": "alarm", "intent": "set", "src_id": "8670", "id": 294}
+{"text": "no, i think you've done a task all in wrong manner.", "label": "general", "intent": "negate", "src_id": "71", "id": 295}
+{"text": "locate local pizza shops", "label": "recommendation", "intent": "locations", "src_id": "19597", "id": 296}
+{"text": "wake me up at eight o'clock", "label": "alarm", "intent": "set", "src_id": "17555", "id": 297}
+{"text": "where is a walking trail near me", "label": "recommendation", "intent": "locations", "src_id": "25326", "id": 298}
+{"text": "set an alarm 40 minutes from now", "label": "alarm", "intent": "set", "src_id": "646", "id": 299}
+{"text": "What the highest likes on facebook?", "label": "social", "intent": "query", "src_id": "2067", "id": 300}
+{"text": "Play Bilando", "label": "play", "intent": "music", "src_id": "3305", "id": 301}
+{"text": "Can you tell me about the alarm called 'Bed'?", "label": "alarm", "intent": "query", "src_id": "17650", "id": 302}
+{"text": "Reply to the email from John", "label": "email", "intent": "sendemail", "src_id": "3880", "id": 303}
+{"text": "tweet about cold pizza to papa johns", "label": "social", "intent": "post", "src_id": "22054", "id": 304}
+{"text": "How old is Draymond Green", "label": "qa", "intent": "factoid", "src_id": "17806", "id": 305}
+{"text": "Read me the newest article on the new solar system.", "label": "news", "intent": "query", "src_id": "4712", "id": 306}
+{"text": "Please create a new tweet", "label": "social", "intent": "post", "src_id": "20422", "id": 307}
+{"text": "Are there any events going on close by?", "label": "recommendation", "intent": "events", "src_id": "8984", "id": 308}
+{"text": "I want you to play this game for me", "label": "play", "intent": "game", "src_id": "23877", "id": 309}
+{"text": "What's the meaning of Rumplestiltskin?", "label": "qa", "intent": "definition", "src_id": "23577", "id": 310}
+{"text": "Send an email to Mom, asking if she was able to order the book from Amazon that I told her about.", "label": "email", "intent": "sendemail", "src_id": "19511", "id": 311}
+{"text": "PDA, Play the radio station 101.9", "label": "play", "intent": "radio", "src_id": "21584", "id": 312}
+{"text": "Where does Janet Jackson live?", "label": "qa", "intent": "factoid", "src_id": "22266", "id": 313}
+{"text": "Send this reply to received email", "label": "email", "intent": "sendemail", "src_id": "13185", "id": 314}
+{"text": "Music change", "label": "music", "intent": "settings", "src_id": "24763", "id": 315}
+{"text": "will you please explain me further on this.", "label": "general", "intent": "explain", "src_id": "619", "id": 316}
+{"text": "clear all from [list name]", "label": "lists", "intent": "remove", "src_id": "10920", "id": 317}
+{"text": "Turn on an alarm for 3:30pm today", "label": "alarm", "intent": "set", "src_id": "19637", "id": 318}
+{"text": "skipe to next NYT podcast", "label": "play", "intent": "podcasts", "src_id": "24921", "id": 319}
+{"text": "Play the Kansas City hip hop station", "label": "play", "intent": "radio", "src_id": "4272", "id": 320}
+{"text": "What restaurants around here have good reviews?", "label": "recommendation", "intent": "locations", "src_id": "16312", "id": 321}
+{"text": "read me any new messages in my email", "label": "email", "intent": "query", "src_id": "24015", "id": 322}
+{"text": "Please turn up the speaker volume", "label": "audio", "intent": "volume_up", "src_id": "17850", "id": 323}
+{"text": "Create a list for today's tasks", "label": "lists", "intent": "createoradd", "src_id": "21170", "id": 324}
+{"text": "PDA what's on my shopping list", "label": "lists", "intent": "query", "src_id": "11795", "id": 325}
+{"text": "Switch the lights to off.", "label": "iot", "intent": "hue_lightoff", "src_id": "19683", "id": 326}
+{"text": "local area events?", "label": "recommendation", "intent": "events", "src_id": "20779", "id": 327}
+{"text": "reply to joes email", "label": "email", "intent": "sendemail", "src_id": "15751", "id": 328}
+{"text": "What music do I usually listen to?", "label": "music", "intent": "query", "src_id": "13745", "id": 329}
+{"text": "where to buy cannon cameras", "label": "recommendation", "intent": "locations", "src_id": "9203", "id": 330}
+{"text": "alexa set an alarm for 4pm tuesday", "label": "alarm", "intent": "set", "src_id": "25136", "id": 331}
+{"text": "give me a cooking tutorial", "label": "cooking", "intent": "recipe", "src_id": "3117", "id": 332}
+{"text": "Save my last playlist", "label": "music", "intent": "likeness", "src_id": "21976", "id": 333}
+{"text": "Customer service complaint - tweet the following...", "label": "social", "intent": "post", "src_id": "21285", "id": 334}
+{"text": "i did not ask for it.", "label": "general", "intent": "negate", "src_id": "178", "id": 335}
+{"text": "Add this song to my favorite list", "label": "music", "intent": "likeness", "src_id": "1702", "id": 336}
+{"text": "home town weather", "label": "weather", "intent": "query", "src_id": "25094", "id": 337}
+{"text": "whats the name of the current song?", "label": "music", "intent": "query", "src_id": "21989", "id": 338}
+{"text": "find me the song currently palying", "label": "music", "intent": "query", "src_id": "3232", "id": 339}
+{"text": "Can many seashells did Sally sell by the seashore?", "label": "qa", "intent": "factoid", "src_id": "22556", "id": 340}
+{"text": "Which day is Friday the 13th this year", "label": "datetime", "intent": "query", "src_id": "9248", "id": 341}
+{"text": "up load all my podcast", "label": "play", "intent": "podcasts", "src_id": "3048", "id": 342}
+{"text": "Turn on a song", "label": "play", "intent": "music", "src_id": "11913", "id": 343}
+{"text": "I need a recipe that is from ingredients on my shopping list", "label": "cooking", "intent": "recipe", "src_id": "8745", "id": 344}
+{"text": "I enjoy listening to this song, it really calms me down", "label": "music", "intent": "likeness", "src_id": "25384", "id": 345}
+{"text": "Add an alert tomorrow at 7am", "label": "calendar", "intent": "set", "src_id": "1873", "id": 346}
+{"text": "Id like to pu tin an order for some Chinese food with Hunan Wok.", "label": "takeaway", "intent": "order", "src_id": "13971", "id": 347}
+{"text": "find john smith from Alabama", "label": "email", "intent": "querycontact", "src_id": "15940", "id": 348}
+{"text": "Please lower the speaker volume.", "label": "audio", "intent": "volume_down", "src_id": "14077", "id": 349}
+{"text": "put (will.i.am It's My Birthday) in next", "label": "play", "intent": "music", "src_id": "18633", "id": 350}
+{"text": "find if takeaway possible in restaurant xy?", "label": "takeaway", "intent": "query", "src_id": "24582", "id": 351}
+{"text": "Can you please turn off my wemo plug.", "label": "iot", "intent": "wemo_off", "src_id": "19864", "id": 352}
+{"text": "Facebook", "label": "social", "intent": "query", "src_id": "10210", "id": 353}
+{"text": "Play Nakumukka", "label": "play", "intent": "music", "src_id": "9075", "id": 354}
+{"text": "How do I get to the grocery store?", "label": "transport", "intent": "query", "src_id": "10423", "id": 355}
+{"text": "please rephrase your answers again.", "label": "general", "intent": "explain", "src_id": "610", "id": 356}
+{"text": "was christmas 1972 on a weekend?", "label": "datetime", "intent": "query", "src_id": "8666", "id": 357}
+{"text": "Find easy recipe for corn bread", "label": "cooking", "intent": "recipe", "src_id": "26962", "id": 358}
+{"text": "i went to the park", "label": "general", "intent": "quirky", "src_id": "2594", "id": 359}
+{"text": "play lupe fiasco", "label": "play", "intent": "music", "src_id": "15224", "id": 360}
+{"text": "olly that is enough, cancel.", "label": "general", "intent": "commandstop", "src_id": "213", "id": 361}
+{"text": "Increase the volume please", "label": "audio", "intent": "volume_up", "src_id": "15301", "id": 362}
+{"text": "add an event", "label": "calendar", "intent": "set", "src_id": "10600", "id": 363}
+{"text": "Olly Hackernews", "label": "news", "intent": "query", "src_id": "1755", "id": 364}
+{"text": "What year did Robin WIlliams pass away?", "label": "qa", "intent": "factoid", "src_id": "26731", "id": 365}
+{"text": "Do I have any incoming emails?", "label": "email", "intent": "query", "src_id": "15282", "id": 366}
+{"text": "Pull up today's news from CNN.", "label": "news", "intent": "query", "src_id": "4000", "id": 367}
+{"text": "30 minute reminder on meeting for Tuesday", "label": "calendar", "intent": "set", "src_id": "14300", "id": 368}
+{"text": "Add a Tab to the shopping list", "label": "lists", "intent": "createoradd", "src_id": "22867", "id": 369}
+{"text": "Is it supposed to snow this week?", "label": "weather", "intent": "query", "src_id": "17598", "id": 370}
+{"text": "mark 13 october of this year as my birthday", "label": "calendar", "intent": "set", "src_id": "20110", "id": 371}
+{"text": "pls add list of things to buy for pary", "label": "lists", "intent": "createoradd", "src_id": "13406", "id": 372}
+{"text": "Increase the volume of the speaker", "label": "audio", "intent": "volume_up", "src_id": "14276", "id": 373}
+{"text": "Get me a recipe for cookies", "label": "cooking", "intent": "recipe", "src_id": "16216", "id": 374}
+{"text": "Check for new mail.", "label": "email", "intent": "query", "src_id": "25477", "id": 375}
+{"text": "Olly, what's the current weather?", "label": "weather", "intent": "query", "src_id": "11764", "id": 376}
+{"text": "that is useful,.", "label": "general", "intent": "praise", "src_id": "183", "id": 377}
+{"text": "Lower the light level in my house", "label": "iot", "intent": "hue_lightdim", "src_id": "8781", "id": 378}
+{"text": "Turn on switch of wemo socket.", "label": "iot", "intent": "wemo_on", "src_id": "22143", "id": 379}
+{"text": "Increase Volume", "label": "audio", "intent": "volume_up", "src_id": "2722", "id": 380}
+{"text": "add new songs to playlist", "label": "lists", "intent": "createoradd", "src_id": "21778", "id": 381}
+{"text": "COULD YOU PLEASE REMOVE MY CARD DETAILS FROM VALLET.", "label": "lists", "intent": "remove", "src_id": "20706", "id": 382}
+{"text": "Weekly badminton classes start tomorrow and will end May 1", "label": "calendar", "intent": "set", "src_id": "11034", "id": 383}
+{"text": "Show me the directions for going to Boston via Seattle.", "label": "transport", "intent": "query", "src_id": "19937", "id": 384}
+{"text": "what is 5 minus 1", "label": "qa", "intent": "maths", "src_id": "11217", "id": 385}
+{"text": "PDA, show me cooking websites.", "label": "cooking", "intent": "recipe", "src_id": "16603", "id": 386}
+{"text": "please decrease the volume of music player.", "label": "audio", "intent": "volume_down", "src_id": "8122", "id": 387}
+{"text": "Enable smart socket", "label": "iot", "intent": "wemo_on", "src_id": "18010", "id": 388}
+{"text": "i need a train ticket", "label": "transport", "intent": "ticket", "src_id": "7391", "id": 389}
+{"text": "Tell me the latest news from BBC sports", "label": "news", "intent": "query", "src_id": "3514", "id": 390}
+{"text": "oh it's great job.", "label": "general", "intent": "praise", "src_id": "452", "id": 391}
+{"text": "Open lists. remove list", "label": "lists", "intent": "remove", "src_id": "11527", "id": 392}
+{"text": "can you tell me the time of train which go to krishnarajpuram from bangalore", "label": "transport", "intent": "query", "src_id": "24388", "id": 393}
+{"text": "Check the the dish price and all.", "label": "takeaway", "intent": "query", "src_id": "23448", "id": 394}
+{"text": "Increase light intensity.", "label": "iot", "intent": "hue_lightup", "src_id": "25412", "id": 395}
+{"text": "can you tell me current time?", "label": "datetime", "intent": "query", "src_id": "5003", "id": 396}
+{"text": "Please play the podcast from happypeople.com.", "label": "play", "intent": "podcasts", "src_id": "13324", "id": 397}
+{"text": "show latest news", "label": "news", "intent": "query", "src_id": "2752", "id": 398}
+{"text": "what is the weather today?", "label": "weather", "intent": "query", "src_id": "5113", "id": 399}
+{"text": "Give me a traffic update.", "label": "transport", "intent": "traffic", "src_id": "20270", "id": 400}
+{"text": "change my clock to central time zone from my current zone", "label": "datetime", "intent": "convert", "src_id": "16055", "id": 401}
+{"text": "I need the recipe for...", "label": "cooking", "intent": "recipe", "src_id": "19275", "id": 402}
+{"text": "PDA, can you give me a rundown on John Legend?", "label": "qa", "intent": "factoid", "src_id": "12717", "id": 403}
+{"text": "Check out if i got any email", "label": "email", "intent": "query", "src_id": "14359", "id": 404}
+{"text": "what is the current time in boston", "label": "datetime", "intent": "query", "src_id": "15881", "id": 405}
+{"text": "shit, not correct.", "label": "general", "intent": "negate", "src_id": "141", "id": 406}
+{"text": "Weekly weather report", "label": "weather", "intent": "query", "src_id": "11393", "id": 407}
+{"text": "turn off lights", "label": "iot", "intent": "hue_lightoff", "src_id": "14395", "id": 408}
+{"text": "Please tell me latest news of world.", "label": "news", "intent": "query", "src_id": "20268", "id": 409}
+{"text": "What day of the week does July 4th fall on this year?", "label": "datetime", "intent": "query", "src_id": "25484", "id": 410}
+{"text": "Is soft cheese better than hard?", "label": "cooking", "intent": "recipe", "src_id": "21208", "id": 411}
+{"text": "Can i dry my clothes on the line?", "label": "weather", "intent": "query", "src_id": "24126", "id": 412}
+{"text": "share post on my phone on facebook alexa", "label": "social", "intent": "post", "src_id": "18041", "id": 413}
+{"text": "keep that song for when I need cheering up", "label": "music", "intent": "likeness", "src_id": "8419", "id": 414}
+{"text": "Just set me reminders about pending payment of childreen school fees", "label": "calendar", "intent": "set", "src_id": "23757", "id": 415}
+{"text": "Notify me about the evening meeting five minute in advance.", "label": "calendar", "intent": "set", "src_id": "5812", "id": 416}
+{"text": "Will I need a Jacket [date : tomorrow] evening", "label": "weather", "intent": "query", "src_id": "20075", "id": 417}
+{"text": "List all the alarms", "label": "alarm", "intent": "query", "src_id": "5937", "id": 418}
+{"text": "What year did Elvis die?", "label": "qa", "intent": "factoid", "src_id": "19561", "id": 419}
+{"text": "send this message to the family group.", "label": "email", "intent": "sendemail", "src_id": "8368", "id": 420}
+{"text": "Is there any upcoming events", "label": "calendar", "intent": "query", "src_id": "2110", "id": 421}
+{"text": "What are the names of all my current lists?", "label": "lists", "intent": "query", "src_id": "15005", "id": 422}
+{"text": "I want to hear the last news form CNN", "label": "news", "intent": "query", "src_id": "3077", "id": 423}
+{"text": "Volume up.", "label": "audio", "intent": "volume_up", "src_id": "1309", "id": 424}
+{"text": "Clock time", "label": "datetime", "intent": "query", "src_id": "24793", "id": 425}
+{"text": "Compose a tweet for Youtube.", "label": "social", "intent": "post", "src_id": "22355", "id": 426}
+{"text": "I want the room to be less bright", "label": "iot", "intent": "hue_lightdim", "src_id": "18077", "id": 427}
+{"text": "What's the description for the alarm at 11am?", "label": "alarm", "intent": "query", "src_id": "17652", "id": 428}
+{"text": "What was the date when the Plum Street Temple in Cincinnati, Ohio was built.", "label": "qa", "intent": "factoid", "src_id": "18336", "id": 429}
+{"text": "a quarter to two", "label": "datetime", "intent": "query", "src_id": "24492", "id": 430}
+{"text": "are there trump updates", "label": "news", "intent": "query", "src_id": "8232", "id": 431}
+{"text": "what could be the time in india", "label": "datetime", "intent": "query", "src_id": "9716", "id": 432}
+{"text": "Book a taxi to airport for me in the evening", "label": "transport", "intent": "taxi", "src_id": "23416", "id": 433}
+{"text": "will you please check the detail.", "label": "general", "intent": "confirm", "src_id": "386", "id": 434}
+{"text": "Is there anything happening nearby?", "label": "recommendation", "intent": "events", "src_id": "22245", "id": 435}
+{"text": "Display all unread messages from my gmail account.", "label": "email", "intent": "query", "src_id": "18108", "id": 436}
+{"text": "Order spaghetti from Spaghetti Warehouse to bring home.", "label": "takeaway", "intent": "order", "src_id": "4374", "id": 437}
+{"text": "Where is the best pizza on sixth street?", "label": "recommendation", "intent": "locations", "src_id": "10711", "id": 438}
+{"text": "Olly I'm looking for some dress shows, can you find clothing stores within 1 mile", "label": "recommendation", "intent": "locations", "src_id": "6159", "id": 439}
+{"text": "when can we eat?", "label": "takeaway", "intent": "query", "src_id": "8723", "id": 440}
+{"text": "Start me a new list.", "label": "lists", "intent": "createoradd", "src_id": "3442", "id": 441}
+{"text": "Repeat my reminders from  yesterday?", "label": "calendar", "intent": "query", "src_id": "19914", "id": 442}
+{"text": "get the roomba to clean the kitchen", "label": "iot", "intent": "cleaning", "src_id": "22040", "id": 443}
+{"text": "Tell me when there is new news from my local news", "label": "news", "intent": "query", "src_id": "20273", "id": 444}
+{"text": "What is the weather like tomorrow?", "label": "weather", "intent": "query", "src_id": "18380", "id": 445}
+{"text": "Raju phone book", "label": "email", "intent": "querycontact", "src_id": "24825", "id": 446}
+{"text": "sports head lines pls", "label": "news", "intent": "query", "src_id": "19533", "id": 447}
+{"text": "Get me an meeting to see Tim later on today between 3 and 5.", "label": "calendar", "intent": "set", "src_id": "13853", "id": 448}
+{"text": "today is?", "label": "datetime", "intent": "query", "src_id": "7473", "id": 449}
+{"text": "Olly what are the latest changes happening today in the US", "label": "news", "intent": "query", "src_id": "21548", "id": 450}
+{"text": "Play Taylor Swift", "label": "play", "intent": "music", "src_id": "5471", "id": 451}
+{"text": "resume my audiobook where we paused last", "label": "play", "intent": "audiobook", "src_id": "21457", "id": 452}
+{"text": "Tweet at quote unquote", "label": "social", "intent": "post", "src_id": "22006", "id": 453}
+{"text": "Do I have anything outstanding on any lists?", "label": "lists", "intent": "query", "src_id": "15953", "id": 454}
+{"text": "What is the current time in London?", "label": "datetime", "intent": "query", "src_id": "16743", "id": 455}
+{"text": "Please find new from CNN", "label": "news", "intent": "query", "src_id": "6136", "id": 456}
+{"text": "Delete item", "label": "lists", "intent": "remove", "src_id": "793", "id": 457}
+{"text": "Rate this song to the maximum.", "label": "music", "intent": "likeness", "src_id": "2866", "id": 458}
+{"text": "Order pizza for delivery.", "label": "takeaway", "intent": "order", "src_id": "22648", "id": 459}
+{"text": "what time zone is in cuba?", "label": "qa", "intent": "factoid", "src_id": "25013", "id": 460}
+{"text": "What alarms do I all have set", "label": "alarm", "intent": "query", "src_id": "18275", "id": 461}
+{"text": "Search for the best spagetti recipe", "label": "cooking", "intent": "recipe", "src_id": "21009", "id": 462}
+{"text": "Add Yoga class at noon to my schedule for the next three Sundays.", "label": "calendar", "intent": "set", "src_id": "9105", "id": 463}
+{"text": "Read the email sent by this contact", "label": "email", "intent": "query", "src_id": "10703", "id": 464}
+{"text": "what day is it on 5th december?", "label": "datetime", "intent": "query", "src_id": "4960", "id": 465}
+{"text": "Find my email for.. date", "label": "email", "intent": "query", "src_id": "3668", "id": 466}
+{"text": "that's amazing, olly.", "label": "general", "intent": "praise", "src_id": "745", "id": 467}
+{"text": "hey olly check emails", "label": "email", "intent": "query", "src_id": "11091", "id": 468}
+{"text": "what day is the 22nd", "label": "datetime", "intent": "query", "src_id": "17166", "id": 469}
+{"text": "shutdown the sound.", "label": "audio", "intent": "volume_mute", "src_id": "19318", "id": 470}
+{"text": "explain in brief about fish fry", "label": "cooking", "intent": "recipe", "src_id": "8987", "id": 471}
+{"text": "Is there a food festival in the area?", "label": "recommendation", "intent": "events", "src_id": "13194", "id": 472}
+{"text": "Could you describe that object please.", "label": "qa", "intent": "definition", "src_id": "26104", "id": 473}
+{"text": "What is the time in clock", "label": "datetime", "intent": "query", "src_id": "7699", "id": 474}
+{"text": "8 AM Manila time is what in Eastern time?", "label": "datetime", "intent": "convert", "src_id": "21154", "id": 475}
+{"text": "How many cups of sugar in Texas Sheet Cake frosting?", "label": "cooking", "intent": "recipe", "src_id": "9831", "id": 476}
+{"text": "Just let me know the important meetings with my boss over the week", "label": "calendar", "intent": "set", "src_id": "23782", "id": 477}
+{"text": "Is there traffic?", "label": "transport", "intent": "traffic", "src_id": "13247", "id": 478}
+{"text": "do not speak today", "label": "audio", "intent": "volume_mute", "src_id": "1950", "id": 479}
+{"text": "s2, could not get your answers.", "label": "general", "intent": "explain", "src_id": "53", "id": 480}
+{"text": "perfect job, you've done well, olly.", "label": "general", "intent": "praise", "src_id": "482", "id": 481}
+{"text": "Notify me when I am supposed to attend the dance recital on March 5th.", "label": "calendar", "intent": "set", "src_id": "6379", "id": 482}
+{"text": "send email to jerry about the meeting", "label": "email", "intent": "sendemail", "src_id": "19450", "id": 483}
+{"text": "Mute the living room speakers", "label": "audio", "intent": "volume_mute", "src_id": "11092", "id": 484}
+{"text": "Please turn off kitchen light for me", "label": "iot", "intent": "hue_lightoff", "src_id": "9043", "id": 485}
+{"text": "get me to alarm setting", "label": "alarm", "intent": "set", "src_id": "13068", "id": 486}
+{"text": "Please contact Michael M from my list with this text.", "label": "email", "intent": "querycontact", "src_id": "14046", "id": 487}
+{"text": "where is the closest uber", "label": "transport", "intent": "taxi", "src_id": "19589", "id": 488}
+{"text": "Make sure bread is on my grocery list", "label": "lists", "intent": "query", "src_id": "2693", "id": 489}
+{"text": "Please remind me I need to pick my clothes from the cleaner today.", "label": "calendar", "intent": "set", "src_id": "7603", "id": 490}
+{"text": "you have done your understanding correcly.", "label": "general", "intent": "affirm", "src_id": "190", "id": 491}
+{"text": "Please find events in the month of March", "label": "calendar", "intent": "query", "src_id": "27166", "id": 492}
+{"text": "Who is singing the song I am listening to right now?", "label": "music", "intent": "query", "src_id": "13869", "id": 493}
+{"text": "What kind of weather are they having in Orange, Tx right now?", "label": "weather", "intent": "query", "src_id": "14453", "id": 494}
+{"text": "What day does my birthday fall on this year, June 27th?", "label": "datetime", "intent": "query", "src_id": "18824", "id": 495}
+{"text": "bbc", "label": "news", "intent": "query", "src_id": "15030", "id": 496}
+{"text": "What movies are playing tonight?", "label": "recommendation", "intent": "movies", "src_id": "11448", "id": 497}
+{"text": "book a business class seat on the next train to new york city", "label": "transport", "intent": "ticket", "src_id": "4067", "id": 498}
+{"text": "Post this status to my social media account.", "label": "social", "intent": "post", "src_id": "27039", "id": 499}
+{"text": "Olly, get rid of my current alarms.", "label": "alarm", "intent": "remove", "src_id": "15084", "id": 500}
+{"text": "Any breaking news from The Huffington Post?", "label": "news", "intent": "query", "src_id": "25703", "id": 501}
+{"text": "Fill me in on stock symbol", "label": "qa", "intent": "stock", "src_id": "22125", "id": 502}
+{"text": "Wake me up [date : tomorrow] at 6am.", "label": "alarm", "intent": "set", "src_id": "18517", "id": 503}
+{"text": "Hey PDA, order me some take out from Jason's Deli", "label": "takeaway", "intent": "order", "src_id": "11416", "id": 504}
+{"text": "What's happening in my social media", "label": "social", "intent": "query", "src_id": "12978", "id": 505}
+{"text": "tell me the exchange rate of rupee for dollar", "label": "qa", "intent": "currency", "src_id": "22322", "id": 506}
+{"text": "Will there be snow tomorrow?", "label": "weather", "intent": "query", "src_id": "2043", "id": 507}
+{"text": "Can you tell me the weather for monday?", "label": "weather", "intent": "query", "src_id": "8201", "id": 508}
+{"text": "Whats the latest news?", "label": "news", "intent": "query", "src_id": "21454", "id": 509}
+{"text": "Olly where is a nearby park where I can go running?", "label": "recommendation", "intent": "locations", "src_id": "12001", "id": 510}
+{"text": "Turn the lamp off", "label": "iot", "intent": "hue_lightoff", "src_id": "2739", "id": 511}
+{"text": "Please book a ticket of Rajdhani Express Train from Jaipur.", "label": "transport", "intent": "ticket", "src_id": "21617", "id": 512}
+{"text": "Find Rush Limbaugh on 97X.", "label": "play", "intent": "radio", "src_id": "18389", "id": 513}
+{"text": "Look for a taxi to go home", "label": "transport", "intent": "taxi", "src_id": "4041", "id": 514}
+{"text": "PDA, whats my schedule today", "label": "calendar", "intent": "query", "src_id": "10149", "id": 515}
+{"text": "Set a meeting with Hongbin", "label": "calendar", "intent": "set", "src_id": "639", "id": 516}
+{"text": "It is too bright in here, dim the lights.", "label": "iot", "intent": "hue_lightdim", "src_id": "4085", "id": 517}
+{"text": "turn off media volume", "label": "audio", "intent": "volume_mute", "src_id": "19545", "id": 518}
+{"text": "I want to listen to Be More Chill by Ned Vizzini.", "label": "play", "intent": "audiobook", "src_id": "15903", "id": 519}
+{"text": "which date is on next monday", "label": "datetime", "intent": "query", "src_id": "21923", "id": 520}
+{"text": "Uber me to the airport", "label": "transport", "intent": "taxi", "src_id": "10145", "id": 521}
+{"text": "Let's send an email", "label": "email", "intent": "sendemail", "src_id": "26364", "id": 522}
+{"text": "political news", "label": "news", "intent": "query", "src_id": "15439", "id": 523}
+{"text": "Tweet company about their service", "label": "social", "intent": "post", "src_id": "22846", "id": 524}
+{"text": "Does dominos deliver?", "label": "takeaway", "intent": "query", "src_id": "11629", "id": 525}
+{"text": "Look up recipes for four-cheese omelette.", "label": "cooking", "intent": "recipe", "src_id": "16832", "id": 526}
+{"text": "How can I go to Rome by train on Wednesday next week?", "label": "transport", "intent": "query", "src_id": "1885", "id": 527}
+{"text": "Which is the highest peak in the world?", "label": "qa", "intent": "factoid", "src_id": "2314", "id": 528}
+{"text": "What's his number?", "label": "email", "intent": "querycontact", "src_id": "807", "id": 529}
+{"text": "Update my Inbox please", "label": "email", "intent": "query", "src_id": "5432", "id": 530}
+{"text": "play my station", "label": "play", "intent": "radio", "src_id": "2332", "id": 531}
+{"text": "Find me the oldest hotel in Washington. D.C.", "label": "recommendation", "intent": "locations", "src_id": "21341", "id": 532}
+{"text": "olly tell me my alarms", "label": "alarm", "intent": "query", "src_id": "11258", "id": 533}
+{"text": "Do I have anything on this date?", "label": "calendar", "intent": "query", "src_id": "20519", "id": 534}
+{"text": "Should I wear layers sometime today?", "label": "weather", "intent": "query", "src_id": "27286", "id": 535}
+{"text": "display exchange rate of euro to Indian rupee", "label": "qa", "intent": "currency", "src_id": "22728", "id": 536}
+{"text": "Tell me the top stories on the LA Times", "label": "news", "intent": "query", "src_id": "17661", "id": 537}
+{"text": "Add to calendar may 2 is Mary's birthday. Repeat every year.", "label": "calendar", "intent": "set", "src_id": "21120", "id": 538}
+{"text": "Tell me the weather in Shanghai", "label": "weather", "intent": "query", "src_id": "1547", "id": 539}
+{"text": "please turn down the volume", "label": "audio", "intent": "volume_down", "src_id": "5702", "id": 540}
+{"text": "Complain to the restaurant about the food I was served.", "label": "social", "intent": "post", "src_id": "16766", "id": 541}
+{"text": "May I know what is trending in Facebook?", "label": "social", "intent": "query", "src_id": "2657", "id": 542}
+{"text": "I want to respond to my last email.", "label": "email", "intent": "sendemail", "src_id": "19926", "id": 543}
+{"text": "yeap you've gotten that correcly.", "label": "general", "intent": "affirm", "src_id": "19", "id": 544}
+{"text": "What are the train times for today?", "label": "transport", "intent": "query", "src_id": "18241", "id": 545}
+{"text": "instructions to make a meal", "label": "cooking", "intent": "recipe", "src_id": "8034", "id": 546}
+{"text": "How old is Rod Stewart?", "label": "qa", "intent": "factoid", "src_id": "19339", "id": 547}
+{"text": "Ok Google, tweet what a jerk the owner is at the gas station", "label": "social", "intent": "post", "src_id": "24494", "id": 548}
+{"text": "Olly play the latest downloaded podcast", "label": "play", "intent": "podcasts", "src_id": "21662", "id": 549}
+{"text": "what time is it in another city?", "label": "datetime", "intent": "query", "src_id": "19064", "id": 550}
+{"text": "Please read out all the alarms that are set.", "label": "alarm", "intent": "query", "src_id": "16486", "id": 551}
+{"text": "8 AM in Manila is what in New York?", "label": "datetime", "intent": "convert", "src_id": "21155", "id": 552}
+{"text": "Delete my Christmas Holiday list.", "label": "lists", "intent": "remove", "src_id": "7854", "id": 553}
+{"text": "PLEASE SET ALARAM TO MY MOBIL PHONES", "label": "alarm", "intent": "set", "src_id": "25549", "id": 554}
+{"text": "Is there any train plying from Pune to Mumbai tonight?", "label": "transport", "intent": "query", "src_id": "3479", "id": 555}
+{"text": "Are there any news stories I can check on that are new?", "label": "news", "intent": "query", "src_id": "10023", "id": 556}
+{"text": "Check for all the movie theater prices and availability for a newly released movie in my loicatoion?", "label": "recommendation", "intent": "movies", "src_id": "8071", "id": 557}
+{"text": "Radio on", "label": "play", "intent": "radio", "src_id": "12753", "id": 558}
+{"text": "How long will it take to get to the airport", "label": "transport", "intent": "query", "src_id": "9500", "id": 559}
+{"text": "Please turn the music volume up.", "label": "audio", "intent": "volume_up", "src_id": "11706", "id": 560}
+{"text": "What's going to be the cure for cancer?", "label": "qa", "intent": "factoid", "src_id": "12218", "id": 561}
+{"text": "What is the current temperture in my area.", "label": "weather", "intent": "query", "src_id": "24295", "id": 562}
+{"text": "what will be the temperature out there tomorrow?", "label": "weather", "intent": "query", "src_id": "2034", "id": 563}
+{"text": "What time is it in Honolulu?", "label": "datetime", "intent": "query", "src_id": "3633", "id": 564}
+{"text": "I need the times for the South bound train on Allison RD", "label": "transport", "intent": "ticket", "src_id": "19152", "id": 565}
+{"text": "Turn the lights down in the living room", "label": "iot", "intent": "hue_lightdim", "src_id": "4189", "id": 566}
+{"text": "Tell me all events for today in my city", "label": "recommendation", "intent": "events", "src_id": "18435", "id": 567}
+{"text": "Is it raining in San Francisco?", "label": "weather", "intent": "query", "src_id": "15869", "id": 568}
+{"text": "Remove set alarm", "label": "alarm", "intent": "remove", "src_id": "11623", "id": 569}
+{"text": "Tweet consumer service that the delivery is late.", "label": "social", "intent": "post", "src_id": "18590", "id": 570}
+{"text": "what is name of the song currently playing", "label": "music", "intent": "query", "src_id": "3233", "id": 571}
+{"text": "What is the forecast in my area today", "label": "weather", "intent": "query", "src_id": "18425", "id": 572}
+{"text": "Set my alarm for 8 AM.", "label": "alarm", "intent": "set", "src_id": "14993", "id": 573}
+{"text": "open grocery list and add milk", "label": "lists", "intent": "createoradd", "src_id": "14611", "id": 574}
+{"text": "Please be silent until I tell you not to be", "label": "audio", "intent": "volume_mute", "src_id": "10373", "id": 575}
+{"text": "Speak as loud as you can.", "label": "audio", "intent": "volume_up", "src_id": "7144", "id": 576}
+{"text": "book a cab in the evening  for me", "label": "transport", "intent": "taxi", "src_id": "23418", "id": 577}
+{"text": "Do I need to wear a heavy coat today?", "label": "weather", "intent": "query", "src_id": "15629", "id": 578}
+{"text": "get large pizza with pepperoni", "label": "takeaway", "intent": "order", "src_id": "11336", "id": 579}
+{"text": "turn off the lights in the kitchenn", "label": "iot", "intent": "hue_lightoff", "src_id": "15802", "id": 580}
+{"text": "lower the volume 10%", "label": "audio", "intent": "volume_down", "src_id": "7129", "id": 581}
+{"text": "Order 2 hamburgers for me.", "label": "takeaway", "intent": "order", "src_id": "2951", "id": 582}
+{"text": "Who is singing this?", "label": "music", "intent": "query", "src_id": "23112", "id": 583}
+{"text": "Is there anything new in my gmail?", "label": "email", "intent": "query", "src_id": "18107", "id": 584}
+{"text": "What do we have on NYT's front page", "label": "news", "intent": "query", "src_id": "5384", "id": 585}
+{"text": "Will you please set the alarm for [date : tomorrow] 5 am.", "label": "alarm", "intent": "set", "src_id": "20301", "id": 586}
+{"text": "who is singing that song on now", "label": "music", "intent": "query", "src_id": "3010", "id": 587}
+{"text": "What is the weather?", "label": "weather", "intent": "query", "src_id": "1909", "id": 588}
+{"text": "Turn on the light'socket", "label": "iot", "intent": "wemo_on", "src_id": "26600", "id": 589}
+{"text": "What is on the agenda for the 4PM meeting with Joe?", "label": "calendar", "intent": "query", "src_id": "7972", "id": 590}
+{"text": "Play 91.5 rm radio English songs", "label": "play", "intent": "radio", "src_id": "24941", "id": 591}
+{"text": "How long until I receive my food", "label": "takeaway", "intent": "query", "src_id": "8346", "id": 592}
+{"text": "Do I have new email?", "label": "email", "intent": "query", "src_id": "1269", "id": 593}
+{"text": "where is my 12pm meeting today happening?", "label": "calendar", "intent": "query", "src_id": "11041", "id": 594}
+{"text": "please show me lists", "label": "lists", "intent": "query", "src_id": "3826", "id": 595}
+{"text": "How long will it take to finish cooking my meal?", "label": "cooking", "intent": "recipe", "src_id": "26618", "id": 596}
+{"text": "What is the status on my latest order?", "label": "takeaway", "intent": "query", "src_id": "10165", "id": 597}
+{"text": "I need to create a new to do list.", "label": "lists", "intent": "createoradd", "src_id": "2605", "id": 598}
+{"text": "set alarm for noon tomorrow", "label": "alarm", "intent": "set", "src_id": "12334", "id": 599}
+{"text": "Order two medium cheese and one medium pepperoni pizza from Dominoes.", "label": "takeaway", "intent": "order", "src_id": "10727", "id": 600}
+{"text": "Open grocery shopping list and remove bananas.", "label": "lists", "intent": "remove", "src_id": "25674", "id": 601}
+{"text": "Set alarm at 10 am.", "label": "alarm", "intent": "set", "src_id": "1284", "id": 602}
+{"text": "What are the showtimes for Logan at the nearby theatre", "label": "recommendation", "intent": "movies", "src_id": "12467", "id": 603}
+{"text": "how many sunday having this month?", "label": "datetime", "intent": "query", "src_id": "22582", "id": 604}
+{"text": "what time zone is this city in", "label": "datetime", "intent": "query", "src_id": "12194", "id": 605}
+{"text": "Please add smith.joe@email.com to the contact information for Joe Smith.", "label": "email", "intent": "addcontact", "src_id": "12026", "id": 606}
+{"text": "How many cups of water do I need to boil an egg?", "label": "cooking", "intent": "recipe", "src_id": "14941", "id": 607}
+{"text": "Between 1990 and 2000 music album is only to be played.", "label": "play", "intent": "music", "src_id": "6969", "id": 608}
+{"text": "Remove cereal from my shopping list.", "label": "lists", "intent": "remove", "src_id": "10528", "id": 609}
+{"text": "recipe please", "label": "cooking", "intent": "recipe", "src_id": "24433", "id": 610}
+{"text": "It would be nice if you post status for me.", "label": "social", "intent": "post", "src_id": "26315", "id": 611}
+{"text": "I need the time of day.", "label": "datetime", "intent": "query", "src_id": "10206", "id": 612}
+{"text": "I want to order some takeout food", "label": "takeaway", "intent": "order", "src_id": "17846", "id": 613}
+{"text": "Olly find me a bar in Cleveland open until 2am", "label": "recommendation", "intent": "locations", "src_id": "12761", "id": 614}
+{"text": "Is there anything on my list today?", "label": "lists", "intent": "query", "src_id": "11627", "id": 615}
+{"text": "This song was very good!", "label": "music", "intent": "likeness", "src_id": "735", "id": 616}
+{"text": "Remove chores from my to-do list", "label": "lists", "intent": "remove", "src_id": "9845", "id": 617}
+{"text": "Need to post the status. Kindly assist.", "label": "social", "intent": "post", "src_id": "26316", "id": 618}
+{"text": "Siri, what does Jon Snow's handsome face look like?", "label": "qa", "intent": "definition", "src_id": "20577", "id": 619}
+{"text": "Please turn the lights on.", "label": "iot", "intent": "hue_lighton", "src_id": "18943", "id": 620}
+{"text": "Brighten the lights a little bit.", "label": "iot", "intent": "hue_lightup", "src_id": "20119", "id": 621}
+{"text": "Hello, I want to turn off my wemo plug,", "label": "iot", "intent": "wemo_off", "src_id": "19866", "id": 622}
+{"text": "current time in NY", "label": "datetime", "intent": "query", "src_id": "21801", "id": 623}
+{"text": "activate the cleaner for furniture cleaning", "label": "iot", "intent": "cleaning", "src_id": "22918", "id": 624}
+{"text": "Is it cold out?", "label": "weather", "intent": "query", "src_id": "14804", "id": 625}
+{"text": "tell me about rihana", "label": "general", "intent": "quirky", "src_id": "22132", "id": 626}
+{"text": "should i wear raincoat before getting out.", "label": "weather", "intent": "query", "src_id": "24869", "id": 627}
+{"text": "Have any emails come in since 4:00 today?", "label": "email", "intent": "query", "src_id": "15355", "id": 628}
+{"text": "Book and pay for a train ticket to Denver for Saturday.", "label": "transport", "intent": "ticket", "src_id": "9876", "id": 629}
+{"text": "Tweet a complaint for the online bookstore", "label": "social", "intent": "post", "src_id": "19332", "id": 630}
+{"text": "Search for trains leaving tonight for London", "label": "transport", "intent": "query", "src_id": "5899", "id": 631}
+{"text": "Resume the audiobook I listened to last.", "label": "play", "intent": "audiobook", "src_id": "16855", "id": 632}
+{"text": "Set the volume to low.", "label": "audio", "intent": "volume_down", "src_id": "671", "id": 633}
+{"text": "Ask if deliver", "label": "takeaway", "intent": "query", "src_id": "18247", "id": 634}
+{"text": "play radio please", "label": "play", "intent": "radio", "src_id": "23712", "id": 635}
+{"text": "I need you to get me up at 6am", "label": "alarm", "intent": "set", "src_id": "22599", "id": 636}
+{"text": "Pull up the headlines please", "label": "news", "intent": "query", "src_id": "4012", "id": 637}
+{"text": "Manage facebook status", "label": "social", "intent": "post", "src_id": "16713", "id": 638}
+{"text": "What temperature should a baked chicken be?", "label": "cooking", "intent": "recipe", "src_id": "3264", "id": 639}
+{"text": "socket off", "label": "iot", "intent": "wemo_off", "src_id": "22022", "id": 640}
+{"text": "Turn off the light in the bathroom", "label": "iot", "intent": "hue_lightoff", "src_id": "43", "id": 641}
+{"text": "any alarms currently listed", "label": "alarm", "intent": "query", "src_id": "14619", "id": 642}
+{"text": "What is todays weather forcast?", "label": "weather", "intent": "query", "src_id": "16324", "id": 643}
+{"text": "tell me one more again.", "label": "general", "intent": "repeat", "src_id": "22", "id": 644}
+{"text": "Make an alarm for the morning.", "label": "alarm", "intent": "set", "src_id": "13751", "id": 645}
+{"text": "Can I order takeaway from Spanish place?", "label": "takeaway", "intent": "order", "src_id": "1346", "id": 646}
+{"text": "wake me at daybreak", "label": "alarm", "intent": "set", "src_id": "13067", "id": 647}
+{"text": "Tell me the brief definition.", "label": "qa", "intent": "definition", "src_id": "2513", "id": 648}
+{"text": "what events are scheduled for this weekend in my area", "label": "recommendation", "intent": "events", "src_id": "19940", "id": 649}
+{"text": "Is it going to snow tomorrow?", "label": "weather", "intent": "query", "src_id": "17899", "id": 650}
+{"text": "Olly, anything interesting going on in the Bay Area?", "label": "recommendation", "intent": "events", "src_id": "12365", "id": 651}
+{"text": "invite jack for meeting tomorrow", "label": "calendar", "intent": "set", "src_id": "12992", "id": 652}
+{"text": "What shops are near me?", "label": "recommendation", "intent": "locations", "src_id": "22012", "id": 653}
+{"text": "Get me some food!", "label": "takeaway", "intent": "order", "src_id": "12786", "id": 654}
+{"text": "Who many teaspoons are in a cup?", "label": "cooking", "intent": "recipe", "src_id": "11176", "id": 655}
+{"text": "Buy a train ticket to Cleveland for April 14th", "label": "transport", "intent": "ticket", "src_id": "12801", "id": 656}
+{"text": "The music volume should increase to 90", "label": "audio", "intent": "volume_up", "src_id": "7061", "id": 657}
+{"text": "Remove my next scheduled appointment please.", "label": "calendar", "intent": "remove", "src_id": "14309", "id": 658}
+{"text": "How about some pizza tonight Olly? Can you please order a pepperoni large?", "label": "takeaway", "intent": "order", "src_id": "11829", "id": 659}
+{"text": "The volume of the music playing now should be raised", "label": "audio", "intent": "volume_up", "src_id": "6651", "id": 660}
+{"text": "give me recipes", "label": "cooking", "intent": "recipe", "src_id": "7519", "id": 661}
+{"text": "What is happening around here?", "label": "recommendation", "intent": "events", "src_id": "5320", "id": 662}
+{"text": "BRIGTEN THE LIGHT AT 70 PERCENT", "label": "iot", "intent": "hue_lightup", "src_id": "7858", "id": 663}
+{"text": "Any fast food meal offers", "label": "takeaway", "intent": "order", "src_id": "25860", "id": 664}
+{"text": "See see for me the alarms that you have set [date : tomorrow] morning.", "label": "alarm", "intent": "query", "src_id": "23505", "id": 665}
+{"text": "Olly, find out if KFC delivers, please.", "label": "takeaway", "intent": "query", "src_id": "12433", "id": 666}
+{"text": "olly could you shut off please.", "label": "general", "intent": "commandstop", "src_id": "65", "id": 667}
+{"text": "What is happening in the election", "label": "news", "intent": "query", "src_id": "11413", "id": 668}
+{"text": "I need to know the name of that song.", "label": "music", "intent": "query", "src_id": "8340", "id": 669}
+{"text": "Delete the first aarm", "label": "alarm", "intent": "remove", "src_id": "2175", "id": 670}
+{"text": "what will the weather conditions of Lucknow on 9th feb 2017", "label": "weather", "intent": "query", "src_id": "7169", "id": 671}
+{"text": "Please respond.", "label": "email", "intent": "sendemail", "src_id": "10063", "id": 672}
+{"text": "Does my favorite restaurant do delivery?", "label": "takeaway", "intent": "query", "src_id": "10823", "id": 673}
+{"text": "Any Mail from Amazon today?", "label": "email", "intent": "query", "src_id": "8099", "id": 674}
+{"text": "Olly how do I make Lobster bisque", "label": "cooking", "intent": "recipe", "src_id": "4672", "id": 675}
+{"text": "set the alarm for 7 am every day", "label": "alarm", "intent": "set", "src_id": "13291", "id": 676}
+{"text": "Olly, where Is the closest Good restaurants", "label": "recommendation", "intent": "locations", "src_id": "22657", "id": 677}
+{"text": "Must yourself when I am in a meeting.", "label": "audio", "intent": "volume_mute", "src_id": "2522", "id": 678}
+{"text": "Decrease brightness", "label": "iot", "intent": "hue_lightdim", "src_id": "769", "id": 679}
+{"text": "When  is my lunch break?", "label": "calendar", "intent": "query", "src_id": "8861", "id": 680}
+{"text": "What temperature do you cook pork on?", "label": "cooking", "intent": "recipe", "src_id": "15205", "id": 681}
+{"text": "In what year did George Bush become the president of United States", "label": "qa", "intent": "factoid", "src_id": "24603", "id": 682}
+{"text": "Does Peking Garden deliver?", "label": "takeaway", "intent": "query", "src_id": "8503", "id": 683}
+{"text": "I AM NEED MY HAP TODAY", "label": "weather", "intent": "query", "src_id": "25724", "id": 684}
+{"text": "current time in CPT", "label": "datetime", "intent": "query", "src_id": "24623", "id": 685}
+{"text": "More lights please", "label": "iot", "intent": "hue_lightup", "src_id": "7525", "id": 686}
+{"text": "Please find me 80's music", "label": "play", "intent": "music", "src_id": "21691", "id": 687}
+{"text": "Please find me details about Mt. Everest such as height.", "label": "qa", "intent": "factoid", "src_id": "25775", "id": 688}
+{"text": "Loop this track.", "label": "music", "intent": "settings", "src_id": "669", "id": 689}
+{"text": "where is the statue of libery?", "label": "qa", "intent": "factoid", "src_id": "22103", "id": 690}
+{"text": "train ticket", "label": "transport", "intent": "ticket", "src_id": "24556", "id": 691}
+{"text": "that is cool, thanks.", "label": "general", "intent": "praise", "src_id": "12", "id": 692}
+{"text": "What are they saying about Donald Trump on Fox", "label": "news", "intent": "query", "src_id": "16523", "id": 693}
+{"text": "What are the most recent developments on (specific topic)?", "label": "news", "intent": "query", "src_id": "13200", "id": 694}
+{"text": "Lists I have", "label": "lists", "intent": "query", "src_id": "3636", "id": 695}
+{"text": "Tweet a complaint about potholes on road", "label": "social", "intent": "post", "src_id": "23621", "id": 696}
+{"text": "What is the Dollar price in INR?", "label": "qa", "intent": "currency", "src_id": "16927", "id": 697}
+{"text": "List the shops near me", "label": "recommendation", "intent": "locations", "src_id": "20647", "id": 698}
+{"text": "twitter", "label": "general", "intent": "quirky", "src_id": "16092", "id": 699}
+{"text": "i need to check today's email of jack", "label": "email", "intent": "query", "src_id": "14188", "id": 700}
+{"text": "Your recipe of steak was superb", "label": "cooking", "intent": "recipe", "src_id": "4907", "id": 701}
+{"text": "alexa do need an umbrella today?", "label": "weather", "intent": "query", "src_id": "25252", "id": 702}
+{"text": "What is that event?", "label": "recommendation", "intent": "events", "src_id": "13723", "id": 703}
+{"text": "Alexa, create an email to mom and ask about this week's weather.", "label": "email", "intent": "sendemail", "src_id": "22551", "id": 704}
+{"text": "I want to bright the room more", "label": "iot", "intent": "hue_lightup", "src_id": "3021", "id": 705}
+{"text": "Add this song to my catalogue", "label": "music", "intent": "likeness", "src_id": "14946", "id": 706}
+{"text": "Please don't shuffle songs in music player just playing continuously.", "label": "music", "intent": "settings", "src_id": "21488", "id": 707}
+{"text": "what will the date be next wensday", "label": "datetime", "intent": "query", "src_id": "19615", "id": 708}
+{"text": "please let's try it one more time again.", "label": "general", "intent": "repeat", "src_id": "469", "id": 709}
+{"text": "music traking", "label": "music", "intent": "query", "src_id": "12919", "id": 710}
+{"text": "Tell me what's happening next Thursday.", "label": "calendar", "intent": "query", "src_id": "15140", "id": 711}
+{"text": "Can you upload my latest selfie in my social media?", "label": "social", "intent": "post", "src_id": "2278", "id": 712}
+{"text": "Remove the 2nd row from the list", "label": "lists", "intent": "remove", "src_id": "6032", "id": 713}
+{"text": "kung fu panda 3", "label": "recommendation", "intent": "movies", "src_id": "25768", "id": 714}
+{"text": "I would like to order takeaway.", "label": "takeaway", "intent": "order", "src_id": "10870", "id": 715}
+{"text": "PDA name: post this on my facebook", "label": "social", "intent": "post", "src_id": "25015", "id": 716}
+{"text": "Remind me about next meeting in advance.", "label": "calendar", "intent": "set", "src_id": "6010", "id": 717}
+{"text": "mention the thing in the list", "label": "lists", "intent": "query", "src_id": "21987", "id": 718}
+{"text": "play 80s music playlist", "label": "play", "intent": "music", "src_id": "12164", "id": 719}
+{"text": "Can you tell me more about my most played music?", "label": "music", "intent": "query", "src_id": "13731", "id": 720}
+{"text": "Please tell me news related to the stock market.", "label": "qa", "intent": "stock", "src_id": "11638", "id": 721}
+{"text": "info on this week weather", "label": "weather", "intent": "query", "src_id": "27020", "id": 722}
+{"text": "Can you search trump", "label": "news", "intent": "query", "src_id": "8230", "id": 723}
+{"text": "What's the song title?", "label": "music", "intent": "query", "src_id": "19195", "id": 724}
+{"text": "What is that song playing in the background?", "label": "music", "intent": "query", "src_id": "27057", "id": 725}
+{"text": "Do not make any noise until morning alarm.", "label": "audio", "intent": "volume_mute", "src_id": "5993", "id": 726}
+{"text": "latest news on terrorism", "label": "news", "intent": "query", "src_id": "7283", "id": 727}
+{"text": "Post picture to facebook.", "label": "social", "intent": "post", "src_id": "16295", "id": 728}
+{"text": "Should I break out my scarf and mitts for tonight?", "label": "weather", "intent": "query", "src_id": "26070", "id": 729}
+{"text": "Please access GPS to direct me", "label": "transport", "intent": "query", "src_id": "27172", "id": 730}
+{"text": "What is the phone number for the nearest location of Church's Chicken.", "label": "takeaway", "intent": "query", "src_id": "16691", "id": 731}
+{"text": "please can you once again elaborate me on this.", "label": "general", "intent": "explain", "src_id": "163", "id": 732}
+{"text": "show me the directions to the closest starbucks", "label": "transport", "intent": "query", "src_id": "12118", "id": 733}
+{"text": "What playlist is on shuffle", "label": "music", "intent": "query", "src_id": "19981", "id": 734}
+{"text": "Who is the person behind the song of Taylor Swift Back to December?", "label": "qa", "intent": "factoid", "src_id": "7487", "id": 735}
+{"text": "Show me my playlist", "label": "music", "intent": "query", "src_id": "21794", "id": 736}
+{"text": "area of north america", "label": "qa", "intent": "factoid", "src_id": "25301", "id": 737}
+{"text": "Set an alarm for 5 am", "label": "alarm", "intent": "set", "src_id": "18373", "id": 738}
+{"text": "What time is it?", "label": "datetime", "intent": "query", "src_id": "1343", "id": 739}
+{"text": "How bad is the traffic on Sunset Boulevard?", "label": "transport", "intent": "traffic", "src_id": "6160", "id": 740}
+{"text": "s1, please explain once again.", "label": "general", "intent": "explain", "src_id": "546", "id": 741}
+{"text": "could you please confirm details.", "label": "general", "intent": "confirm", "src_id": "496", "id": 742}
+{"text": "navigation search", "label": "transport", "intent": "query", "src_id": "17200", "id": 743}
+{"text": "near by grossary", "label": "recommendation", "intent": "locations", "src_id": "8674", "id": 744}
+{"text": "Add cereal to my shopping list.", "label": "lists", "intent": "createoradd", "src_id": "10378", "id": 745}
+{"text": "play britney spears crazy", "label": "play", "intent": "music", "src_id": "10968", "id": 746}
+{"text": "let me know about election new.", "label": "news", "intent": "query", "src_id": "5684", "id": 747}
+{"text": "What purpose the event been scheduled for", "label": "calendar", "intent": "query", "src_id": "9416", "id": 748}
+{"text": "Book a train ticket on the 502 in 15 minutes", "label": "transport", "intent": "ticket", "src_id": "17492", "id": 749}
+{"text": "tell me what was today's news from news provider", "label": "news", "intent": "query", "src_id": "8914", "id": 750}
+{"text": "PDA, contact hersheys on twitter", "label": "social", "intent": "post", "src_id": "16864", "id": 751}
+{"text": "I want to hear more of shinedown.", "label": "play", "intent": "music", "src_id": "16544", "id": 752}
+{"text": "Book train ticket for this time", "label": "transport", "intent": "ticket", "src_id": "17171", "id": 753}
+{"text": "Please search the internet and display the suitable you tube videos for cooking Italian foods.", "label": "cooking", "intent": "recipe", "src_id": "4589", "id": 754}
+{"text": "reply 'thank you' to john", "label": "email", "intent": "sendemail", "src_id": "3379", "id": 755}
+{"text": "who the the song playing by?", "label": "music", "intent": "query", "src_id": "21990", "id": 756}
+{"text": "What is the time difference between pacific and central", "label": "datetime", "intent": "convert", "src_id": "12475", "id": 757}
+{"text": "What does two plus two equal?", "label": "qa", "intent": "maths", "src_id": "4207", "id": 758}
+{"text": "Tell me what lists I have.", "label": "lists", "intent": "query", "src_id": "8532", "id": 759}
+{"text": "What trending on twitter?", "label": "social", "intent": "query", "src_id": "2066", "id": 760}
+{"text": "Tell me what time it currently is.", "label": "datetime", "intent": "query", "src_id": "11315", "id": 761}
+{"text": "Keep track of the Standing Rock protest.", "label": "news", "intent": "query", "src_id": "12673", "id": 762}
+{"text": "Have I received any emails in the last ten minutes?", "label": "email", "intent": "query", "src_id": "5758", "id": 763}
+{"text": "add new email address", "label": "email", "intent": "addcontact", "src_id": "10239", "id": 764}
+{"text": "remind me at the time of the event", "label": "calendar", "intent": "set", "src_id": "25210", "id": 765}
+{"text": "could you check and confirm the detail please.", "label": "general", "intent": "confirm", "src_id": "18", "id": 766}
+{"text": "send a tweeter complain", "label": "social", "intent": "post", "src_id": "18757", "id": 767}
+{"text": "Find out the the train arrival time and book me.", "label": "transport", "intent": "ticket", "src_id": "7583", "id": 768}
+{"text": "turn off garage light", "label": "iot", "intent": "hue_lightoff", "src_id": "8133", "id": 769}
+{"text": "Turn Up!", "label": "audio", "intent": "volume_up", "src_id": "25108", "id": 770}
+{"text": "What are the steps for biriyani meal", "label": "cooking", "intent": "recipe", "src_id": "21810", "id": 771}
+{"text": "When is the next time it will rain?", "label": "weather", "intent": "query", "src_id": "6853", "id": 772}
+{"text": "Can I see my Facebook feed?", "label": "social", "intent": "query", "src_id": "18119", "id": 773}
+{"text": "Can you describe what she was wearing in that movie.", "label": "general", "intent": "quirky", "src_id": "14578", "id": 774}
+{"text": "mute the volume.", "label": "audio", "intent": "volume_mute", "src_id": "19320", "id": 775}
+{"text": "Olly, show me where the nearest restaurant is", "label": "recommendation", "intent": "locations", "src_id": "7492", "id": 776}
+{"text": "Wake me up at time", "label": "alarm", "intent": "set", "src_id": "22798", "id": 777}
+{"text": "play little women", "label": "play", "intent": "audiobook", "src_id": "22140", "id": 778}
+{"text": "Whats the local taxi company around here?", "label": "recommendation", "intent": "locations", "src_id": "10970", "id": 779}
+{"text": "play daft punk", "label": "play", "intent": "music", "src_id": "666", "id": 780}
+{"text": "I wish i could play video games together!", "label": "play", "intent": "game", "src_id": "21415", "id": 781}
+{"text": "PDA please remove this event from my calendar", "label": "calendar", "intent": "remove", "src_id": "27301", "id": 782}
+{"text": "remove three o'clock meeting from the schedule today", "label": "calendar", "intent": "remove", "src_id": "11321", "id": 783}
+{"text": "I need more light.", "label": "iot", "intent": "hue_lightup", "src_id": "9637", "id": 784}
+{"text": "is it wednesday", "label": "datetime", "intent": "query", "src_id": "15040", "id": 785}
+{"text": "Download and save song of Dangal Movie", "label": "music", "intent": "likeness", "src_id": "7134", "id": 786}
+{"text": "Will the restaurant deliver the order ?", "label": "takeaway", "intent": "query", "src_id": "22035", "id": 787}
+{"text": "Show Directions to Pondy", "label": "transport", "intent": "query", "src_id": "16728", "id": 788}
+{"text": "Olly How do I cook a pasta?", "label": "cooking", "intent": "recipe", "src_id": "1807", "id": 789}
+{"text": "Email my friend about our plans tonight", "label": "email", "intent": "sendemail", "src_id": "12101", "id": 790}
+{"text": "Check definition of capricious.", "label": "qa", "intent": "definition", "src_id": "2949", "id": 791}
+{"text": "It is too loud, decrease the volume.", "label": "audio", "intent": "volume_down", "src_id": "3005", "id": 792}
+{"text": "I hate this song, do not play it again", "label": "music", "intent": "dislikeness", "src_id": "12088", "id": 793}
+{"text": "Reply email to Charlotte", "label": "email", "intent": "sendemail", "src_id": "7885", "id": 794}
+{"text": "pleaze remove the the alarm which i set", "label": "alarm", "intent": "remove", "src_id": "23959", "id": 795}
+{"text": "I have a meeting tomorrow at 2pm with John, put that in my calendar.", "label": "calendar", "intent": "set", "src_id": "11463", "id": 796}
+{"text": "thank you very much for your helps.", "label": "general", "intent": "praise", "src_id": "697", "id": 797}
+{"text": "At what time is my alarm set?", "label": "alarm", "intent": "query", "src_id": "17390", "id": 798}
+{"text": "Annie could you please search the internet and play the videos for cooking italian food.", "label": "cooking", "intent": "recipe", "src_id": "4588", "id": 799}
+{"text": "Anything good happening this weekend in the area?", "label": "recommendation", "intent": "events", "src_id": "14524", "id": 800}
+{"text": "I would like to mute the speakers, please.", "label": "audio", "intent": "volume_mute", "src_id": "11889", "id": 801}
+{"text": "remind me to eat when i get home", "label": "calendar", "intent": "set", "src_id": "23993", "id": 802}
+{"text": "List of the nearby restaurant.", "label": "recommendation", "intent": "locations", "src_id": "19934", "id": 803}
+{"text": "on 5th april which day of the week", "label": "datetime", "intent": "query", "src_id": "24443", "id": 804}
+{"text": "I'd like to set a date for this week?", "label": "calendar", "intent": "set", "src_id": "12895", "id": 805}
+{"text": "Please use shuffle", "label": "music", "intent": "settings", "src_id": "16304", "id": 806}
+{"text": "any event message is available in last two days", "label": "email", "intent": "query", "src_id": "7597", "id": 807}
+{"text": "TELL ME WHAT TIME IS IT?", "label": "datetime", "intent": "query", "src_id": "9714", "id": 808}
+{"text": "reply 'thank you' to john@gmail.com", "label": "email", "intent": "sendemail", "src_id": "7315", "id": 809}
+{"text": "How can we prepare biriyani", "label": "cooking", "intent": "recipe", "src_id": "21808", "id": 810}
+{"text": "When is asparagus in season?", "label": "cooking", "intent": "recipe", "src_id": "11882", "id": 811}
+{"text": "Find new Trump articles but not from Fox News.", "label": "news", "intent": "query", "src_id": "4487", "id": 812}
+{"text": "Forget alarm.", "label": "alarm", "intent": "remove", "src_id": "27255", "id": 813}
+{"text": "Olly book a ticket to Paris on eurostar at 5pm this friday", "label": "transport", "intent": "ticket", "src_id": "1799", "id": 814}
+{"text": "Olly, book me a train ticket to Barcelona, please.", "label": "transport", "intent": "ticket", "src_id": "12406", "id": 815}
+{"text": "Tune into the Joe Rogan show in 10 minutes.", "label": "play", "intent": "radio", "src_id": "24849", "id": 816}
+{"text": "Compile favorites list according to my song feedback", "label": "music", "intent": "likeness", "src_id": "17387", "id": 817}
+{"text": "Turn the vacuum on", "label": "iot", "intent": "cleaning", "src_id": "13166", "id": 818}
+{"text": "Prepare the order as soon as possible.", "label": "takeaway", "intent": "query", "src_id": "2552", "id": 819}
+{"text": "What does rice wine go with?", "label": "cooking", "intent": "recipe", "src_id": "17868", "id": 820}
+{"text": "Can I get takeout from PF Changs?", "label": "takeaway", "intent": "query", "src_id": "3861", "id": 821}
+{"text": "What is the weather outside", "label": "weather", "intent": "query", "src_id": "8555", "id": 822}
+{"text": "Increase volume please", "label": "audio", "intent": "volume_up", "src_id": "13048", "id": 823}
+{"text": "get me new email", "label": "email", "intent": "query", "src_id": "23529", "id": 824}
+{"text": "whats going on in LA", "label": "recommendation", "intent": "events", "src_id": "15247", "id": 825}
+{"text": "weather Fulton Missouri", "label": "weather", "intent": "query", "src_id": "17764", "id": 826}
+{"text": "When will by order from taco bell be delivered?", "label": "takeaway", "intent": "query", "src_id": "11347", "id": 827}
+{"text": "Turn lights off in bedroom.", "label": "iot", "intent": "hue_lightoff", "src_id": "21338", "id": 828}
+{"text": "wemo plug socket turn on", "label": "iot", "intent": "wemo_on", "src_id": "14577", "id": 829}
+{"text": "Can save this music in my playlist?", "label": "music", "intent": "likeness", "src_id": "2113", "id": 830}
+{"text": "How is traffic over the Donner Summit now?", "label": "transport", "intent": "traffic", "src_id": "16950", "id": 831}
+{"text": "Add build my resume to my to-do list.", "label": "lists", "intent": "createoradd", "src_id": "8372", "id": 832}
+{"text": "Is there a sports bar near Kansas City Plaza area?", "label": "recommendation", "intent": "locations", "src_id": "4225", "id": 833}
+{"text": "remind me at 6:30 pm", "label": "alarm", "intent": "set", "src_id": "17556", "id": 834}
+{"text": "Please what is the current time in Paris?", "label": "datetime", "intent": "query", "src_id": "7534", "id": 835}
+{"text": "Vacuum the carpet freshener from the carpet", "label": "iot", "intent": "cleaning", "src_id": "16686", "id": 836}
+{"text": "play titanic title song", "label": "play", "intent": "music", "src_id": "22425", "id": 837}
+{"text": "Is it going to be windy tomorrow?", "label": "weather", "intent": "query", "src_id": "1851", "id": 838}
+{"text": "Lower the speak volume", "label": "audio", "intent": "volume_down", "src_id": "4111", "id": 839}
+{"text": "Please turn on the lights in my house.", "label": "iot", "intent": "hue_lighton", "src_id": "13681", "id": 840}
+{"text": "Read what lists I have", "label": "lists", "intent": "query", "src_id": "14698", "id": 841}
+{"text": "please convert the time of here at 9 pm to Brasil  timezone", "label": "datetime", "intent": "convert", "src_id": "2937", "id": 842}
+{"text": "open gallery post video name", "label": "social", "intent": "post", "src_id": "23192", "id": 843}
+{"text": "Please post so bored to facebook", "label": "social", "intent": "post", "src_id": "8275", "id": 844}
+{"text": "Are there any crafts fairs happening in this area?", "label": "recommendation", "intent": "events", "src_id": "12199", "id": 845}
+{"text": "you've done that correctly thanks.", "label": "general", "intent": "praise", "src_id": "133", "id": 846}
+{"text": "I want to send email to jack@gmail.com", "label": "email", "intent": "sendemail", "src_id": "14298", "id": 847}
+{"text": "List top 5 movies of Emma Watson .", "label": "qa", "intent": "factoid", "src_id": "21803", "id": 848}
+{"text": "tell me what the square root of 45,643,245,235,563.87 is", "label": "qa", "intent": "maths", "src_id": "21416", "id": 849}
+{"text": "i need a ride home", "label": "transport", "intent": "taxi", "src_id": "12516", "id": 850}
+{"text": "What is latest on the recent events happening right now?", "label": "news", "intent": "query", "src_id": "14445", "id": 851}
+{"text": "do i have any unread emails", "label": "email", "intent": "query", "src_id": "12172", "id": 852}
+{"text": "Hi, What is happening in Twitter today.", "label": "social", "intent": "query", "src_id": "22837", "id": 853}
+{"text": "Get me the news about today's meeting", "label": "news", "intent": "query", "src_id": "5028", "id": 854}
+{"text": "remove trip event", "label": "calendar", "intent": "remove", "src_id": "26960", "id": 855}
+{"text": "whai will be the highest temperature in coming week", "label": "weather", "intent": "query", "src_id": "7179", "id": 856}
+{"text": "All I ever want to hear is rap.", "label": "music", "intent": "likeness", "src_id": "4468", "id": 857}
+{"text": "what is the time now?", "label": "datetime", "intent": "query", "src_id": "5465", "id": 858}
+{"text": "Hi, What is the hot topic in facebook .", "label": "social", "intent": "query", "src_id": "22838", "id": 859}
+{"text": "When is my next work day?", "label": "calendar", "intent": "query", "src_id": "13843", "id": 860}
+{"text": "Schedule me a taxi for after my Thursday meeting.", "label": "transport", "intent": "taxi", "src_id": "13965", "id": 861}
+{"text": "could you please tell me what time is in singapore.", "label": "datetime", "intent": "query", "src_id": "20664", "id": 862}
+{"text": "Switch wemo plug socket off", "label": "iot", "intent": "wemo_off", "src_id": "23753", "id": 863}
+{"text": "Olly, find my food.", "label": "takeaway", "intent": "query", "src_id": "11727", "id": 864}
+{"text": "Play MF Doom, anything.", "label": "play", "intent": "music", "src_id": "2672", "id": 865}
+{"text": "Hot news.", "label": "news", "intent": "query", "src_id": "19587", "id": 866}
+{"text": "Turn off lights in all bathrooms", "label": "iot", "intent": "hue_lightoff", "src_id": "13181", "id": 867}
+{"text": "I need  a Puttanesca recipe that pre dates 1970", "label": "cooking", "intent": "recipe", "src_id": "8744", "id": 868}
+{"text": "Are there any status updates on Fox News Facebook page?", "label": "news", "intent": "query", "src_id": "11411", "id": 869}
+{"text": "Please remove the alarm that is set for weekdays at 9.", "label": "alarm", "intent": "remove", "src_id": "14372", "id": 870}
+{"text": "Give me train times from station to location", "label": "transport", "intent": "query", "src_id": "20494", "id": 871}
+{"text": "Define photosynthesis", "label": "qa", "intent": "definition", "src_id": "8014", "id": 872}
+{"text": "Checkout today set alarm of 10 a.m.", "label": "alarm", "intent": "query", "src_id": "7192", "id": 873}
+{"text": "What are the news lately?", "label": "news", "intent": "query", "src_id": "8580", "id": 874}
+{"text": "Tell me how to make a poor boy sandwich.", "label": "cooking", "intent": "recipe", "src_id": "10001", "id": 875}
+{"text": "PDA set to silent for 5 minutes", "label": "audio", "intent": "volume_mute", "src_id": "27294", "id": 876}
+{"text": "Switch on robot vacuum cleaner.", "label": "iot", "intent": "cleaning", "src_id": "9741", "id": 877}
+{"text": "what is the menu today, add some boiled vegetables also to it", "label": "cooking", "intent": "recipe", "src_id": "4619", "id": 878}
+{"text": "Can you change the colour to red", "label": "iot", "intent": "hue_lightchange", "src_id": "4810", "id": 879}
+{"text": "what does tense mean", "label": "qa", "intent": "definition", "src_id": "14494", "id": 880}
+{"text": "What days are my alarms set for", "label": "alarm", "intent": "query", "src_id": "20073", "id": 881}
+{"text": "log a complaint about smart tv to sony customer service", "label": "social", "intent": "post", "src_id": "23297", "id": 882}
+{"text": "yeah exactly.", "label": "general", "intent": "affirm", "src_id": "355", "id": 883}
+{"text": "Start Sirius XM radio channel", "label": "play", "intent": "radio", "src_id": "16175", "id": 884}
+{"text": "Please play all songs by Bruno Mars.", "label": "play", "intent": "music", "src_id": "11571", "id": 885}
+{"text": "would not mind for anything.", "label": "general", "intent": "dontcare", "src_id": "208", "id": 886}
+{"text": "What are the scores fo the two UCL games going on right now.", "label": "news", "intent": "query", "src_id": "14514", "id": 887}
+{"text": "Search for your favorite meal", "label": "cooking", "intent": "recipe", "src_id": "6767", "id": 888}
+{"text": "Tell me about morel mushrooms.", "label": "qa", "intent": "definition", "src_id": "18240", "id": 889}
+{"text": "Currency converter please", "label": "qa", "intent": "currency", "src_id": "15591", "id": 890}
+{"text": "are there any recent emails from rohit?", "label": "email", "intent": "query", "src_id": "5391", "id": 891}
+{"text": "What's that the album is current music from?", "label": "music", "intent": "query", "src_id": "596", "id": 892}
+{"text": "What goes with risotto?", "label": "cooking", "intent": "recipe", "src_id": "17867", "id": 893}
+{"text": "What is the last day of the month?", "label": "datetime", "intent": "query", "src_id": "2828", "id": 894}
+{"text": "Tell me about things to do in London", "label": "recommendation", "intent": "events", "src_id": "604", "id": 895}
+{"text": "Please find me a country music station.", "label": "play", "intent": "radio", "src_id": "17691", "id": 896}
+{"text": "What are the offers in Uber eats?", "label": "takeaway", "intent": "order", "src_id": "7694", "id": 897}
+{"text": "Today's local events", "label": "recommendation", "intent": "events", "src_id": "20969", "id": 898}
+{"text": "Move on to the next podcast episode.", "label": "play", "intent": "podcasts", "src_id": "14780", "id": 899}
+{"text": "Could you find a train back home at around 7 pm?", "label": "transport", "intent": "query", "src_id": "16521", "id": 900}
+{"text": "Make it red in here", "label": "iot", "intent": "hue_lightchange", "src_id": "12807", "id": 901}
+{"text": "PDA, I would like to make a post on ****", "label": "social", "intent": "post", "src_id": "19111", "id": 902}
+{"text": "tell me today's sports news headlines", "label": "news", "intent": "query", "src_id": "5886", "id": 903}
+{"text": "turn of all lights", "label": "iot", "intent": "hue_lightoff", "src_id": "7247", "id": 904}
+{"text": "Is it going to be nice out this week?", "label": "weather", "intent": "query", "src_id": "23453", "id": 905}
+{"text": "Play 'Uptown Girl' by Billy Joel", "label": "play", "intent": "music", "src_id": "19233", "id": 906}
+{"text": "Is Fongs dine in only?", "label": "takeaway", "intent": "query", "src_id": "17346", "id": 907}
+{"text": "what time is it in that city", "label": "datetime", "intent": "query", "src_id": "12193", "id": 908}
+{"text": "Good Morning, Vietnam!", "label": "general", "intent": "quirky", "src_id": "10127", "id": 909}
+{"text": "Cortana, what day does Easter fall on?", "label": "datetime", "intent": "query", "src_id": "12507", "id": 910}
+{"text": "I love the songs of micheal Jackson, can you save some songs of jackson for me", "label": "music", "intent": "likeness", "src_id": "5201", "id": 911}
+{"text": "olly turn the lights to red color", "label": "iot", "intent": "hue_lightchange", "src_id": "14069", "id": 912}
+{"text": "What is the current time in Lagos, Nigeria.", "label": "datetime", "intent": "query", "src_id": "4389", "id": 913}
+{"text": "Olly, is anything trending on social media today?", "label": "social", "intent": "query", "src_id": "27106", "id": 914}
+{"text": "hmm, it is not what i wanted.", "label": "general", "intent": "negate", "src_id": "430", "id": 915}
+{"text": "uh no, it isn't what i asked.", "label": "general", "intent": "negate", "src_id": "488", "id": 916}
+{"text": "PDA, start list.", "label": "lists", "intent": "createoradd", "src_id": "12703", "id": 917}
+{"text": "Find me the latest news story on US politics.", "label": "news", "intent": "query", "src_id": "4713", "id": 918}
+{"text": "Remind me today's meeting with Reveca at 6:00pm", "label": "calendar", "intent": "set", "src_id": "4017", "id": 919}
+{"text": "Turn on Spotify shuffle.", "label": "music", "intent": "settings", "src_id": "4670", "id": 920}
+{"text": "Can you see if I have any new emails?", "label": "email", "intent": "query", "src_id": "10017", "id": 921}
+{"text": "That meeting may be long, give me 4 hours [date : tomorrow] afternoon", "label": "calendar", "intent": "set", "src_id": "23175", "id": 922}
+{"text": "I want to order Chinese takeout.", "label": "takeaway", "intent": "order", "src_id": "14407", "id": 923}
+{"text": "repeat music", "label": "music", "intent": "settings", "src_id": "8718", "id": 924}
+{"text": "i think olly's command was wrong.", "label": "general", "intent": "negate", "src_id": "17", "id": 925}
+{"text": "Please play (program) on xmtune", "label": "play", "intent": "radio", "src_id": "22417", "id": 926}
+{"text": "Book a train ticket for [date : tomorrow], going to new york", "label": "transport", "intent": "ticket", "src_id": "20333", "id": 927}
+{"text": "PDA, Lets send a tweet", "label": "social", "intent": "post", "src_id": "26424", "id": 928}
+{"text": "Please turn the music up.", "label": "audio", "intent": "volume_up", "src_id": "3904", "id": 929}
+{"text": "low the volume", "label": "audio", "intent": "volume_down", "src_id": "8381", "id": 930}
+{"text": "have no idea for what to do, olly.", "label": "general", "intent": "dontcare", "src_id": "39", "id": 931}
+{"text": "What's the date today ?", "label": "datetime", "intent": "query", "src_id": "8807", "id": 932}
+{"text": "repeat this song", "label": "music", "intent": "settings", "src_id": "3756", "id": 933}
+{"text": "Turn up the lights please.", "label": "iot", "intent": "hue_lightup", "src_id": "4285", "id": 934}
+{"text": "COULD YOU PLEASE BOOK A CAB FOR ME IN UBER FROM LA TO NY TODAY.", "label": "transport", "intent": "taxi", "src_id": "20819", "id": 935}
+{"text": "Cancel the alarm that is set for tomorrow at 8 am.", "label": "alarm", "intent": "remove", "src_id": "11269", "id": 936}
+{"text": "Can you read the names of my lists of reminders?", "label": "lists", "intent": "query", "src_id": "4082", "id": 937}
+{"text": "Latest news from the area.", "label": "news", "intent": "query", "src_id": "10592", "id": 938}
+{"text": "Please start the radio.", "label": "play", "intent": "radio", "src_id": "12572", "id": 939}
+{"text": "What's the current temperature?", "label": "weather", "intent": "query", "src_id": "11972", "id": 940}
+{"text": "My day was great", "label": "general", "intent": "quirky", "src_id": "16338", "id": 941}
+{"text": "The list should not contain all food items with the prefix dry.", "label": "lists", "intent": "remove", "src_id": "6960", "id": 942}
+{"text": "Remove 7am alarm.", "label": "alarm", "intent": "remove", "src_id": "22210", "id": 943}
+{"text": "Are there any alarms", "label": "alarm", "intent": "query", "src_id": "1728", "id": 944}
+{"text": "Nightime", "label": "general", "intent": "quirky", "src_id": "13182", "id": 945}
+{"text": "Find an Uber that can get me to the airport now.", "label": "transport", "intent": "taxi", "src_id": "10971", "id": 946}
+{"text": "s1, again clarify your answers please.", "label": "general", "intent": "explain", "src_id": "540", "id": 947}
+{"text": "Did the boss send anything?", "label": "email", "intent": "query", "src_id": "14925", "id": 948}
+{"text": "what songs are on my favorite list?", "label": "lists", "intent": "query", "src_id": "14280", "id": 949}
+{"text": "What is the next episode in the podpcast? Play it.", "label": "play", "intent": "podcasts", "src_id": "11312", "id": 950}
+{"text": "What day is payday?", "label": "calendar", "intent": "query", "src_id": "19125", "id": 951}
+{"text": "Clear all events from calendar", "label": "calendar", "intent": "remove", "src_id": "9216", "id": 952}
+{"text": "Check the weather in Kansas", "label": "weather", "intent": "query", "src_id": "15768", "id": 953}
+{"text": "Please, change lights colour to red", "label": "iot", "intent": "hue_lightchange", "src_id": "24407", "id": 954}
+{"text": "tell me the profession of celebrity?", "label": "qa", "intent": "factoid", "src_id": "22713", "id": 955}
+{"text": "show me what the ingredients are", "label": "cooking", "intent": "recipe", "src_id": "7520", "id": 956}
+{"text": "has anyone tagged me in a photo on facebook", "label": "social", "intent": "query", "src_id": "16764", "id": 957}
+{"text": "Are there any alarms going off today?", "label": "alarm", "intent": "query", "src_id": "6818", "id": 958}
+{"text": "Find a recipe for German chocolate cake.", "label": "cooking", "intent": "recipe", "src_id": "11993", "id": 959}
+{"text": "last sentence is not so clear.", "label": "general", "intent": "explain", "src_id": "644", "id": 960}
+{"text": "For my calendar, write Preschool Reading every Wednesday.", "label": "calendar", "intent": "set", "src_id": "8499", "id": 961}
+{"text": "Raise the volume of my music player by 50%", "label": "audio", "intent": "volume_up", "src_id": "10527", "id": 962}
+{"text": "Remind me at 8am tomorrow that I have a lunch meeting at noon in the conference room", "label": "calendar", "intent": "set", "src_id": "11075", "id": 963}
+{"text": "Lower lights in my room", "label": "iot", "intent": "hue_lightdim", "src_id": "12323", "id": 964}
+{"text": "How far is Orlando from my house?", "label": "transport", "intent": "query", "src_id": "8817", "id": 965}
+{"text": "identify song", "label": "music", "intent": "query", "src_id": "17152", "id": 966}
+{"text": "Find some classical music by Beethoven and play it.", "label": "play", "intent": "music", "src_id": "16503", "id": 967}
+{"text": "How much does BDE cost?", "label": "qa", "intent": "stock", "src_id": "26039", "id": 968}
+{"text": "Can I get delivery from here?", "label": "takeaway", "intent": "query", "src_id": "27389", "id": 969}
+{"text": "reply to name", "label": "email", "intent": "sendemail", "src_id": "13806", "id": 970}
+{"text": "macdonald shops", "label": "takeaway", "intent": "order", "src_id": "13239", "id": 971}
+{"text": "is it going to rain after sunset [date : tomorrow]?", "label": "weather", "intent": "query", "src_id": "27010", "id": 972}
+{"text": "book a train ticket to New york", "label": "transport", "intent": "ticket", "src_id": "20332", "id": 973}
+{"text": "What is todays date", "label": "datetime", "intent": "query", "src_id": "12500", "id": 974}
+{"text": "What is eastern standard time right noe?", "label": "datetime", "intent": "query", "src_id": "12028", "id": 975}
+{"text": "Add a new notifier for the GPS On my car.", "label": "news", "intent": "query", "src_id": "17891", "id": 976}
+{"text": "what music is it", "label": "music", "intent": "query", "src_id": "12920", "id": 977}
+{"text": "Create a blank list.", "label": "lists", "intent": "createoradd", "src_id": "16466", "id": 978}
+{"text": "Set an alarm for tomorrow morning at 8", "label": "alarm", "intent": "set", "src_id": "10243", "id": 979}
+{"text": "where does this friend live?", "label": "email", "intent": "querycontact", "src_id": "7382", "id": 980}
+{"text": "s1, rephrase me further on what you have said.", "label": "general", "intent": "explain", "src_id": "100", "id": 981}
+{"text": "delete call newspaper from my vacation list", "label": "lists", "intent": "remove", "src_id": "15931", "id": 982}
+{"text": "yes you have got the answer correcly.", "label": "general", "intent": "affirm", "src_id": "106", "id": 983}
+{"text": "Turn off the Wemo plug socket", "label": "iot", "intent": "wemo_off", "src_id": "18765", "id": 984}
+{"text": "give me directions to the target on i-40", "label": "transport", "intent": "query", "src_id": "15518", "id": 985}
+{"text": "Get in touch with (insert)", "label": "social", "intent": "post", "src_id": "15552", "id": 986}
+{"text": "Get me a recipe", "label": "cooking", "intent": "recipe", "src_id": "3115", "id": 987}
+{"text": "Olly, tweet Apple that the iPhone doesn't work.", "label": "social", "intent": "post", "src_id": "15730", "id": 988}
+{"text": "What artist is singing that song?", "label": "music", "intent": "query", "src_id": "7800", "id": 989}
+{"text": "What's the latest in my social media", "label": "social", "intent": "query", "src_id": "12976", "id": 990}
+{"text": "please lower the volume", "label": "audio", "intent": "volume_down", "src_id": "25671", "id": 991}
+{"text": "PDA, write a tweet to this company.", "label": "social", "intent": "post", "src_id": "27407", "id": 992}
+{"text": "What is the title of this song?", "label": "music", "intent": "query", "src_id": "9600", "id": 993}
+{"text": "repeat.", "label": "general", "intent": "repeat", "src_id": "455", "id": 994}
+{"text": "will you say what you have just said once more please.", "label": "general", "intent": "repeat", "src_id": "225", "id": 995}
+{"text": "Tell me how to get from here to The Chimes in Covington", "label": "transport", "intent": "query", "src_id": "3593", "id": 996}
+{"text": "Tweet Lfix and let them know my app crashed.", "label": "social", "intent": "post", "src_id": "16361", "id": 997}
+{"text": "Showtimes for nearest theater", "label": "recommendation", "intent": "movies", "src_id": "8959", "id": 998}
+{"text": "I want to tweet a complaint about my truck to Consumer Digest.", "label": "social", "intent": "post", "src_id": "18155", "id": 999}
+{"text": "Boiling", "label": "cooking", "intent": "recipe", "src_id": "5125", "id": 1000}
+{"text": "africa info", "label": "qa", "intent": "factoid", "src_id": "21083", "id": 1001}
+{"text": "Are there any updates in regard to the election?", "label": "news", "intent": "query", "src_id": "11333", "id": 1002}
+{"text": "I want to see all set alarms", "label": "alarm", "intent": "query", "src_id": "6903", "id": 1003}
+{"text": "How long should I cook a steak to be medium?", "label": "cooking", "intent": "recipe", "src_id": "16230", "id": 1004}
+{"text": "inbox my family.", "label": "email", "intent": "sendemail", "src_id": "19277", "id": 1005}
+{"text": "markpolomm@gmail.com", "label": "email", "intent": "sendemail", "src_id": "8406", "id": 1006}
+{"text": "Turn the volume off.", "label": "audio", "intent": "volume_mute", "src_id": "11890", "id": 1007}

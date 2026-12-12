@@ -1,0 +1,92 @@
+\clearpage
+{
+\fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lrrrrrrrr@{}}
+\caption{Historical Session~3, every run. Panel (a): decisions, misses and overruns. Panel (b): configuration and timing. Run IDs identify Hard-first BG (\texttt{hfb}), DIA (\texttt{hfb\_safe}) or Hard-only (\texttt{hardonly}). B/F/Q denote brake/fast/chunk bound exceedances; correct excludes fallback; large counts large-model commits; safe counts mode entries. $R_B,R_F$ are brake/fast response times. p99 uses the nearest-order-statistic estimator. This part contains L1--L3.}\label{tab:s-l3runs}\\
+\toprule
+\multicolumn{9}{l}{\textit{Column definitions are repeated with each panel below.}}\\\midrule
+\endfirsthead
+\multicolumn{9}{l}{\textit{Table \thetable{} continued}}\\\toprule
+\multicolumn{9}{l}{\textit{Column definitions are repeated with each panel below.}}\\\midrule
+\endhead
+\midrule\multicolumn{9}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule\endlastfoot
+\multicolumn{9}{l}{\textbf{(a) Decisions, misses and overruns}}\\*
+Run & Jobs & \shortstack{Misses\\all/brake} & \shortstack{Exceed.\\B/F/Q} & Correct & Wrong & Fallback & Large & Safe\\*\midrule
+L1\_hfb\_0 & 69 & 0/0 & 0/0/0 & 62 & 7 & 0 & 39 & 0\\*
+L1\_hfb\_1 & 70 & 0/0 & 0/0/0 & 64 & 6 & 0 & 51 & 0\\*
+L1\_hfb\_2 & 69 & 0/0 & 0/0/0 & 63 & 6 & 0 & 45 & 0\\*
+L1\_hfb\_3 & 69 & 0/0 & 0/0/0 & 58 & 11 & 0 & 48 & 0\\*
+L1\_hfb\_4 & 69 & 0/0 & 0/0/0 & 60 & 9 & 0 & 47 & 0\\*
+L1\_hfb\_safe\_0 & 69 & 0/0 & 0/0/0 & 62 & 7 & 0 & 39 & 0\\*
+L1\_hfb\_safe\_1 & 70 & 0/0 & 0/0/0 & 64 & 6 & 0 & 51 & 0\\*
+L1\_hfb\_safe\_2 & 69 & 0/0 & 0/0/0 & 63 & 6 & 0 & 45 & 0\\*
+L1\_hfb\_safe\_3 & 69 & 0/0 & 0/0/0 & 58 & 11 & 0 & 48 & 0\\*
+L1\_hfb\_safe\_4 & 69 & 0/0 & 0/0/0 & 60 & 9 & 0 & 47 & 0\\
+\multicolumn{9}{l}{\textbf{(a) Decisions, misses and overruns}}\\*
+Run & Jobs & \shortstack{Misses\\all/brake} & \shortstack{Exceed.\\B/F/Q} & Correct & Wrong & Fallback & Large & Safe\\*\midrule
+L2\_hfb\_0 & 69 & 0/0 & 0/0/0 & 62 & 7 & 0 & 39 & 0\\*
+L2\_hfb\_1 & 70 & 0/0 & 0/0/0 & 64 & 6 & 0 & 51 & 0\\*
+L2\_hfb\_2 & 69 & 0/0 & 0/0/0 & 63 & 6 & 0 & 45 & 0\\*
+L2\_hfb\_3 & 69 & 0/0 & 0/0/0 & 58 & 11 & 0 & 48 & 0\\*
+L2\_hfb\_4 & 69 & 0/0 & 0/0/0 & 60 & 9 & 0 & 47 & 0\\*
+L2\_hfb\_safe\_0 & 69 & 0/0 & 0/0/0 & 62 & 7 & 0 & 39 & 0\\*
+L2\_hfb\_safe\_1 & 70 & 0/0 & 0/0/0 & 64 & 6 & 0 & 51 & 0\\*
+L2\_hfb\_safe\_2 & 69 & 0/0 & 0/0/0 & 63 & 6 & 0 & 45 & 0\\*
+L2\_hfb\_safe\_3 & 69 & 0/0 & 0/0/0 & 58 & 11 & 0 & 48 & 0\\*
+L2\_hfb\_safe\_4 & 69 & 0/0 & 0/0/0 & 60 & 9 & 0 & 47 & 0\\
+\multicolumn{9}{l}{\textbf{(a) Decisions, misses and overruns}}\\*
+Run & Jobs & \shortstack{Misses\\all/brake} & \shortstack{Exceed.\\B/F/Q} & Correct & Wrong & Fallback & Large & Safe\\*\midrule
+L3\_hfb\_0 & 105 & 0/0 & 0/0/0 & 88 & 16 & 1 & 64 & 0\\*
+L3\_hfb\_1 & 104 & 0/0 & 0/0/0 & 91 & 11 & 2 & 72 & 0\\*
+L3\_hfb\_2 & 104 & 0/0 & 0/0/0 & 89 & 15 & 0 & 70 & 0\\*
+L3\_hfb\_3 & 103 & 0/0 & 0/0/0 & 83 & 18 & 2 & 67 & 0\\*
+L3\_hfb\_4 & 104 & 0/0 & 0/0/0 & 90 & 14 & 0 & 69 & 0\\*
+L3\_hfb\_safe\_0 & 105 & 0/0 & 0/0/0 & 88 & 16 & 1 & 64 & 0\\*
+L3\_hfb\_safe\_1 & 104 & 0/0 & 0/0/0 & 91 & 11 & 2 & 72 & 0\\*
+L3\_hfb\_safe\_2 & 104 & 0/0 & 0/0/0 & 89 & 15 & 0 & 70 & 0\\*
+L3\_hfb\_safe\_3 & 103 & 0/0 & 0/0/0 & 80 & 19 & 4 & 65 & 0\\*
+L3\_hfb\_safe\_4 & 104 & 0/0 & 0/0/0 & 90 & 14 & 0 & 69 & 0\\
+\noalign{\penalty-10000}
+\midrule\multicolumn{9}{l}{\textbf{(b) Configuration and segment timing (seconds)}}\\*
+Run & $T_I$ & $D_B$ & Co-runner & $R_B$ & $R_F$ & Chunks & \multicolumn{2}{r}{Chunk duration}\\*
+ & & & & p99/max & p99/max & & \multicolumn{2}{r}{median/max}\\*\midrule
+L1\_hfb\_0 & 1.5 & 1.30 & no & 0.379/0.393 & 0.292/0.314 & 137 & \multicolumn{2}{r}{0.235/0.324}\\*
+L1\_hfb\_1 & 1.5 & 1.30 & no & 0.323/0.341 & 0.268/0.317 & 182 & \multicolumn{2}{r}{0.235/0.322}\\*
+L1\_hfb\_2 & 1.5 & 1.30 & no & 0.368/0.395 & 0.250/0.313 & 164 & \multicolumn{2}{r}{0.232/0.318}\\*
+L1\_hfb\_3 & 1.5 & 1.30 & no & 0.387/0.391 & 0.429/0.433 & 173 & \multicolumn{2}{r}{0.236/0.378}\\*
+L1\_hfb\_4 & 1.5 & 1.30 & no & 0.323/0.366 & 0.249/0.330 & 171 & \multicolumn{2}{r}{0.234/0.320}\\*
+L1\_hfb\_safe\_0 & 1.5 & 1.30 & no & 0.377/0.406 & 0.303/0.314 & 137 & \multicolumn{2}{r}{0.234/0.333}\\*
+L1\_hfb\_safe\_1 & 1.5 & 1.30 & no & 0.338/0.354 & 0.306/0.461 & 182 & \multicolumn{2}{r}{0.233/0.323}\\*
+L1\_hfb\_safe\_2 & 1.5 & 1.30 & no & 0.365/0.382 & 0.280/0.333 & 164 & \multicolumn{2}{r}{0.235/0.321}\\*
+L1\_hfb\_safe\_3 & 1.5 & 1.30 & no & 0.382/0.396 & 0.284/0.338 & 173 & \multicolumn{2}{r}{0.233/0.320}\\*
+L1\_hfb\_safe\_4 & 1.5 & 1.30 & no & 0.308/0.354 & 0.231/0.320 & 171 & \multicolumn{2}{r}{0.233/0.320}\\
+\midrule\multicolumn{9}{l}{\textbf{(b) Configuration and segment timing (seconds)}}\\*
+Run & $T_I$ & $D_B$ & Co-runner & $R_B$ & $R_F$ & Chunks & \multicolumn{2}{r}{Chunk duration}\\*
+ & & & & p99/max & p99/max & & \multicolumn{2}{r}{median/max}\\*\midrule
+L2\_hfb\_0 & 1.5 & 0.65 & no & 0.347/0.375 & 0.258/0.259 & 137 & \multicolumn{2}{r}{0.233/0.323}\\*
+L2\_hfb\_1 & 1.5 & 0.65 & no & 0.357/0.395 & 0.243/0.267 & 182 & \multicolumn{2}{r}{0.233/0.317}\\*
+L2\_hfb\_2 & 1.5 & 0.65 & no & 0.392/0.392 & 0.257/0.337 & 164 & \multicolumn{2}{r}{0.232/0.317}\\*
+L2\_hfb\_3 & 1.5 & 0.65 & no & 0.368/0.399 & 0.421/0.473 & 173 & \multicolumn{2}{r}{0.233/0.319}\\*
+L2\_hfb\_4 & 1.5 & 0.65 & no & 0.370/0.396 & 0.271/0.293 & 171 & \multicolumn{2}{r}{0.234/0.339}\\*
+L2\_hfb\_safe\_0 & 1.5 & 0.65 & no & 0.382/0.400 & 0.257/0.291 & 137 & \multicolumn{2}{r}{0.235/0.321}\\*
+L2\_hfb\_safe\_1 & 1.5 & 0.65 & no & 0.353/0.388 & 0.241/0.274 & 182 & \multicolumn{2}{r}{0.233/0.324}\\*
+L2\_hfb\_safe\_2 & 1.5 & 0.65 & no & 0.370/0.401 & 0.301/0.361 & 164 & \multicolumn{2}{r}{0.235/0.322}\\*
+L2\_hfb\_safe\_3 & 1.5 & 0.65 & no & 0.368/0.377 & 0.269/0.351 & 173 & \multicolumn{2}{r}{0.233/0.323}\\*
+L2\_hfb\_safe\_4 & 1.5 & 0.65 & no & 0.362/0.380 & 0.265/0.267 & 171 & \multicolumn{2}{r}{0.233/0.317}\\
+\midrule\multicolumn{9}{l}{\textbf{(b) Configuration and segment timing (seconds)}}\\*
+Run & $T_I$ & $D_B$ & Co-runner & $R_B$ & $R_F$ & Chunks & \multicolumn{2}{r}{Chunk duration}\\*
+ & & & & p99/max & p99/max & & \multicolumn{2}{r}{median/max}\\*\midrule
+L3\_hfb\_0 & 1 & 0.65 & no & 0.372/0.399 & 0.416/0.420 & 236 & \multicolumn{2}{r}{0.235/0.322}\\*
+L3\_hfb\_1 & 1 & 0.65 & no & 0.388/0.391 & 0.457/0.502 & 257 & \multicolumn{2}{r}{0.234/0.320}\\*
+L3\_hfb\_2 & 1 & 0.65 & no & 0.369/0.372 & 0.455/0.460 & 250 & \multicolumn{2}{r}{0.234/0.317}\\*
+L3\_hfb\_3 & 1 & 0.65 & no & 0.360/0.384 & 0.473/0.542 & 233 & \multicolumn{2}{r}{0.234/0.319}\\*
+L3\_hfb\_4 & 1 & 0.65 & no & 0.387/0.400 & 0.482/0.493 & 237 & \multicolumn{2}{r}{0.233/0.319}\\*
+L3\_hfb\_safe\_0 & 1 & 0.65 & no & 0.380/0.404 & 0.404/0.437 & 236 & \multicolumn{2}{r}{0.235/0.320}\\*
+L3\_hfb\_safe\_1 & 1 & 0.65 & no & 0.357/0.407 & 0.426/0.439 & 256 & \multicolumn{2}{r}{0.236/0.326}\\*
+L3\_hfb\_safe\_2 & 1 & 0.65 & no & 0.374/0.416 & 0.423/0.443 & 250 & \multicolumn{2}{r}{0.238/0.329}\\*
+L3\_hfb\_safe\_3 & 1 & 0.65 & no & 0.388/0.394 & 0.444/0.513 & 234 & \multicolumn{2}{r}{0.234/0.322}\\*
+L3\_hfb\_safe\_4 & 1 & 0.65 & no & 0.385/0.393 & 0.487/0.496 & 237 & \multicolumn{2}{r}{0.234/0.319}\\
+\end{longtable}
+}

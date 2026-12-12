@@ -1,0 +1,16 @@
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Segment & Previous model & $n$ & Med.\,(s) & p99\,(s) & Max\,(s)\\\midrule
+brake & \texttt{None} & 3 & 0.109 & 0.117 & 0.117\\
+brake & \texttt{qwen2.5:0.5b-instruct} & 6 & 0.109 & 0.146 & 0.146\\
+brake & \texttt{qwen2.5:14b} & 88 & 0.164 & 0.261 & 0.318\\
+brake & \texttt{qwen2.5:3b-instruct} & 143 & 0.146 & 0.226 & 0.250\\
+fast & \texttt{qwen2.5:0.5b-instruct} & 158 & 0.213 & 0.355 & 0.393\\
+fast & \texttt{qwen2.5:14b} & 113 & 0.249 & 0.406 & 0.410\\
+fast & \texttt{qwen2.5:3b-instruct} & 41 & 0.178 & 0.309 & 0.309\\
+chunk & \texttt{qwen2.5:0.5b-instruct} & 53 & 0.326 & 0.522 & 0.586\\
+chunk & \texttt{qwen2.5:14b} & 107 & 0.313 & 0.575 & 0.762\\
+chunk & \texttt{qwen2.5:3b-instruct} & 92 & 0.341 & 0.665 & 0.679\\
+oneshot & \texttt{qwen2.5:0.5b-instruct} & 20 & 0.820 & 1.356 & 1.356\\
+oneshot & \texttt{qwen2.5:14b} & 4 & 1.171 & 1.221 & 1.221\\
+oneshot & \texttt{qwen2.5:3b-instruct} & 36 & 0.778 & 2.316 & 2.316\\
+\bottomrule\end{tabular}

@@ -1,0 +1,7 @@
+test,population,n,statistic,value,p_perm
+isolated fast latency vs N,uncertain items,496,spearman_rho,0.0286528,0.517097
+isolated fast latency vs Z,uncertain items,496,spearman_rho,0.0419072,0.347131
+live fast-segment duration vs N,"escalated jobs, all live runs",2451,spearman_rho,0.0384023,0.0587882
+live fast-segment duration vs Z,"escalated jobs, all live runs",2451,spearman_rho,0.0305038,0.134373
+"admitted minus background, mean N",DIA+G Session-1 runs (82 admitted),259,mean_difference,0.237219,0.123775
+"admitted minus background, mean Z",DIA+G Session-1 runs (82 admitted),259,mean_difference,0.0409949,0.462308

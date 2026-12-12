@@ -1,0 +1,10 @@
+{
+ "_doc": "Member C, chunk-size experiment (PLAN.md 5.2, MANIFEST.md 3). For every k: chunked re-measurement of all uncertain items, in-dispatcher calibration (in-situ bounds, n_hat, sized configuration) and dispatcher runs of the default design at that configuration. k = 4, 8, 16 matches the isolated measurements in results/chunking.csv.",
+ "ks": [4, 8, 16],
+ "horizon_s": 120,
+ "policies": ["hfb_safe"],
+ "reps": 2,
+ "stream_seed_base": 100,
+ "order_seed": 4042,
+ "region_T_I": [0.75, 1.0, 1.5]
+}

@@ -1,0 +1,147 @@
+\section{Results}\label{sec:results}
+
+The five research questions first use the historical executor and its saved traces. Section~\ref{sec:revised} then reports fifteen runs on the revised executor as a separate cohort.
+
+
+\subsection{RQ1: hard deadlines}\label{sec:rq1}
+
+\begin{table*}[pos=t]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{Historical trace-driven simulations at the wider-margin and tight configurations. Useful-correct is the mean across seeds of correct nonfallback decisions as a percentage of all input decisions. Parentheses give total brake and fast misses over \NSeeds{} seeds of \HorizonS\,s. Overrun stress and the LLM co-runner violate the assumed bounds. Supplementary Table~S10 details the tight results, and Tables~S11--S12 give intervals and tests at wider margins.}\label{tab:sim}
+\textbf{(a)} Live configuration ($T_I=\TI$\,s, $D_B=\DB$\,s)\\[2pt]
+\input{generated/tab_sim_live.tex}\\[8pt]
+\textbf{(b)} Tight configuration ($T_I=\TightTI$\,s, $D_B=\TightDB$\,s)\\[2pt]
+\input{generated/tab_sim_tight.tex}\\[3pt]
+\parbox{\linewidth}{\footnotesize $^\dagger$Not certifiable by Theorem~\ref{thm:isolation} at this configuration.}
+\end{table*}
+
+\paragraph{Simulation} Table~\ref{tab:sim}b and Figure~\ref{fig:tradeoff} show the central result. At the tight configuration, all three cascades missed hard deadlines under i.i.d., bursty and overload inputs: FIFO up to \TightOverloadFifoMiss, AccIDK-EDF up to \TightOverloadAccidkMiss{} and Mean-budget up to \TightOverloadMeanMiss. \DIA{} and Hard-first BG missed none. Under overload, both returned correct nonfallback decisions on \TightOverloadDefUseful\% of inputs, compared with \TightOverloadMeanUseful\% for Mean-budget, \TightOverloadFifoUseful\% for FIFO and \TightOverloadAccidkUseful\% for AccIDK-EDF. Under overload, wrong commits accounted for 7.5\% of inputs for the two hard-first policies and 3.9\% for Mean-budget. On i.i.d.\ and burst inputs, FIFO returned more correct answers than either hard-first design, at the cost of thousands of hard misses. For the EDF cascades, the dispatch order allows repeated blocking (Proposition~\ref{prop:mean}): queued escalations carry earlier deadlines than newer hard jobs and therefore run first. \DIA{}+G had no misses in these three scenarios either, but its bound-based utilisation is \TightUtilG{}, so Theorem~\ref{thm:isolation} cannot certify it at this configuration (Figure~\ref{fig:demand}). The cost of the promise lane thus lies in certifiable timing. This cost stems from the pessimism of the test, which charges each chunk its bound $\qbar=\QbarMs$\,ms, although the median chunk took \ChunkMedMs\,ms (Section~\ref{sec:rq2}). In the live configuration, the margins are wide enough that no policy missed a deadline under nominal inputs (Table~\ref{tab:sim}a).
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics{figs/fig_tradeoff.pdf}
+\caption{Historical tight simulation ($T_I=\TightTI$\,s, $D_B=\TightDB$\,s, Table~\ref{tab:sim}b). Vertical position is the mean seed-level percentage of correct nonfallback decisions among all input decisions. Horizontal position is the total of brake and fast misses across \NSeeds{} seeds of \HorizonS\,s. Zero-miss policies are spread within the zero band for visibility. Positive totals are on a logarithmic scale. The 95\% seed-bootstrap intervals for useful-correct are smaller than the markers. Every evaluated policy misses under overrun stress. $^\dagger$The sufficient test does not certify this policy at this configuration.}\label{fig:tradeoff}
+\end{figure*}
+
+\paragraph{Live} Without injected interference, \DIA{} missed no deadline in any live run. In Session~1 on the first machine, FIFO was the only policy that missed a deadline (\LiveFifoMiss{} miss). In the same session, the brake responses of the inline AccIDK-EDF reached $\LiveRespAccidkBrakeFrac\,D_B$, and those of \DIA{}+G (up to \LiveRespDiaBrake\,s) were longer than those of Hard-first BG, because server jobs with earlier deadlines run before brake jobs (supplementary Table~S4). In Session~2, the worst brake response of \DIA{} was \LiveRespDefBrake\,s ($\LiveBDefRespBFrac\,D_B$), compared with \LiveRespFifoBrake\,s ($\LiveBFifoRespBFrac\,D_B$) for FIFO. \DIA{} did not enter safe mode in these runs and therefore behaved exactly like Hard-first BG.
+
+On the second machine (Session~3, Table~\ref{tab:live3}), neither \DIA{} nor Hard-first BG missed at any level, down to $D_B=\SesThreeDBmin$\,s with jobs every 0.75\,s. The longest brake response was \SesThreeNomMaxBrake\,s. Only \SesThreeNomOver{} of \SesThreeNomSegs{} segments exceeded its bound, and \DIA{} entered safe mode once.
+
+\begin{table*}[pos=t]
+\centering\footnotesize
+\caption{Historical live Session~3 on the second machine. L1 uses $D_B=1.30$\,s and L2--L4 use $D_B=\SesThreeDBmin$\,s. Hard misses combine brake and fast jobs and are summed across runs; useful-correct is the mean count per run. Nominal comparisons use \SesThreeRunsPerLevel{} runs per policy and level. Injection uses \SesThreeInjRuns{} pairs at L4, with 185 brake jobs per run. Policies share the input stream within each pair. Full run counts are in supplementary Tables~S22--S23.}\label{tab:live3}
+\input{generated/tab_live3.tex}%
+\end{table*}
+
+\subsection{RQ2: timing limits}\label{sec:rq2}
+
+\begin{figure*}[pos=t]
+\centering
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_timing_a.pdf}\\[1pt]{\footnotesize (a) Execution bounds}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_timing_b.pdf}\\[1pt]{\footnotesize (b) Certifiable brake deadline}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_timing_c.pdf}\\[1pt]{\footnotesize (c) Chunk-size sweep}
+\end{minipage}
+\caption{Historical execution bounds and chunk-size trade-off. (a)~Isolated maxima, in-dispatcher maxima and bounds; isolated measurements understate the observed dispatcher costs. (b)~Minimum $D_B$ passing the sufficient test on the deadline grid, without or with a promise server. (c)~Analytic grid minima for $k=4/8/16$ versus escalation time relative to $k=16$. All six live chunk-sweep runs used $D_B=1.5$\,s; their zero misses do not validate the smaller grid minima.}\label{fig:timing}
+\end{figure*}
+
+\paragraph{In-situ measurement} The segments ran slower inside the dispatcher than in isolation (Figure~\ref{fig:timing}a). The fast tier, for example, reached \InsituFastMaxMs\,ms, against an isolated maximum of \FastMaxMs\,ms. The isolated bounds use a $1.1\times$ margin and the in-situ bounds a $1.2\times$ margin. Depending on the segment and on whether maxima or inflated bounds are compared, the in-situ values were \RatioLo--\RatioHi{} times the isolated ones (supplementary Table~S25). A test fed with isolated measurements would therefore certify timing on bounds that the running system violates. With the in-situ bounds, the preliminary configuration under which the first machine was calibrated \PrelimTOneOk{} the test of Theorem~\ref{thm:isolation}, whereas the live configuration was chosen by grid search to pass it, also with the promise lane. The second machine, which ran a newer runtime, had bounds \SesThreeBoundRatioLo--\SesThreeBoundRatioHi{} times those of the first. Bounds therefore have to be measured for each machine and software stack, because the chip model alone does not determine them.
+
+\paragraph{Certifiable region} Without the server, $D_B=\RegionNoServerDB$\,s is certifiable for every $T_I\ge\TightTI$\,s on the first machine, and \SesThreeDBmin\,s on the second (Figure~\ref{fig:timing}b). The promise lane at $U_s=0.5$ needs \RegionServerDB\,s at $T_I=\TI$\,s (\RegionServerDBTwo\,s at 2\,s; \RegionServerDBTwoMtwo\,s with $m=2$). At $T_I\le1$\,s, reserving the bandwidth required for a promise takes total utilisation above one on this grid.
+
+\paragraph{Chunk size} In the historical sweep, the chunk bound grows with $k$ ($\qbar=\KSwFourQbar$, \KSwEightQbar{} and \KSwSixteenQbar\,s for $k=4$, 8 and 16), and so does the certifiable deadline (\KSwFourDBmin, \KSwEightDBmin{} and \KSwSixteenDBmin\,s; Figure~\ref{fig:timing}c). Our chunks cap the output tokens of each call and re-submit the prompt with the generated prefix, so they are not chunked prefill~\cite{agrawal2024sarathi}. Re-submitting the prefix lengthens escalations. Compared with $k=16$, $k=8$ shortens the certifiable deadline from \KSwSixteenDBmin{} to \KSwEightDBmin\,s while escalations take \KSwEightEscPct\% longer, and $k=4$ reaches \KSwFourDBmin\,s with escalations \KSwFourEscPct\% longer. The \KSwRuns{} live runs all used $D_B=1.5$\,s and had \KSwMisses{} misses. They do not validate operation at the three grid minima.
+
+\paragraph{Towards robot-scale deadlines} Scaling all execution bounds, periods and relative deadlines by the same factor preserves the test. One sufficient scaling to brake deadlines of 0.5, 0.2 and 0.1\,s gives chunk bounds of \RobotCQbar, \RobotBQbar{} and \RobotAQbar\,ms and fast-tier bounds of \RobotCCF, \RobotBCF{} and \RobotACF\,ms. These bounds are \RobotRatioLo--\RobotRatioHi$\times$ below ours and point to smaller models, embedded runtimes or kernel-level GPU preemption~\cite{han2022reef,capodieci2018gpu}.
+
+\subsection{RQ3: robustness to overruns}\label{sec:rq3}
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics{figs/fig_overrun_a.pdf}\\[1pt]{\footnotesize (a) Brake responses in one live run per design (pair~2)}\\[6pt]
+\includegraphics{figs/fig_overrun_b.pdf}\\[1pt]{\footnotesize (b) What the accelerator ran when the co-runner started (same runs)}
+\caption{Historical live runs with a rogue LLM client. (a)~Live run on the second machine at $D_B=\SesThreeDBmin$\,s with a rogue 14B client (pair~2): brake response times of Hard-first BG (no safe mode) and \DIA{}; crosses mark misses, the bars at the bottom show \DIA{} in safe mode, and the dotted frame marks the window of~(b). (b)~Segments on the accelerator around the onset of the co-runner: hatched segments exceeded their measured bound, and crosses mark missed brake deadlines. Hard-first BG keeps serving chunks between hard jobs and misses again; \DIA{} stops escalating at the first overrun. }\label{fig:overrun}
+\end{figure*}
+
+\paragraph{Historical injection, at a tight deadline} With a rogue 14B client at $D_B=\SesThreeDBmin$\,s, the margin no longer absorbed the overruns (Figure~\ref{fig:overrun}a). Without safe mode, Hard-first BG missed \SesThreeInjHfbMissList{} brake deadlines in its three runs (\SesThreeInjHfbMiss{} in total), all released within the co-runner window. Figure~\ref{fig:overrun}b shows the dispatch decisions in one pair. Once the co-runner starts, segments of both designs exceed their bounds. Hard-first BG nevertheless keeps serving chunks between its hard jobs, whereas \DIA{} stops escalating at the first overrun. Across the three runs, \DIA{} missed \SesThreeInjDefMissList{} deadlines (\SesThreeInjDefMiss{} in total), fewer in every pair (Figure~\ref{fig:live}a), and its brake $p_{99}$ stayed at \SesThreeInjDefPOneBrakeLo--\SesThreeInjDefPOneBrakeHi\,s, against \SesThreeInjHfbPOneBrakeLo--\SesThreeInjHfbPOneBrakeHi\,s. Hard-first BG recorded \SesThreeInjHfbOverChunk{} chunk overruns and \DIA{} recorded \SesThreeInjDefOverChunk{}. The share of brake jobs completing after their deadlines was lower for \DIA{} in these historical runs (Figure~\ref{fig:live}b). In the nominal runs, the brake responses of both designs stayed well below the deadline. The remaining misses reflect the reaction time of a reactive mechanism: they occurred at the first overrun and at a second overrun after the hold had expired while the co-runner was still active.
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_live_pairs.pdf}\\[1pt]{\footnotesize (a) Brake misses in every paired run}\\[6pt]
+\includegraphics[width=\linewidth]{figs/fig_live_tail.pdf}\\[1pt]{\footnotesize (b) Brake responses relative to the deadline}
+\caption{Historical brake misses and brake response times in Session~3 on the second machine at $D_B=\SesThreeDBmin$\,s. (a)~Brake misses in the three paired runs with the rogue 14B client (same input stream per pair). (b)~Fraction of brake jobs whose response exceeded a given fraction of their deadline, pooled over the brake jobs of each design: dashed, the nominal levels L1--L4 (\SesThreeRunsPerLevel{} runs per design and level); solid, the runs with the co-runner. Dots: the share of brake jobs that missed. }\label{fig:live}
+\end{figure}
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_severity.pdf}
+\caption{Historical i.i.d.\ trace-driven severity sweep at the wider-margin configuration ($T_I=\TI$\,s, $D_B=\DB$\,s). Slowdowns start at 100\,s and repeat every 150\,s for 30\,s. Each point is the mean count of brake and fast misses per run over five seeds of \HorizonS\,s. The vertical axis uses a symmetric logarithmic scale.}\label{fig:severity}
+\end{figure}
+
+These are three paired repetitions. Pooled descriptive rates are 39/555 (7.03\%) and 4/555 (0.72\%); the paired miss differences are 8, 14 and 13. Useful-correct commits totalled 278 and 251 (a 9.7\% reduction). There is no Fast-only control with the same co-runner at L4 in that historical cohort, so this comparison does not establish that hard-only execution remains feasible under that interference. Randomised order reduces order bias but does not prove balanced desktop load; per-run telemetry and co-runner call counts are retained in the artifact.
+
+\paragraph{In simulation} Under overrun stress in the live configuration, neither \DIA{} nor \DIA{}+G missed a deadline, whereas Hard-first BG missed \MissStressHfb, \DIA{}+G without safe mode \MissStressNosafe, Mean-budget \MissStressMean, AccIDK-EDF \MissStressAccidk{} and FIFO \MissStressFifo{} (Table~\ref{tab:sim}a). Figure~\ref{fig:severity} shows how misses change with slowdown in that simulated configuration. At $\times4$, for instance, \DIA{} averaged \StressFourDef{} misses per run, against \StressFourHfb{} for Hard-first BG and \StressFourMean--\StressFourFifo{} for the cascades. Under a simulated LLM co-runner, FIFO, AccIDK-EDF and Mean-budget missed \MissInjectFifo, \MissInjectAccidk{} and \MissInjectMean{} deadlines, respectively, whereas both hard-first policies missed none. Suspension reduced useful-correct decisions from 86.9\% to 76.9\% in that co-runner scenario.
+
+\paragraph{Hard-only reference} Under $\times$\StressF{} stress at the tight configuration, misses remained when escalation was disabled: Fast-only incurred \TightStressFastMiss{} hard misses, compared with \TightStressDefMiss{} for \DIA{} and \TightStressHfbMiss{} for Hard-first BG. A counterfactual simulation sampled segment durations from a disturbed preliminary live run. In that replay, Fast-only and \DIA{} each incurred \ContamDef{} hard misses per run, compared with \ContamHfb{} for Hard-first BG and \ContamAccidk{} for AccIDK-EDF (supplementary Table~S13).
+
+At the revised interference setting, the three triplets gave one tie, one reduction of four brake misses and one increase of one for \DIA{} versus Hard-first BG (Section~\ref{sec:revised}). The period, deadline and realised interference differ between cohorts.
+
+\paragraph{With large margins} In Session~2 ($D_B=\DB$\,s), the same rogue client caused no miss with or without safe mode (\DIA{} \InjBDefMiss, Hard-first BG \InjBHfbMiss{}, in three runs each), although it did affect the hard tier: fast-tier segments exceeded their bound \InjBDefOverFast{} times under \DIA{} and \InjBHfbOverFast{} times under Hard-first BG, and one brake segment exceeded its bound. \DIA{} entered safe mode \InjBDefSafe{} times, detected the client \InjBDefDetect\,s after its onset on average and was in safe mode \InjBDefDuty\% of the time, which cost \InjCostPct\% of useful decisions. A shorter hold recovers much of this loss: under simulated stress, $T_{\mathrm{safe}}=5$\,s still had \TSFiveStressMiss{} misses and raised the useful-correct decisions from \TSTwentyStressUseful\% (20\,s) to \TSFiveStressUseful\% (supplementary Table~S3).
+
+\subsection{RQ4: cost of isolation and value of promises}\label{sec:rq4}
+
+\paragraph{Service} In the live configuration, \DIA{} delivered \UsefulIidDef\% useful-correct decisions under i.i.d.\ inputs, the same as the unisolated cascades and nearly twice as many as Fast-only (\UsefulIidFast\%). It was also within about one point of the best policy in seven of the eleven scenarios. Mean-budget, which limits how often escalation happens, lost service (\UsefulIidMean\%, \UsefulBurstMean\% and \UsefulOverloadMean\% under i.i.d., burst and overload inputs) and still missed deadlines under stress. Under scarce slack, \DIA{} ranks a soft tenant above escalation, and the tenant missed \TenantRateDef\% of its deadlines. FIFO and AccIDK-EDF deliver more useful decisions there (\UsefulTenantFifo\% vs.\ \UsefulTenantDef\%), but only because they ignore the tenant, which then misses \TenantRateFifo\% and \TenantRateAccidk\% of its deadlines, respectively.
+
+\paragraph{Wrong commits} Escalation turns fallbacks into answers, and some of these answers are wrong. Under i.i.d.\ inputs, \WrongIidDef\% of \DIA{}'s decisions are wrong commits, against \WrongIidFast\% for Fast-only, and \WrongLIidDef\% of the committed large-model answers are wrong. At $w=10$, with a correct answer scored $+1$, a wrong commit $-10$ and a fallback zero, Fast-only has higher utility in this comparison (supplementary Table~S8). Abstention by the large model could not help here, because the 14B model's own confidence did not separate its right from its wrong answers.
+
+\paragraph{Promises} Only the promise lane offers a marginal population guarantee at trigger time under the stated assumptions; the historical live traces do not establish it for the revised executor. In the historical evaluation, its Clopper--Pearson bound was $\underline p=\TTwoLowerPct\%$ (\TTwoX{} of \TTwoN{} calibration inputs finished within $\hat n$ chunks with a correct answer). Under i.i.d., burst and overload inputs, promised escalations were kept and correct \TTwoUseOverloadPct--\TTwoUseIidPct\% of the time. Outside the assumptions of Theorem~\ref{thm:service}, the rates were lower: \TTwoUseHardburstPct\% under hard bursts, which violate (E2), and \TTwoUseStressPct\% under overrun stress, which violates (E1). In a sensitivity check over \CovSplits{} overlapping random calibration splits, $\underline p$ was below the corresponding test-pool frequency in \CovPct\% of splits. Across nine simulated scenarios without overruns, the finish bound of Lemma~\ref{lem:finish} held for all \FBNoOverrunWithin{} promises whose escalation fitted its allowance.
+
+\paragraph{Drift monitor} Under a real prompt change, the CUSUM raised an alarm in all \AlarmPromptdriftN{} runs, \AlarmPromptdriftMin--\AlarmPromptdriftMax\,s after the switch. Before the alarm, \DIA{}+G kept only \WinKept{} of \WinAdm{} promises, and after it, the lane made no further promises. Under the synthetic drift, the CUSUM raised an alarm in all \MonAlarmsDriftNew{} runs, \AlarmDriftMin--\AlarmDriftMax\,s after the shift, and it raised no false alarm in any other scenario.
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_promise.pdf}
+\caption{Historical scarce-slack simulation at the wider-margin configuration ($T_I=\TI$\,s, $D_B=\DB$\,s). Points show mean seed-level percentages of correct nonfallback decisions among all inputs and missed tenant jobs among all tenant jobs. Open markers use five seeds per admissible $(Q,P)$; filled markers use ten seeds of \HorizonS\,s with 95\% intervals. \DIA{}+GR is shown for service comparison and falls outside the budget hypothesis of Lemma~\ref{lem:finish}.}\label{fig:promise}
+\end{figure}
+
+\begin{table}[pos=t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Mean charged consumer wait per escalation (s) in historical simulation at the wider-margin configuration ($T_I=\TI$\,s, $D_B=\DB$\,s), using \NSeeds{} seeds of \HorizonS\,s per scenario. A kept promise contributes zero charged wait under this accounting model.}\label{tab:wait}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & \multicolumn{2}{c}{\DIA{}+G, consumer} & \DIA{}\\\cmidrule(lr){2-3}
+Inputs & trusts promises & ignores them & no promises\\\midrule
+i.i.d. & \CWIidG & \CWIidGNever & \CWIidDef\\
+Burst & \CWBurstG & \CWBurstGNever & \CWBurstDef\\
+Overload & \CWOverloadG & \CWOverloadGNever & \CWOverloadDef\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What a promise is worth} To value promises, we model a consumer that stays conservative, for example by slowing down, while an escalation is pending. We charge the consumer no wait for a kept promise, the full wait until $d_j-\mu$ for a broken promise, and the wait until the outcome for an escalation without a promise. Table~\ref{tab:wait} lists the resulting waits. Under i.i.d.\ inputs, \DIA{}+G promised \PromIidPct\% of escalations and broke \BrokenIidPct\% of its promises. Its charged wait of \CWIidG\,s per escalation is only \CWRedIidG\% below that of a consumer on \DIA{}, which receives no promises and always waits for the outcome (\CWIidDef\,s). Under burst and overload inputs, the consumer even waits longer with the promise lane than on \DIA{}. A consumer that ignores the promises of \DIA{}+G waits much longer (\CWIidGNever\,s under i.i.d.\ inputs), because promised escalations progress at the server's pace. A reservation-free forecast on \DIA{}, computed with the background feasibility arithmetic at trigger time, was kept \FCKeptOverloadPct--\FCKeptIidPct\% of the time, because the background lane finishes almost all escalations in this configuration. The metric penalises broken promises as intended: under prompt drift without the monitor, the charged wait of \DIA{}+G rises to \CWPromptdriftNodrift\,s, against \CWPromptdriftG\,s with it.
+
+The price of the lane is high. It doubles the certifiable deadline at $T_I=\TI$\,s (Section~\ref{sec:rq2}), and under scarce slack its best admissible configuration raised useful service only from \QPBDefUseful\% to \QPBGUseful\%, while the tenant's misses rose from \QPBDefTMiss\% to \QPBGTMiss\% ($\times$\QPBTenantRatio; Figure~\ref{fig:promise}).
+
+\subsection{RQ5: simulator fidelity}\label{sec:rq5}
+
+Replay reproduced the mean useful-correct count to within about \FidUsefulErrMax\% per policy over the 35 historical nominal campaign runs summarised in supplementary Table~S6. Table~S17 covers \FidTailRuns{} campaign runs in Sessions~1--2. For the policies included in the timing-error summary (\DIA{}, \DIA{}+G, Hard-first BG and Mean-budget), we take the absolute difference between replay and live $p_{95}$ separately for each run and each task (brake and fast). The mean error was \FidTailIsoMeanDiff\,s and the maximum was \FidTailIsoMaxDiff\,s.
+
+For AccIDK-EDF, the mean of the per-run brake $p_{95}$ values was \FidTailAccidkBrakeLive\,s live and \FidTailAccidkBrakeSim\,s in calibration-based replay. Sampling each evaluated run's observed duration distribution raised the simulated mean brake $p_{95}$ to \FidTailAccidkBrakeOwn\,s. This diagnostic is consistent with timing inputs contributing to the error. It uses evaluation-run measurements, while temporal dependence, release and dispatch effects, or other model omissions could contribute to the remaining gap (supplementary Section~S11). Sessions~1--2 contain just one live hard miss in the nominal campaign, leaving miss prediction inadequately assessed.
+
+In Sessions~1--2, \ExcAllX{} of \ExcAllN{} nominal segments exceeded their measured bounds. At \ExcAllRate{} segments/s, this corresponds to approximately 800\,s of observed execution per exceedance in these runs. In Session~3, \SesThreeNomOver{} of \SesThreeNomSegs{} nominal segments exceeded its bound.
+
+\subsection{What changes with the revised executor?}\label{sec:revised}
+
+All six chunk-comparison runs met the brake and fast deadlines at $D_B=1.5$\,s. One $k=4$ run crossed a segment bound and entered safe mode once, with seven fallbacks. Both $k=8$ and $k=16$ gave 124 correct and 16 wrong answers over the same two streams, with no overrun. The corresponding revised per-call bounds were 0.979\,s for $k=8$ and 0.930\,s for $k=16$ (supplementary Table~S26). The token cap alone therefore gives neither the ordering of measured bounds across calibrations nor a preference between those caps at the tested deadline.
+
+\begin{table}[pos=t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Revised-executor interference triplets, with $D_B=1.35$\,s, $D_F=3$\,s and $D=6$\,s. Brake misses are listed in repetition order (89 brake jobs per run). Decision columns are totals over 416 inputs per policy. All fast misses were zero.}\label{tab:revised-controls}
+\input{generated/tab_revised_controls.tex}
+\end{table}
+
+The revised interference protocol set both brake period and deadline to 1.35\,s, giving 89 brake jobs per run. The historical pairs used 0.65\,s and 185 brake jobs per run. Table~\ref{tab:revised-controls} compares the three revised policies within each repetition. Relative to Fast-only, \DIA{} returned \RevisedExtraCorrect{} more correct answers and \RevisedExtraWrong{} more wrong ones, with \RevisedFewerFallback{} fewer fallbacks. Relative to Hard-first BG, suspension cost 24 correct answers. BG minus \DIA{} brake misses were $0,4,-1$ across repetitions. The pooled difference of three misses changes sign if the middle triplet is omitted. The same scheduled window produced different co-runner request counts, and the cohort has no matched nominal runs for all three policies (supplementary Table~S28).
+
+All 1,668 decisions across the fifteen evaluations met the 6-s decision deadline, including fallbacks. This commit outcome has a separate deadline from the brake outcomes in Table~\ref{tab:revised-controls}. A promise additionally requires time for the reserved chunks. On the revised $k=8$ calibration, the archived checker reported 19,497 hard-test passes among 24,840 candidates on the 6/7/8-s grid. The grid charges $C_F=0.547$\,s from release to trigger. With this sizing choice, even the largest available budget ($8-0.05-0.547=7.403$\,s) falls short of the smallest idle service bound (7.86\,s). Every candidate therefore failed the configured sizing gate. Live service under a revised-executor promise remains unevaluated.

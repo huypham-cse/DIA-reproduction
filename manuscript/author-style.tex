@@ -1,0 +1,20 @@
+% Keep given and family names equally legible.
+\ExplSyntaxOn
+\NewCommandCopy{\diaCASauthors}{\stmauthors}
+\NewDocumentCommand \diaBlackAuthorText { o m +m } {{\color{black}#3}}
+\RenewDocumentCommand \stmauthors { }
+  {
+    \group_begin:
+    \cs_set_eq:NN \textcolor \diaBlackAuthorText
+    \diaCASauthors
+    \group_end:
+  }
+% CAS normally abbreviates the name next to the corresponding email.
+\RenewDocumentCommand \emailauthor { m m }
+  {
+    \int_gincr:N \g_ead_int
+    \seq_gput_right:Nn \g_stm_ead_seq
+      { {\ttfamily \tl_to_str:n {#1}} \space (#2) }
+  }
+\RenewDocumentCommand \printorcid { } { }
+\ExplSyntaxOff

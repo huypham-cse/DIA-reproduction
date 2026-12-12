@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Burst} & \multicolumn{2}{c}{Prompt drift} & \multicolumn{2}{c}{Scarce slack} & \multicolumn{2}{c}{Overload} & \multicolumn{2}{c}{Overrun stress}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Variant & Useful & Miss & Useful & Miss & Useful & Miss & Useful & Miss & Useful & Miss\\\midrule
+\DIA{} (default) & 86.8 & 0 & 89.0 & 0 & 74.7 & 0 & 81.3 & 0 & 73.5 & 0\\
+Hard-first BG & 86.8 & 0 & 89.0 & 0 & 74.7 & 0 & 81.3 & 0 & 83.5 & 16\\
+\DIA{}+G & 85.4 & 0 & 88.0 & 0 & 74.2 & 0 & 80.0 & 0 & 71.5 & 0\\
+\DIA{}+GR & 85.6 & 0 & 88.0 & 0 & 76.4 & 0 & 80.2 & 0 & 72.0 & 0\\
+\DIA{}+G w/o admission & 32.2 & 0 & 73.3 & 0 & 56.3 & 0 & 0.1 & 0 & 54.2 & 0\\
+\DIA{}+G w/o BG lane & 44.1 & 0 & 69.3 & 0 & 62.0 & 0 & 17.6 & 0 & 57.8 & 0\\
+\DIA{}+G w/o monitor & 85.4 & 0 & 69.3 & 0 & 74.2 & 0 & 80.0 & 0 & 71.5 & 0\\
+\DIA{}+G w/o chunking & 36.8 & 0 & 85.1 & 0 & 56.6 & 0 & 10.0 & 0 & 54.3 & 3\\
+\DIA{}+G w/o safe mode & 85.4 & 0 & 88.0 & 0 & 74.2 & 0 & 80.0 & 0 & 82.3 & 21\\
+\bottomrule\end{tabular}

@@ -1,0 +1,72 @@
+\section{\DIA{}: Deadline-Isolated Assurance}\label{sec:design}
+
+Figure~\ref{fig:arch} shows the three mechanisms of \DIA{}: in-situ calibration, hard-first chunked escalation and the overrun safe mode. An optional fourth mechanism, the promise lane, serves consumers that need a guarantee at trigger time. Algorithm~\ref{alg:dispatcher} gives the dispatcher loop that implements all of them.
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics{figs/fig_arch.pdf}
+\caption{Overview of \DIA{}. \textbf{1}~Each segment is measured inside the running dispatcher; the bounds (observed maximum $\times$\InsituMargin) feed the demand test of Theorem~\ref{thm:isolation}, which certifies the job period $T_I$ and the brake deadline $D_B$. \textbf{2}~At run time the brake task and the fast model are hard jobs under EDF. Uncertain inputs are escalated as chunks of at most $k$ tokens that run only when no hard job is ready, so background escalation adds at most one chunk of blocking. \textbf{3}~A segment that overruns its bound triggers safe mode, which flushes queued escalations and rejects new ones for $T_{\mathrm{safe}}$. The optional promise lane (Section~\ref{sec:promise}) is not shown. }\label{fig:arch}
+\end{figure*}
+
+\subsection{Measuring segment bounds in the dispatcher}\label{sec:calib}
+
+\DIA{} obtains $C_B$, $C_F$ and $\qbar$ by running the dispatcher itself, with the same interleaving of models and the same client stack, and taking the maximum observed duration of each segment kind times a margin of \InsituMargin. These \emph{measured} bounds feed the demand test of Theorem~\ref{thm:isolation}, which returns the certifiable job periods and brake deadlines. This margin is a sizing choice. In the historical calibration, isolated measurements missed costs observed with model transitions and the dispatcher client (Section~\ref{sec:rq2}). Each live run also counts the segments that exceed their bounds.
+
+\subsection{Hard-first chunked escalation}\label{sec:arch}
+
+\paragraph{Hard path} The dispatcher selects ready brake and fast-tier jobs by EDF at accelerator segment boundaries. A host timer implements the commit rule~\eqref{eq:commit}. Assumption~\ref{ass:platform}(A4) covers its overhead.
+
+\paragraph{Chunked escalation} An LLM call becomes chunkable by re-submitting the prompt plus the text generated so far with a cap of $k$ new tokens. Continuation resubmits the entire prefix and can reuse the runtime cache. The measured costs include resubmission. In the historical comparison, chunked and one-shot generation agreed on the label for all \EscN{} uncertain utterances in the full dataset. Under Assumption~\ref{ass:platform}, at most one already running background chunk contributes up to $\qbar$ of blocking when mandatory work becomes ready.
+
+\paragraph{Choosing an escalation} The dispatcher prefers a started escalation whose remaining allowance, multiplied by the median chunk duration, fits before $d_j-\mu$. Otherwise it considers unstarted escalations with the same estimate. Within the eligible set it selects the latest decision deadline. This estimate ranks optional work. The hard-path analysis depends on the dispatch priority and the elapsed-time bound. Chunks enter the analysis only as non-preemptive sections of length at most $\qbar$ with infinite deadline (Corollary~\ref{cor:default}). We call this design without safe mode \emph{Hard-first BG} and use it as our strongest baseline.
+
+\subsection{Overrun safe mode}\label{sec:safe}
+
+The dispatcher times each segment. If a hard segment exceeds its $C_i$ or a chunk exceeds $\qbar$, Assumption~\ref{ass:platform} is violated. \DIA{} then flushes all queued escalations and rejects new ones for $T_{\mathrm{safe}}$ seconds, and each further overrun extends this hold. No further escalation chunks are dispatched during the hold. In the simulated tenant scenario the tenant remains eligible at its existing priority. Expiry permits escalation to resume while a disturbance may still be present. Safe mode resembles a mixed-criticality mode change~\cite{vestal2007,baruah2012edfvd}, because it removes demand and blocking that the hard tasks do not need. However, it is triggered by a violated \emph{measured} bound. Typical causes are a client that bypasses the dispatcher (violating A4), a model reload and memory pressure. Because safe mode is reactive, it cannot protect the job delayed by the first overrunning segment.
+
+\subsection{Optional promise lane (\DIA{}+G)}\label{sec:promise}
+
+A consumer can use an admission decision at trigger time to decide whether to wait. Under the timing assumptions, an admitted escalation that fits its chunk allowance completes by the cutoff. The timely-correct probability in Theorem~\ref{thm:service} applies across nominal admitted inputs. The lane uses a sporadic EDF server $\tau_S=(Q,P,P)$~\cite{ghazalie1995aperiodic}, the hard-reservation counterpart of a constant bandwidth server (CBS)~\cite{abeni1998cbs}. Let $d_s$ be the deadline of the previous server job and $t_e$ the time at which the server's FIFO queue became non-empty. The server works as follows:
+\begin{enumerate}\renewcommand{\labelenumi}{(S\arabic{enumi})}
+\item while the queue is non-empty, a server job is released at $\max(d_s,t_e)$, even if a segment is running, with budget $Q$ and deadline $\max(d_s,t_e)+P$;
+\item a chunk may start only if the remaining budget $c_s$ is at least $\qbar$, and the chunk is charged to this budget;
+\item the job ends when $c_s<\qbar$ or the queue empties, and the residual budget is discarded;
+\item consequently, consecutive releases are at least $P$ apart.
+\end{enumerate}
+Server jobs compete with hard jobs under EDF. In the prototype, the commit timer applies Eq.~\eqref{eq:commit} independently of the call in flight. At dispatch, the revised server rule derives the logical release timestamp from $\max(d_s,t_e)$ and sets the deadline from that timestamp. A call still in flight delays dispatch until its return. In the tenant scenario, the dispatcher considers the bounded tenant segment ahead of background escalation when neither EDF class is ready.
+
+\paragraph{Allowance and admission} Let $\mathcal A$ and $\mathcal B$ be disjoint calibration sets of uncertain inputs, with chunk counts $N$ and large-model correctness $Z$ measured under chunked generation. The allowance $\hat n$ is the $r$-th order statistic of $\{N_i\}_{i\in\mathcal A}$, with $r$ the smallest rank such that $\Pr[\mathrm{Bin}(|\mathcal A|,\beta)\le r-1]\ge1-\delta/2$, a distribution-free tolerance bound~\cite{vovk2005algorithmic}. When $E_j$ is triggered at $t$ with $W$ allowance chunks queued ahead of it, \DIA{}+G admits it if and only if
+\begin{equation}\label{eq:admit}
+F(t;\text{server state},W+\hat n)\le d_j-\mu,
+\end{equation}
+with the finish bound $F$ of Lemma~\ref{lem:finish}. Admission at fast-tier completion issues a \emph{promise}. A promise is kept when the large-model answer is available at the cutoff, and kept and correct when its label also matches the reference. An unfinished promise can end by allowance exhaustion, expiry at $d_j-\mu$, or a safe-mode flush. Other escalations outside safe mode may enter the background lane.
+
+\paragraph{Drift monitor} Each promised escalation that finishes or exhausts its allowance yields $X_j=\mathbb 1[N_j>\hat n]$, which feeds a Bernoulli cumulative-sum (CUSUM) detector~\cite{page1954cusum} with $p_0=1-\beta$, $p_1=3p_0$ and threshold $h$. Cutoff and safe-mode cancellations do not supply a length observation. The detector monitors allowance exhaustion and can miss a shift affecting correctness alone. After an alarm, otherwise eligible escalations go to the background lane.
+
+\begin{algorithm}[t]
+\caption{\DIA{} dispatcher, run at every segment boundary. Lines marked \textbf{G} exist only with the promise lane.}\label{alg:dispatcher}
+\small
+\begin{algorithmic}[1]
+\Loop
+  \State drop every queued escalation $E_j$ with $t\ge d_j-\mu$ \Comment{its job commits by~\eqref{eq:commit}}
+  \State \textbf{G:} process server releases at their logical timestamps and end jobs by (S1)--(S4)
+  \State select the earliest-deadline ready hard job or eligible server chunk (\textbf{G})
+  \State if neither is ready, select a tenant segment if eligible, then a background chunk
+  \If{no segment is eligible}
+    \State wait for work or a release and continue
+  \EndIf
+  \State execute the selected segment
+  \If{the segment exceeded its bound $C_i$ or $\qbar$}
+    \State enter or extend safe mode: drop all queued escalations and reject new ones for $T_{\mathrm{safe}}$
+  \EndIf
+  \If{the segment was the fast tier of $J_j$, $\kappa_j<\theta$, and safe mode is off}
+    \If{\textbf{G:} no drift alarm and $F(t;\text{server state},W+\hat n)\le d_j-\mu$} \Comment{admission test~\eqref{eq:admit}}
+      \State promise $E_j$ and append it to the server queue with allowance $\hat n$
+    \Else
+      \State add $E_j$ to the background lane \Comment{always without the promise lane}
+    \EndIf
+  \EndIf
+  \State \textbf{G:} when a promised escalation completes or exhausts $\hat n$, update the CUSUM; after an alarm, stop promising
+\EndLoop
+\end{algorithmic}
+\end{algorithm}

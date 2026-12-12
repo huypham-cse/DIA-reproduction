@@ -1,0 +1,3 @@
+setting,n,med,p99,max
+fast alone,200,0.157382,0.177144,0.202975
+fast with concurrent 14B,200,0.294558,0.382747,0.417528

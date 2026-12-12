@@ -1,0 +1,8 @@
+\begin{tikzpicture}\begin{axis}[width=0.49\textwidth, height=5cm, xlabel={$U_s=Q/P$}, ylabel={Useful-correct (\%), scarce slack},
+legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east}, ymajorgrids]
+\addplot[color=blue!40, mark=o, thick] coordinates {(0.100,74.77) (0.150,74.77) (0.200,74.77) (0.250,74.77) (0.300,74.77) (0.350,74.77) (0.400,74.77) (0.500,73.85)};
+\addplot[color=blue!70, mark=square*, thick] coordinates {(0.100,74.77) (0.150,74.77) (0.200,74.77) (0.250,74.77) (0.300,74.77) (0.350,74.77) (0.400,74.77) (0.500,77.89)};
+\addplot[color=blue!100!black, mark=*, thick] coordinates {(0.100,74.77) (0.150,74.77) (0.200,74.77) (0.250,74.77) (0.300,74.77) (0.350,74.77) (0.400,74.77) (0.500,74.77)};
+\addplot[green!50!black, dashed, thick, domain=0.08:0.52] {74.68};
+\legend{$m{=}1$, $m{=}2$, $m{=}3$, Hard-first BG}
+\end{axis}\end{tikzpicture}

@@ -1,0 +1,5 @@
+- One in-flight decoding chunk bounds blocking from background generation
+- The conditional hard-deadline test is independent of answer length
+- Tight overload simulation: 34.6% correct and zero hard misses with DIA
+- Both hard-first designs met every deadline in 40 nominal runs on machine two
+- On machine one, the fast tier reached 410 ms in the dispatcher vs 203 ms alone

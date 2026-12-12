@@ -1,0 +1,74 @@
+{
+  "archive_sha256": "1676b9471327693049dc4a3ca639803c60edf34cd32b4ec3c92c72bc4b2aec6a",
+  "status": "partial",
+  "evaluation_runs": 0,
+  "calibration_runs": [
+    {
+      "k": 4,
+      "policy": "dia",
+      "brake_jobs": 80,
+      "fast_jobs": 104,
+      "brake_misses": 0,
+      "fast_misses": 0,
+      "overruns": 0
+    },
+    {
+      "k": 4,
+      "policy": "edf",
+      "brake_jobs": 80,
+      "fast_jobs": 104,
+      "brake_misses": 0,
+      "fast_misses": 1,
+      "overruns": 0
+    },
+    {
+      "k": 4,
+      "policy": "fifo",
+      "brake_jobs": 80,
+      "fast_jobs": 104,
+      "brake_misses": 4,
+      "fast_misses": 6,
+      "overruns": 0
+    },
+    {
+      "k": 8,
+      "policy": "dia",
+      "brake_jobs": 80,
+      "fast_jobs": 104,
+      "brake_misses": 0,
+      "fast_misses": 0,
+      "overruns": 3
+    },
+    {
+      "k": 8,
+      "policy": "edf",
+      "brake_jobs": 80,
+      "fast_jobs": 104,
+      "brake_misses": 11,
+      "fast_misses": 20,
+      "overruns": 1
+    },
+    {
+      "k": 8,
+      "policy": "fifo",
+      "brake_jobs": 80,
+      "fast_jobs": 104,
+      "brake_misses": 39,
+      "fast_misses": 42,
+      "overruns": 0
+    }
+  ],
+  "sizing_recount": {
+    "candidates": 24840,
+    "hard_pass": 19497,
+    "admission_pass": 0,
+    "joint_pass": 0,
+    "min_idle_service_bound": 7.86,
+    "max_available": 7.4030000000000005,
+    "C_brake": 0.348,
+    "C_fast": 0.547,
+    "qbar": 0.979,
+    "nhat": 4
+  },
+  "diagnostic_minimum_decision_deadline_s": 8.457
+}

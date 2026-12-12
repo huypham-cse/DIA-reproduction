@@ -1,0 +1,11 @@
+\begin{tikzpicture}\begin{axis}[ybar, bar width=3.6pt, width=\textwidth, height=5.2cm, ymin=0, ylabel={Useful-correct (\%)},
+symbolic x coords={iid,burst,tenant,overload,stress}, xticklabels={i.i.d.,Burst,Scarce slack,Overload,Overrun stress}, xtick=data, xticklabel style={font=\scriptsize},
+legend style={at={(0.5,1.03)},anchor=south,legend columns=6,font=\scriptsize}, ymajorgrids, enlarge x limits=0.1, error bars/y dir=both, error bars/y explicit]
+\addplot[fill=orange!70,draw=black!70] coordinates {(iid,89.45) +- (0,0.70) (burst,87.06) +- (0,0.68) (tenant,88.96) +- (0,0.63) (overload,82.32) +- (0,0.90) (stress,83.28) +- (0,0.70)};
+\addplot[fill=red!55,draw=black!70] coordinates {(iid,81.94) +- (0,0.73) (burst,65.24) +- (0,1.00) (tenant,81.75) +- (0,0.77) (overload,40.70) +- (0,0.56) (stress,77.26) +- (0,0.86)};
+\addplot[fill=black!25,draw=black!70] coordinates {(iid,48.35) +- (0,1.26) (burst,27.71) +- (0,0.79) (tenant,48.50) +- (0,1.42) (overload,0.00) +- (0,0.00) (stress,49.05) +- (0,1.28)};
+\addplot[fill=green!55!black,draw=black!70] coordinates {(iid,89.45) +- (0,0.70) (burst,86.84) +- (0,0.67) (tenant,74.68) +- (0,1.21) (overload,81.33) +- (0,0.97) (stress,83.54) +- (0,0.80)};
+\addplot[fill=blue!65,draw=black!70] coordinates {(iid,88.35) +- (0,0.61) (burst,85.45) +- (0,0.76) (tenant,74.22) +- (0,1.11) (overload,80.04) +- (0,1.15) (stress,71.50) +- (0,1.43)};
+\addplot[fill=cyan!60,draw=black!70] coordinates {(iid,88.49) +- (0,0.59) (burst,85.61) +- (0,0.76) (tenant,76.37) +- (0,0.97) (overload,80.15) +- (0,0.97) (stress,71.97) +- (0,1.64)};
+\legend{AccIDK-EDF,Mean-budget,Fast-only,Hard-first BG,DIA+G,DIA+GR}
+\end{axis}\end{tikzpicture}

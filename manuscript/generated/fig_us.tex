@@ -1,0 +1,9 @@
+\begin{tikzpicture}\begin{axis}[width=0.6\textwidth, height=5.2cm, ymin=40, ymax=100, xlabel={Server bandwidth $U_s=Q/P$}, ylabel={Useful-correct (\%)},
+legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east}, ymajorgrids]
+\addplot[color=blue!80!black, mark=*, thick] coordinates {(0.135,88.87) (0.203,88.87) (0.271,88.87) (0.361,88.87) (0.464,87.77) (0.542,87.77) (0.650,87.35)};
+\addplot[color=red!70!black, mark=square*, thick] coordinates {(0.135,82.41) (0.203,82.41) (0.271,82.41) (0.361,82.41) (0.464,81.31) (0.542,81.12) (0.650,80.63)};
+\addplot[color=black!70, mark=triangle*, thick] coordinates {(0.135,62.93) (0.203,62.93) (0.271,62.93) (0.361,62.93) (0.464,62.00) (0.542,62.07) (0.650,61.73)};
+\fill[red!12] (axis cs:0.596,0) rectangle (axis cs:0.670,100);
+\addlegendimage{area legend, fill=red!12, draw=none}
+\legend{i.i.d., Burst, Overload, Thm.~1 test fails}
+\end{axis}\end{tikzpicture}

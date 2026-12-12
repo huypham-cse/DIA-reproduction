@@ -1,0 +1,103 @@
+\section{Analysis}\label{sec:analysis}
+
+We separate a \emph{deterministic} result, conditional on the measured bounds of Assumption~\ref{ass:platform}, from a \emph{statistical} service result that holds within a calibrated mode. The tools are classical: processor-demand analysis for EDF~\cite{baruah1990preemptively} and its limited-preemptive extension~\cite{george1996nonpreemptive,baruah2005limited,buttazzo2013limited}, servers~\cite{ghazalie1995aperiodic,abeni1998cbs} and Clopper--Pearson bounds~\cite{clopper1934}. For the default dispatcher we identify the execution segment charged to an independent mandatory job and the priority decision that makes this charge sufficient. The reservation analysis addresses a separate question: how much service an input needs before it can be promised a complete answer. The optional server is the sporadic task $\tau_S=(Q,P,P)$. Task demand over an interval of length $L$ is
+\[
+\dbf_i(L)=C_i\max\!\left\{0,\left\lfloor\frac{L-D_i}{T_i}\right\rfloor+1\right\}.
+\] Full proofs are in supplementary Section~S3. A failed sufficient test leaves schedulability undecided. Throughout, a certified or certifiable deadline means that the sufficient test passes under the assumed bounds; a measured maximum does not establish those bounds as WCETs.
+
+\subsection{Hard-path isolation}\label{sec:isolation}
+
+For the test, let $\mathcal H'=\mathcal H$ without reservations and $\mathcal H'=\mathcal H\cup\{\tau_S\}$ with them ($C_S=Q$). Define
+\begin{align*}
+U&=\sum_{\tau_i\in\mathcal H'}\frac{C_i}{T_i}, &
+B_{\max}&=\max\bigl(\{\qbar\}\cup\{C_i:\tau_i\in\mathcal H\}\bigr),\\
+D_{\max}&=\max_{\tau_i\in\mathcal H'}D_i, &
+V&=\sum_{\tau_i\in\mathcal H'}\frac{\max(0,T_i-D_i)C_i}{T_i}.
+\end{align*}
+The blocking term and finite test horizon are
+\begin{align*}
+B(L)&=\max\bigl(\{\qbar\}\cup\{C_i:\tau_i\in\mathcal H,\ D_i>L\}\bigr),\\
+L^\ast&=\max\!\left\{D_{\max},\frac{B_{\max}+V}{1-U}\right\}.
+\end{align*}
+Check the deadline points
+\[
+\mathcal T=\{D_i+kT_i:\tau_i\in\mathcal H',\ k\in\mathbb N_0\}\cap(0,L^\ast],
+\]
+where $\mathbb N_0$ includes zero.
+
+\begin{theorem}[Hard-path isolation]\label{thm:isolation}
+Under Assumption~\ref{ass:platform}, let $U<1$ and require $Q\ge\qbar$ when the promise lane is used. If
+\begin{equation}\label{eq:t1}
+B(L)+\sum_{\tau_i\in\mathcal H'}\dbf_i(L)\le L
+\quad\text{for all }L\in\mathcal T,
+\end{equation}
+then the dispatcher meets every hard deadline and, with the promise lane, every server deadline. Starting from an empty system, this holds for arbitrary relative deadlines and every sequence of triggers, chunk counts and admissions consistent with Assumption~\ref{ass:platform} and the dispatch rules. Background and tenant work starts only when no hard or eligible server job is ready.
+\end{theorem}
+\begin{proofsketch}
+Take the earliest missed deadline $t_d$ and the start $t_0$ of its final busy interval for jobs due by $t_d$. In $(t_0,t_d]$ the accelerator is busy executing at most one segment with a later deadline that started before $t_0$ ($\le B(L)$), hard jobs released in $[t_0,t_d-D_i]$ ($\le\sum\dbf_i(L)$), and server jobs separated by $P$ that consume at most $Q$ each by (S2)--(S4). The total exceeds $L=t_d-t_0$, contradicting~\eqref{eq:t1}. A budget $Q$ contributes processor demand; carry-in from a running server job consists of one chunk of duration at most $\qbar$. Checking the points of $\mathcal T$ suffices because the demand is a step function and $B$ is non-increasing.
+\end{proofsketch}
+
+\begin{corollary}[Default design]\label{cor:default}
+Without the promise lane, \DIA{} and Hard-first BG are covered by Theorem~\ref{thm:isolation} applied to $\mathcal H$ alone: the test is $B(L)+\sum_{\tau_i\in\mathcal H}\dbf_i(L)\le L$, where background chunks and tenant segments enter only through $B(L)\ge\qbar$. Safe mode only discards queued escalations and rejects new ones. Since it adds no segment and changes no hard job's release or deadline, the schedules it produces are covered by the same test.
+\end{corollary}
+
+Once the per-call bound $\qbar$ holds, answer length, confidence and admission decisions add no term to the default hard-path test. An observed overrun takes the system outside Assumption~\ref{ass:platform} and triggers suspension of further escalation. Figure~\ref{fig:demand} shows the test for the tight configuration of Table~\ref{tab:config}, where escalation contributes only the blocking term $\qbar$ and the smallest slack occurs at $L=D_B$.
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics{figs/fig_demand.pdf}
+\caption{Processor-demand test of Theorem~\ref{thm:isolation} at the tight configuration ($T_I=\TightTI$\,s, $D_B=\TightDB$\,s, $D_F=\DF$\,s, in-situ bounds). The blue step function is the left-hand side $B(L)+\sum_{\tau_i\in\mathcal H}\dbf_i(L)$ for \DIA{}, with the check points of the test as dots. Escalation enters it only through the blocking term $B(L)=\qbar=\QbarMs$\,ms (shaded). Adding the server $\tau_S=(Q,P,P)$ of \DIA{}+G, with $Q=\QVal$\,s and $P=\PVal$\,s, raises the bound-based utilisation to \TightUtilG{}, and its demand (red) exceeds the supply $L$ from $L=P$ on. }\label{fig:demand}
+\end{figure}
+
+\subsection{Why chunking and count-based admission are insufficient}\label{sec:unsafe}
+
+\begin{proposition}[Standard~\cite{george1996nonpreemptive,buttazzo2013limited}]\label{prop:oneshot}
+If a hard job requires $C_i$ execution time and escalations run as single non\-preemptive calls of length $\Lambda$, then $C_i+\Lambda>D_i$ permits a miss when that job is released just after such a call starts.
+\end{proposition}
+
+\begin{proposition}[Chunks ordered by the input deadline]\label{prop:mean}
+Consider a cascade in which escalation chunks execute under EDF with the job's decision deadline $d_j=r_j+D$ and are dropped at $d_j-\mu$, while fast-tier jobs have relative deadline $D_F<D$. Consider two fast jobs each requiring $C_F$ with $\mu<C_F\le D_F$ and $C_F<D-\mu$. Let $D-D_F\ge T_I$, and suppose the first job triggers an escalation requiring $e\ge D-\mu-C_F$ time units while the second does not escalate. Then there is a legal sporadic release pattern under which a fast-tier job misses its deadline. Spacing repetitions far enough apart to drain both jobs and respect $T_I$ yields a miss in every repetition. Admission that limits only the \emph{number} of escalations (e.g.\ a token bucket refilled at the calibrated mean rate $\hat p/T_I$) does not prevent this whenever it admits the long escalation.
+\end{proposition}
+\begin{proofidea}
+An escalation with deadline $D$ and demand $e\ge D-\mu-C_F$ starts at $C_F$. A fast job released at $D-D_F+\epsilon$ has a later deadline, waits at least until $D-\mu$, and finishes late. A count-based rule that admits this escalation changes nothing.
+\end{proofidea}
+
+In our configuration, the hypothesis requires $e\ge\PropEreq$\,s, a demand that escalations reach under overrun stress. With nominal durations, the inline cascades miss deadlines because of the aggregate demand of queued escalations, which is the same inheritance effect at a larger scale (Section~\ref{sec:rq1}).
+
+\subsection{What a promise costs}\label{sec:promise-theory}
+
+\begin{lemma}[Server finish bound]\label{lem:finish}
+Assume (A1)--(A4), the server test~\eqref{eq:t1}, $Q\ge\qbar$, releases by (S1), a FIFO promise queue, no background use of server budget and fixed admission allowances. Let $E_j$ be admitted at $t$ behind $W$ remaining allowance chunks, with $N_j\le\hat n$. Here $W$ counts the unused allowances ahead in the FIFO queue, and $m$ and $m_0$ count chunks that fit in a fresh and the current budget, respectively, at the assumed per-chunk bound. Write
+\[
+K=W+\hat n,\qquad m=\lfloor Q/\qbar\rfloor,\qquad m_0=\lfloor c_s/\qbar\rfloor.
+\]
+For an active server with remaining budget $c_s$ and deadline $d_s$, its finish bound is
+\[
+F_{\mathrm{active}}=d_s+P\left\lceil\frac{\max(0,K-m_0)}{m}\right\rceil.
+\]
+With no active server job, it is
+\[
+F_{\mathrm{idle}}=\max(t,d_s)+P\lceil K/m\rceil,
+\]
+where $d_s$ is the previous server deadline. The appropriate bound holds unless safe mode flushes $E_j$.
+\end{lemma}
+
+\begin{corollary}[Promise feasibility]\label{cor:bw}
+Under the hypotheses of Lemma~\ref{lem:finish}, let $\ell_F$ be a lower bound on the offset from a job's release to its escalation trigger. The execution upper bound $C_F$ is a separate quantity; the revised sizing grid reserves it as a budget before the trigger. An idle server can promise an $\hat n$-chunk escalation only if $\lceil\hat n/m\rceil P\le D-\mu-\ell_F$. If the available time $D-\mu-\ell_F$ is nonpositive, idle admission is impossible. Otherwise, $P=Q/U_s$ and $Q\ge m\qbar$ imply
+\[
+U_s\ \ge\ \frac{\lceil\hat n/m\rceil\, m\,\qbar}{D-\mu-\ell_F}.
+\]
+Below this bandwidth the lane never makes a promise when idle, and all escalations go to the background lane.
+\end{corollary}
+
+Corollary~\ref{cor:bw} makes the price of a promise explicit: the required bandwidth grows with the calibrated allowance relative to the deadline. Because the server queue holds only promised escalations, a lane below the threshold makes no promises at all. In our configuration, the threshold is at least \UsThreshZero{} (\UsThresh{} if the trigger offset is at least $C_F$), so in a $Q/P$ sweep promises appear only at $U_s=0.5$. Moreover, for $U_s\ge\UsThresh$ the hard utilisation exceeds~1 at $T_I=1$\,s for all brake periods up to 20\,s, so no such lane is admissible at $T_I\le1$\,s (supplementary Table~S2).
+
+\begin{theorem}[Within-mode service bound]\label{thm:service}
+Fix the nominal mode with calibration sets $\mathcal A,\mathcal B$ of uncertain inputs. Let $\hat n$ be \emph{any} function of $\mathcal A$, and let $x=|\{i\in\mathcal B:N_i\le\hat n\wedge Z_i=1\}|$, where $N$ and $Z$ are measured under the executor's chunked generation. Assume (E1) Assumption~\ref{ass:platform} and~\eqref{eq:t1} with the server, no safe-mode activation while $E_j$ is queued, and the commit rule~\eqref{eq:commit}; and (E2) the pairs $(N,Z)$ of $\mathcal B$ and of every escalated test input are i.i.d.\ given $\mathcal A$, and, given $\mathcal A$, the pair of an escalated input is independent of the system state at its trigger time. Fix a state-based admission policy obeying Lemma~\ref{lem:finish}, with positive nominal admission probability, and use the held-out set $\mathcal B$ only to evaluate the bound. Then with probability $\ge1-\delta'$ over $\mathcal B$, an escalation drawn from the nominal admitted population satisfies
+\begin{multline*}
+\Pr[a_j=y_j\text{, from the large model}\mid E_j\text{ admitted}]\\
+\ge\underline p:=\mathrm{CP}^{-}_{\delta'}(x,|\mathcal B|).
+\end{multline*}
+\end{theorem}
+
+We use $\delta'=\delta/2$ and spend the other half on the tolerance property of $\hat n$. The allowance target $\beta$ concerns the chunk count. The held-out Clopper--Pearson bound concerns the joint event of finishing within the allowance and returning a correct label, averaged over nominal admitted inputs. Unlike Theorem~\ref{thm:isolation}, it is a statistical guarantee. The i.i.d. stream is the intended independent-population model. Burst triggering changes the uncertain-input arrival pattern, and correlation or state-dependent selection can violate (E2); neither stream construction nor a non-rejected association test proves deployment independence. Hard-burst and prompt-drift scenarios violate it on purpose.

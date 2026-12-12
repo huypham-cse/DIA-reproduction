@@ -1,0 +1,60 @@
+% Shared preamble of the TikZ diagrams (Figure 1: figs/fig_teaser.tex, Figure 2: figs/fig_arch.tex).
+% The standalone class writes a tightly cropped PDF next to each source.
+% Text is Charis SIL with STIX mathematics, the faces of the paper (Elsevier CAS), so labels
+% match the body text and the plots (figs/figstyle.py). The colours are the Okabe-Ito values
+% of figstyle.PALETTE; the three segment classes have the colours of the Gantt chart (Figure 4b).
+
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[notext]{stix}% mathematics in STIX, as in the text
+\usepackage{CharisSIL}% text face of the paper
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric}
+
+\definecolor{figblue}{HTML}{0072B2}
+\definecolor{figorange}{HTML}{E69F00}
+\definecolor{figred}{HTML}{D55E00}
+\definecolor{figgreen}{HTML}{009E73}
+
+\tikzset{
+  % Every picture starts from this: one arrow tip, one line weight, one font.
+  diagram/.style={
+    font=\footnotesize,
+    >={Stealth[round, length=4pt, width=3pt]},
+    line width=0.5pt,
+    node distance=6mm and 14mm,
+  },
+  % A computation.
+  block/.style={
+    draw=black!55, fill=white, rounded corners=1pt,
+    minimum height=6.5mm, minimum width=15mm, inner sep=3pt, align=center,
+  },
+  % The contribution.
+  ours/.style={block, draw=figblue, fill=figblue!7, line width=0.7pt},
+  % A block tied to a segment class: a bar of the class colour on its left edge.
+  tagged/.style={block, path picture={\fill[#1] (path picture bounding box.south west) rectangle ([xshift=1.2mm]path picture bounding box.north west);}, inner xsep=3pt+1.2mm},
+  % An input rather than an operation.
+  data/.style={
+    draw=black!45, fill=black!4, trapezium, trapezium left angle=72,
+    trapezium right angle=108, trapezium stretches body,
+    minimum height=6mm, inner sep=3pt, align=center,
+  },
+  flow/.style={->, draw=black!65},
+  % A reaction path (overrun detection, safe mode).
+  backflow/.style={->, draw=figorange!85!black, dashed},
+  % Annotations that ride on an edge.
+  edgelbl/.style={font=\scriptsize, text=black!65, inner sep=1.5pt, fill=white},
+  % Segments on the accelerator: solid class colours separated by thin white rules.
+  seg/.style={draw=white, line width=0.4pt, inner sep=0pt, font=\scriptsize},
+  brakeseg/.style={seg, fill=figred, text=white},
+  fastseg/.style={seg, fill=figblue, text=white},
+  chunkseg/.style={seg, fill=figorange, text=black},
+  dropseg/.style={draw=figorange!85!black, dashed, line width=0.5pt, fill=white},
+  % Numbered stages.
+  num/.style={circle, draw=black!80, fill=white, text=black, font=\scriptsize\bfseries, inner sep=0.5pt, minimum size=3.6mm, line width=0.6pt},
+  % Real-time notation: a release is an up arrow, a deadline a down arrow.
+  release/.style={->, draw=black!75, line width=0.6pt},
+  deadline/.style={->, draw=figred!90!black, line width=0.6pt},
+  miss/.style={draw=black, line width=1.1pt},
+}

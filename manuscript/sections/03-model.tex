@@ -1,0 +1,28 @@
+\section{Model and contracts}\label{sec:model}
+
+\paragraph{Platform} One accelerator executes \emph{segments} one at a time through a single dispatcher. In our prototype, the accelerator is the GPU of an Apple M5 Max behind an Ollama server. The prototype dispatcher can select another segment only after the current runtime call returns (limited-preemptive scheduling~\cite{baruah2005limited,buttazzo2013limited}).
+
+\paragraph{Hard tasks} The hard tasks form a set $\mathcal H$ of sporadic tasks $\tau_i=(C_i,T_i,D_i)$ with arbitrary relative deadlines, and each of their jobs is one segment of length at most $C_i$. In our evaluation, $\mathcal H$ contains a periodic brake-timing proxy $\tau_B$ and the fast tier $\tau_F$, the small model that classifies each input, with $T_F=T_I$.
+
+\paragraph{Jobs and escalation} Inference job $J_j$ arrives at $r_j$, with $r_{j+1}-r_j\ge T_I$. Its fast-tier segment returns a label $\hat y^F_j$ with confidence $\kappa_j$. If $\kappa_j<\theta$, the input is \emph{uncertain} and may be escalated to the large model. The escalation $E_j$ runs as $N_j$ chunks of at most $k$ generated tokens each. Each chunk is one segment, and $N_j$ depends on the input.
+
+\paragraph{Service contract} All policies that we compare obey the same contract. Job $J_j$ has decision deadline $d_j=r_j+D$, and a timer commits at $d_j-\mu$:
+\begin{equation}\label{eq:commit}
+a_j=\begin{cases}
+\hat y^L_j, & E_j\text{ finished by }d_j-\mu,\\[2pt]
+\hat y^F_j, & \text{otherwise, if fast tier finished}\\
+             & \text{by }d_j-\mu\text{ and }\kappa_j\ge\theta,\\[2pt]
+\bot, & \text{otherwise.}
+\end{cases}
+\end{equation}
+We report \emph{hard misses} of $\mathcal H$, \emph{useful-correct} decisions ($a_j=y_j$) and \emph{wrong commits} ($a_j\notin\{y_j,\bot\}$). Useful-correct and wrong-commit rates divide their respective counts by all decisions. Wrong given large divides wrong large-model commits by all large-model commits, when that population is nonempty. Kept-and-correct promise rate divides timely correct promised answers by all issued promises. The cost-weighted utility per decision is $u_w=\text{useful}-w\cdot\text{wrong}$.
+
+\begin{assumption}[Measured platform bounds]\label{ass:platform}
+(A1) every job of $\tau_i\in\mathcal H$ executes for at most $C_i$; (A2) every chunk and every background-level segment executes for at most $\qbar$ (and $\qbar\le Q$ when the promise lane is used); (A3) hard jobs respect their minimum separations; (A4) the accelerator is accessed only through the dispatcher, and dispatcher and commit overheads are included in $C_i$ and $\mu$.
+\end{assumption}
+
+Table~\ref{tab:assume} (Section~\ref{sec:limitations}) maps each assumption to the code that enforces or measures it and identifies which parts remain assumptions.
+
+\paragraph{Timing and service terms} $D_B$ and $D_F$ are the brake and mandatory fast-tier relative deadlines. The input decision deadline $d_j=r_j+D$ allows fallback, with selection at $d_j-\mu$. The assumed elapsed-time bounds are $C_i$ for a mandatory segment and $\qbar$ for a chunk or other background segment. $N_j$ is the actual number of chunks and $\hat n$ is the admission allowance. The server has budget $Q$ and period and relative deadline $P$. A certified configuration passes the sufficient test under its assumptions.
+
+\paragraph{Problem} Given $\mathcal H$ and a model cascade, schedule the accelerator so that (i)~mandatory deadlines are protected when the sufficient test passes under Assumption~\ref{ass:platform}, (ii)~subsequent escalation interference is reduced after an observed bound violation, and (iii)~available service can be used to answer uncertain inputs by their decision deadline.
